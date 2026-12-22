@@ -93,6 +93,8 @@ type
     FKeep : array[0..2047] of Byte;
     FN    : LongInt;
     FBreakSeen : Boolean;
+    FParmrkState : Integer;  // 0 idle, 1 saw FF, 2 saw FF FE  (persistent across reads)
+    procedure FeedByte(B : Byte);
     procedure DoEvents;
   protected
     procedure Execute; override;
@@ -120,6 +122,7 @@ type
     FWantDTR     : Boolean;
     FWantRTS     : Boolean;
     FOnBeforeOpen, FOnAfterOpen, FOnAfterClose, FOnBreak : TNotifyEvent;
+    FBreakPending : Boolean; // sticky flag: pollable via HasBreak (test harnesses)
     FOnRxChar    : TComCharEvent;
     FParity      : TParityObj;
     FFlow        : TFlowObj;
@@ -170,6 +173,7 @@ type
     property OnAfterOpen: TNotifyEvent read FOnAfterOpen write FOnAfterOpen;
     property OnAfterClose: TNotifyEvent read FOnAfterClose write FOnAfterClose;
     property OnBreak: TNotifyEvent read FOnBreak write FOnBreak;
+    function HasBreak: Boolean;
     property OnRxChar: TComCharEvent read FOnRxChar write FOnRxChar;
   end;
 
@@ -234,6 +238,27 @@ begin
   inherited Create(False);
   FPort := APort;
   FreeOnTerminate := False;
+  FParmrkState := 0;
+end;
+
+procedure TReaderThread.FeedByte(B : Byte);
+begin
+  case FParmrkState of
+    0: if B = $FF then FParmrkState := 1
+       else begin FKeep[FN] := B; Inc(FN); end;
+    1: case B of
+         $FF: begin FKeep[FN] := $FF; Inc(FN); end;          // FF FF -> data FF, stay armed
+         $FE: FParmrkState := 2;                             // FF FE... await 00/FF
+       else   begin FKeep[FN] := $FF; Inc(FN);               // stray FF: emit, reprocess
+                 FKeep[FN] := B; Inc(FN); FParmrkState := 0; end;
+       end;
+    2: case B of
+         $00: begin FBreakSeen := True; FParmrkState := 0; end;  // break!
+         $FF: begin FKeep[FN] := $FF; Inc(FN); FParmrkState := 1; end; // FF FE FF -> data FF
+       else   begin FKeep[FN] := $FF; Inc(FN);               // FF FE X: emit FF + X
+                 FKeep[FN] := B; Inc(FN); FParmrkState := 0; end;
+       end;
+  end;
 end;
 
 procedure TReaderThread.DoEvents;
@@ -263,20 +288,14 @@ begin
       Sleep(1);
       Continue;
     end;
-    // strip PARMRK framing marks: FF FE 00 -> break; FF FE FF -> data FF
+    // PARMRK deframe with state carried across read() boundaries:
+    //   FF FE 00 = break/framing error ; FF FF = data FF ; other bytes verbatim
     FN := 0; FBreakSeen := False;
-    i := 0;
-    while i < n do
-    begin
-      if (FBuf[i] = $FF) and (i + 2 < n) and (FBuf[i+1] = $FE) and (FBuf[i+2] = $00) then
-      begin FBreakSeen := True; Inc(i, 3); Continue; end;
-      if (FBuf[i] = $FF) and (i + 1 < n) and (FBuf[i+1] = $FE) then
-      begin FKeep[FN] := $FF; Inc(FN); Inc(i, 2); Continue; end;
-      FKeep[FN] := FBuf[i]; Inc(FN); Inc(i);
-    end;
+    for i := 0 to n - 1 do FeedByte(FBuf[i]);
     if (FN > 0) or FBreakSeen then
     begin
       if FN > 0 then FPort.RingPush(FKeep[0], FN);
+      if FBreakSeen then FPort.FBreakPending := True;
       TThread.Synchronize(nil, @DoEvents);
     end;
   end;
@@ -475,6 +494,12 @@ begin
 end;
 
 procedure TComPort.SetDTR(Value: Boolean); begin SetDTRLine(Value); end;
+function TComPort.HasBreak: Boolean;
+begin
+  Result := FBreakPending;
+  if Result then FBreakPending := False;
+end;
+
 procedure TComPort.SetBreak(Value: Boolean);
 begin
   if not Connected or (FHandle < 0) then Exit;
