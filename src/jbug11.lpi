@@ -6,6 +6,7 @@
       <MainUnit Value="0"/>
       <Title Value="JBug11"/>
       <UseAppBundle Value="False"/>
+      <Scaling Value="gsNone"/>
     </General>
     <BuildModes Count="1">
       <Item1 Name="Default" Default="True"/>
