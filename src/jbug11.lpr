@@ -1,6 +1,7 @@
 program JBug11;
 
 uses
+  {$IFNDEF MSWINDOWS} CThreads, {$ENDIF}
   Interfaces, SysUtils, // LCL widgetset
   Forms,
   TypeDefs in 'TypeDefs.pas',
