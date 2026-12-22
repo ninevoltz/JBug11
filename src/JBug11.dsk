@@ -1,0 +1,312 @@
+[Closed Files]
+File_0=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\ConfigUnit.pas',0,1,49,1,75,0,0
+File_1=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\LoadUnit.pas',0,1,61,1,55,0,0
+File_2=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\ExecUnit.pas',0,1,16,31,36,0,0
+File_3=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\MemUnit.pas',0,1,66,27,72,0,0
+File_4=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\TD_Layout.pas',0,1,1,48,14,0,0
+File_5=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\TD_Mem.pas',0,1,32,1,54,0,0
+File_6=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\TD_Data.pas',0,1,55,1,67,0,0
+File_7=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\Help\JBug11.DPH',0,1,1,64,165,0,0
+File_8=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\MiscUnit.pas',0,1,101,1,269,0,0
+File_9=SourceModule,'C:\Program Files\Borland\Delphi7\Projects\JBug11\FileUnit.pas',0,1,758,1,772,0,0
+
+[Modules]
+Module0=C:\Program Files\Borland\Delphi7\Projects\JBug11\Comms1.pas
+Module1=C:\Program Files\Borland\Delphi7\Projects\JBug11\TypeDefs.pas
+Module2=C:\Program Files\Borland\Delphi7\Projects\JBug11\TD_Cmd.pas
+Module3=C:\Program Files\Borland\Delphi7\Projects\JBug11\SettingsUnit.pas
+Module4=C:\Program Files\Borland\Delphi7\Projects\JBug11\CmdUnit.pas
+Module5=C:\Program Files\Borland\Delphi7\Projects\JBug11\Main.pas
+Count=6
+EditWindowCount=1
+
+[C:\Program Files\Borland\Delphi7\Projects\JBug11\Comms1.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Program Files\Borland\Delphi7\Projects\JBug11\TypeDefs.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Program Files\Borland\Delphi7\Projects\JBug11\TD_Cmd.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Program Files\Borland\Delphi7\Projects\JBug11\SettingsUnit.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Program Files\Borland\Delphi7\Projects\JBug11\CmdUnit.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Program Files\Borland\Delphi7\Projects\JBug11\Main.pas]
+ModuleType=SourceModule
+FormState=0
+FormOnTop=0
+
+[C:\Program Files\Borland\Delphi7\Projects\ProjectGroup1.bpg]
+FormState=0
+FormOnTop=0
+
+[C:\Program Files\Borland\Delphi7\Projects\JBug11\JBug11.dpr]
+FormState=0
+FormOnTop=0
+
+[EditWindow0]
+ViewCount=6
+CurrentView=1
+View0=0
+View1=1
+View2=2
+View3=3
+View4=4
+View5=5
+MessageView=MessageView@EditWindow0
+Create=1
+Visible=1
+State=0
+Left=258
+Top=100
+Width=1011
+Height=891
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=1003
+ClientHeight=864
+LeftPanelSize=0
+RightPanelSize=0
+BottomPanelSize=0
+BottomPanelClients=MessageView@EditWindow0
+BottomPanelData=00000400010000000B0000004D65737361676556696577EB03000000000000027500000000000000010000000000000000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000F7030000000000000100000000EB030000000000000100000000EB0300000B0000004D65737361676556696577FFFFFFFF
+
+[View0]
+Module=C:\Program Files\Borland\Delphi7\Projects\JBug11\Main.pas
+CursorX=1
+CursorY=1601
+TopLine=1589
+LeftCol=1
+
+[View1]
+Module=C:\Program Files\Borland\Delphi7\Projects\JBug11\Comms1.pas
+CursorX=30
+CursorY=217
+TopLine=178
+LeftCol=1
+
+[View2]
+Module=C:\Program Files\Borland\Delphi7\Projects\JBug11\CmdUnit.pas
+CursorX=1
+CursorY=363
+TopLine=358
+LeftCol=1
+
+[View3]
+Module=C:\Program Files\Borland\Delphi7\Projects\JBug11\SettingsUnit.pas
+CursorX=35
+CursorY=880
+TopLine=112
+LeftCol=1
+
+[View4]
+Module=C:\Program Files\Borland\Delphi7\Projects\JBug11\TD_Cmd.pas
+CursorX=24
+CursorY=173
+TopLine=166
+LeftCol=1
+
+[View5]
+Module=C:\Program Files\Borland\Delphi7\Projects\JBug11\TypeDefs.pas
+CursorX=1
+CursorY=480
+TopLine=464
+LeftCol=1
+
+[Watches]
+Count=4
+Watch0='RxBuf',32,0,18,1,0,'Watches'
+Watch1='NumBytes',256,0,18,1,0,'Watches'
+Watch2='Count',256,0,18,1,0,'Watches'
+Watch3='RxByte',64,0,18,1,0,'Watches'
+
+[WatchWindow]
+WatchColumnWidth=100
+WatchShowColumnHeaders=1
+Create=1
+Visible=1
+State=0
+Left=0
+Top=399
+Width=244
+Height=197
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=244
+ClientHeight=197
+TBDockHeight=157
+LRDockWidth=244
+Dockable=1
+
+[Breakpoints]
+Count=0
+
+[AddressBreakpoints]
+Count=0
+
+[Main Window]
+Create=1
+Visible=1
+State=2
+Left=0
+Top=0
+Width=1280
+Height=105
+MaxLeft=-1
+MaxTop=-1
+MaxWidth=1288
+MaxHeight=105
+ClientWidth=1280
+ClientHeight=78
+
+[ProjectManager]
+Create=1
+Visible=0
+State=0
+Left=369
+Top=372
+Width=438
+Height=303
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=430
+ClientHeight=279
+TBDockHeight=303
+LRDockWidth=438
+Dockable=1
+
+[CPUWindow]
+Create=1
+Visible=0
+State=0
+Left=289
+Top=145
+Width=1066
+Height=556
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=1058
+ClientHeight=529
+DumpPane=79
+DisassemblyPane=187
+RegisterPane=231
+FlagPane=64
+
+[AlignmentPalette]
+Create=1
+Visible=0
+State=0
+Left=200
+Top=107
+Width=156
+Height=82
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=150
+ClientHeight=60
+
+[PropertyInspector]
+Create=1
+Visible=1
+State=0
+Left=0
+Top=12
+Width=244
+Height=371
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=244
+ClientHeight=371
+TBDockHeight=509
+LRDockWidth=244
+Dockable=1
+SplitPos=95
+ArrangeBy=Name
+SelectedItem=
+ExpandedItems=Anchors,Constraints,Options
+HiddenCategories=
+
+[CallStackWindow]
+Create=1
+Visible=0
+State=0
+Left=262
+Top=637
+Width=294
+Height=296
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=286
+ClientHeight=272
+TBDockHeight=296
+LRDockWidth=294
+Dockable=1
+
+[ObjectTree]
+Create=1
+Visible=0
+State=0
+Left=0
+Top=597
+Width=252
+Height=364
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=244
+ClientHeight=340
+TBDockHeight=346
+LRDockWidth=190
+Dockable=1
+
+[MessageView@EditWindow0]
+Create=1
+Visible=0
+State=0
+Left=12
+Top=0
+Width=991
+Height=117
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=991
+ClientHeight=117
+TBDockHeight=117
+LRDockWidth=443
+Dockable=1
+
+[DockHosts]
+DockHostCount=1
+
+[DockSite0]
+DockSiteType=0
+Create=1
+Visible=1
+State=0
+Left=4
+Top=111
+Width=252
+Height=620
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=244
+ClientHeight=596
+TBDockHeight=527
+LRDockWidth=252
+Dockable=1
+DockClients=PropertyInspector,WatchWindow
+DockSiteData=0000040000000000540200000000000001F4000000000000000100000000830100001100000050726F7065727479496E73706563746F720100000000540200000B000000576174636857696E646F77FFFFFFFF
+
