@@ -4,7 +4,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls, Buttons, Mask, Menus, TypeDefs;
+  StdCtrls, Buttons, Menus, TypeDefs;
 
 type
   TCalcForm = class(TForm)
@@ -54,7 +54,7 @@ implementation
 
 uses Main, AsciiUnit, MiscUnit;
 
-{$R *.DFM}
+{$R *.lfm}
 
 {Variables associated with the auto-complete calculator function}
 var

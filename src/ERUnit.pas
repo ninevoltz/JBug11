@@ -51,7 +51,7 @@ implementation
 
 uses Main, MiscUnit, CFGUnit, FileUnit;
 
-{$R *.DFM}
+{$R *.lfm}
 
 procedure TERDialog.MakeFileBtnClick(Sender: TObject);
 var

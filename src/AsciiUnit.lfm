@@ -1,0 +1,41 @@
+object AsciiForm: TAsciiForm
+  Left = 303
+  Top = 102
+  BorderStyle = bsDialog
+  Caption = 'ASCII Table (Arial Font)'
+  ClientHeight = 296
+  ClientWidth = 466
+  Color = clBtnFace
+  DefaultMonitor = dmMainForm
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object AsciiGrid: TStringGrid
+    Left = 0
+    Top = 0
+    Width = 465
+    Height = 296
+    Hint = 'Double click to select'
+    ColCount = 17
+    DefaultColWidth = 24
+    DefaultRowHeight = 16
+    RowCount = 17
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Arial'
+    Font.Style = []
+    ParentFont = False
+    ParentShowHint = False
+    ScrollBars = ssNone
+    ShowHint = True
+    TabOrder = 0
+    OnDblClick = AsciiGridDblClick
+    OnSelectCell = AsciiGridSelectCell
+  end
+end

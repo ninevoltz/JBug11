@@ -1,0 +1,210 @@
+object ERDialog: TERDialog
+  Left = 423
+  Top = 103
+  BorderStyle = bsDialog
+  Caption = 'Error Reporting Dialog'
+  ClientHeight = 433
+  ClientWidth = 425
+  Color = clBtnFace
+  DefaultMonitor = dmMainForm
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Position = poDesktopCenter
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Bevel1: TBevel
+    Left = 8
+    Top = 8
+    Width = 409
+    Height = 381
+    Anchors = [akLeft, akTop, akRight]
+    Shape = bsFrame
+  end
+  object Label1: TLabel
+    Left = 24
+    Top = 24
+    Width = 385
+    Height = 33
+    AutoSize = False
+    Caption = 'Use this dialog to produce a ''one-stop'' text file report on an error when emailing a request for support. Please fill in the information below as you feel is neccessary.'
+    WordWrap = True
+  end
+  object Label2: TLabel
+    Left = 24
+    Top = 56
+    Width = 51
+    Height = 13
+    Caption = 'Your name'
+  end
+  object Label4: TLabel
+    Left = 184
+    Top = 56
+    Width = 47
+    Height = 13
+    Caption = 'MCU type'
+  end
+  object Label3: TLabel
+    Left = 296
+    Top = 56
+    Width = 96
+    Height = 13
+    Caption = 'PC operating system'
+  end
+  object Label5: TLabel
+    Left = 24
+    Top = 152
+    Width = 123
+    Height = 13
+    Caption = 'Description of the problem'
+  end
+  object Label6: TLabel
+    Left = 24
+    Top = 288
+    Width = 305
+    Height = 25
+    AutoSize = False
+    Caption = 'Pressing the ''Make Text File'' button will write the following to a plain-text file:'
+    WordWrap = True
+  end
+  object Label7: TLabel
+    Left = 24
+    Top = 320
+    Width = 118
+    Height = 13
+    Caption = '1. The above information'
+  end
+  object Label10: TLabel
+    Left = 24
+    Top = 336
+    Width = 166
+    Height = 13
+    Caption = '2. The current project configuration'
+  end
+  object Label9: TLabel
+    Left = 24
+    Top = 368
+    Width = 199
+    Height = 13
+    Caption = '4. A copy of the Command History window'
+  end
+  object Label8: TLabel
+    Left = 24
+    Top = 352
+    Width = 152
+    Height = 13
+    Caption = '3. A copy of the Output Window'
+  end
+  object Label13: TLabel
+    Left = 24
+    Top = 96
+    Width = 122
+    Height = 13
+    Caption = 'Target board make && type'
+  end
+  object Label11: TLabel
+    Left = 208
+    Top = 132
+    Width = 113
+    Height = 25
+    AutoSize = False
+    Caption = 'Are you using a USB-to-serial adapter?'
+    WordWrap = True
+  end
+  object Label12: TLabel
+    Left = 208
+    Top = 106
+    Width = 84
+    Height = 13
+    Caption = 'Crystal Frequency'
+  end
+  object Label14: TLabel
+    Left = 344
+    Top = 106
+    Width = 22
+    Height = 13
+    Caption = 'MHz'
+  end
+  object NameEdit: TEdit
+    Left = 24
+    Top = 72
+    Width = 145
+    Height = 21
+    TabOrder = 0
+  end
+  object ChipEdit: TEdit
+    Left = 184
+    Top = 72
+    Width = 97
+    Height = 21
+    TabOrder = 1
+  end
+  object OSEdit: TEdit
+    Left = 296
+    Top = 72
+    Width = 105
+    Height = 21
+    TabOrder = 2
+  end
+  object DescMemo: TMemo
+    Left = 24
+    Top = 168
+    Width = 377
+    Height = 113
+    ScrollBars = ssVertical
+    TabOrder = 6
+  end
+  object MakeFileBtn: TButton
+    Left = 280
+    Top = 344
+    Width = 121
+    Height = 25
+    Caption = 'Make Text File ...'
+    TabOrder = 7
+    OnClick = MakeFileBtnClick
+  end
+  object CloseBtn: TBitBtn
+    Left = 256
+    Top = 400
+    Width = 75
+    Height = 25
+    Anchors = [akRight, akBottom]
+    TabOrder = 8
+    Kind = bkClose
+  end
+  object TargetBoardEdit: TEdit
+    Left = 24
+    Top = 110
+    Width = 145
+    Height = 21
+    TabOrder = 3
+  end
+  object HelpBtn: TBitBtn
+    Left = 344
+    Top = 400
+    Width = 75
+    Height = 25
+    Anchors = [akRight, akBottom]
+    TabOrder = 9
+    OnClick = HelpBtnClick
+    Kind = bkHelp
+  end
+  object USBYesNoCombo: TComboBox
+    Left = 320
+    Top = 138
+    Width = 49
+    Height = 21
+    ItemHeight = 13
+    TabOrder = 5
+    Items.Strings = ('No' 'Yes')
+  end
+  object XtalEdit: TEdit
+    Left = 296
+    Top = 104
+    Width = 41
+    Height = 21
+    TabOrder = 4
+  end
+end

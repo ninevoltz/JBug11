@@ -1,0 +1,227 @@
+object TermForm: TTermForm
+  Left = 478
+  Top = 105
+  Width = 540
+  Height = 400
+  Caption = 'Terminal Window'
+  Color = clBtnFace
+  Constraints.MinWidth = 211
+  DefaultMonitor = dmMainForm
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Menu = MainMenu1
+  OnActivate = FormActivate
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnDeactivate = FormDeactivate
+  OnKeyPress = FormKeyPress
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Splitter1: TSplitter
+    Left = 175
+    Top = 0
+    Height = 327
+    Color = clAqua
+    ParentColor = False
+  end
+  object AsciiPanel: TPanel
+    Left = 0
+    Top = 0
+    Width = 175
+    Height = 327
+    Align = alLeft
+    Caption = 'AsciiPanel'
+    Constraints.MinWidth = 100
+    TabOrder = 0
+    OnClick = AsciiPanelClick
+    OnEnter = AsciiPanelEnter
+    OnExit = AsciiPanelExit
+    object Label1: TLabel
+      Left = 8
+      Top = 8
+      Width = 27
+      Height = 13
+      Caption = 'ASCII'
+      OnClick = AsciiPanelClick
+    end
+    object AsciiEdit: TRichEdit
+      Left = 1
+      Top = 25
+      Width = 173
+      Height = 309
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Courier New'
+      Font.Style = []
+      HideSelection = False
+      ParentFont = False
+      PopupMenu = TermPopup
+      ScrollBars = ssVertical
+      TabOrder = 0
+      OnKeyDown = AsciiEditKeyDown
+      OnKeyPress = AsciiEditKeyPress
+    end
+  end
+  object HexPanel: TPanel
+    Left = 178
+    Top = 0
+    Width = 354
+    Height = 327
+    Align = alClient
+    Caption = 'HexPanel'
+    TabOrder = 1
+    OnClick = HexPanelClick
+    OnEnter = HexPanelEnter
+    OnExit = HexPanelExit
+    object Label2: TLabel
+      Left = 8
+      Top = 8
+      Width = 61
+      Height = 13
+      Caption = 'Hexadecimal'
+      OnClick = HexPanelClick
+    end
+    object HexEdit: TRichEdit
+      Left = 1
+      Top = 25
+      Width = 352
+      Height = 309
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Courier New'
+      Font.Style = []
+      HideSelection = False
+      ParentFont = False
+      PopupMenu = TermPopup
+      ScrollBars = ssVertical
+      TabOrder = 0
+      OnKeyDown = HexEditKeyDown
+      OnKeyPress = HexEditKeyPress
+      OnKeyUp = HexEditKeyUp
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Top = 327
+    Width = 532
+    Height = 19
+    Panels = <
+    >
+    SimplePanel = True
+  end
+  object MainMenu1: TMainMenu
+    Left = 16
+    Top = 56
+    object File1: TMenuItem
+      Caption = '&File'
+      OnClick = File1Click
+      object Logging1: TMenuItem
+        Caption = '&Logging'
+        object On1: TMenuItem
+          Caption = 'On'
+          OnClick = OnOffClick
+        end
+        object Off1: TMenuItem
+          Caption = 'Off'
+          Checked = True
+          OnClick = OnOffClick
+        end
+      end
+      object N1: TMenuItem
+        Caption = '-'
+      end
+      object SendImageFile1: TMenuItem
+        Caption = 'Send &Image File...'
+        ShortCut = 16457
+        OnClick = SendImageFile1Click
+      end
+      object N2: TMenuItem
+        Caption = '-'
+      end
+      object Quit1: TMenuItem
+        Caption = '&Close'
+        ShortCut = 16465
+        OnClick = Quit1Click
+      end
+    end
+    object Edit1: TMenuItem
+      Caption = '&Edit'
+      object ClearWindows1: TMenuItem
+        Caption = 'Clear &Windows'
+        OnClick = ClearWindows1Click
+      end
+    end
+    object View1: TMenuItem
+      Caption = '&View'
+      OnClick = View1Click
+      object DefaultSize1: TMenuItem
+        Caption = '&Default Layout'
+        OnClick = DefaultSize1Click
+      end
+      object KeeponTop1: TMenuItem
+        Caption = '&Keep on Top'
+        OnClick = KeepOnTop1Click
+      end
+      object FontSize1: TMenuItem
+        Caption = '&Font Size'
+        object N8pt1: TMenuItem
+          Caption = '  8 pt'
+          OnClick = FontSizeClick
+        end
+        object N10pt1: TMenuItem
+          Caption = '10 pt'
+          OnClick = FontSizeClick
+        end
+        object N12pt1: TMenuItem
+          Caption = '12 pt'
+          OnClick = FontSizeClick
+        end
+      end
+      object WordWrap1: TMenuItem
+        Caption = '&Word Wrap'
+        OnClick = WordWrap1Click
+      end
+    end
+    object Settings2: TMenuItem
+      Caption = '&Settings'
+      object Settings1: TMenuItem
+        Caption = ' &Terminal Settings...'
+        OnClick = Settings1Click
+      end
+    end
+    object Help1: TMenuItem
+      Caption = '&Help'
+      object HelpIndex1: TMenuItem
+        Caption = 'I&ndex'
+        ShortCut = 112
+        OnClick = HelpIndex1Click
+      end
+      object Contents: TMenuItem
+        Caption = '&Contents'
+        ShortCut = 8304
+        OnClick = ContentsClick
+      end
+      object HelponTerminal1: TMenuItem
+        Caption = 'Help on &Terminal'
+        OnClick = HelponTerminal1Click
+      end
+    end
+  end
+  object TermPopup: TPopupMenu
+    Left = 202
+    Top = 56
+    object ClearWindows2: TMenuItem
+      Caption = 'Clear Windows'
+      OnClick = ClearWindows1Click
+    end
+  end
+end

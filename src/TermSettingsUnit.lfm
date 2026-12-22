@@ -1,0 +1,166 @@
+object TermSettingsForm: TTermSettingsForm
+  Left = 937
+  Top = 104
+  BorderStyle = bsDialog
+  Caption = 'Terminal Settings'
+  ClientHeight = 307
+  ClientWidth = 321
+  Color = clBtnFace
+  DefaultMonitor = dmMainForm
+  ParentFont = True
+  Position = poDesktopCenter
+  OnCloseQuery = FormCloseQuery
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Label1: TLabel
+    Left = 8
+    Top = 84
+    Width = 183
+    Height = 13
+    Caption = 'Bytes to send when <Enter> is pressed'
+  end
+  object Label3: TLabel
+    Left = 8
+    Top = 119
+    Width = 184
+    Height = 26
+    AutoSize = False
+    Caption = 'Bytes received which trigger a new line in the terminal windows'
+    WordWrap = True
+  end
+  object Label4: TLabel
+    Left = 8
+    Top = 236
+    Width = 200
+    Height = 26
+    Caption = 'Delay (in milliseconds) between characters when sending a file'
+    WordWrap = True
+  end
+  object Label2: TLabel
+    Left = 8
+    Top = 159
+    Width = 185
+    Height = 27
+    AutoSize = False
+    Caption = 'Bytes received which trigger closure of the terminal window'
+    WordWrap = True
+  end
+  object Label5: TLabel
+    Left = 8
+    Top = 193
+    Width = 37
+    Height = 13
+    Caption = 'Log File'
+  end
+  object OKBtn: TBitBtn
+    Left = 8
+    Top = 275
+    Width = 75
+    Height = 25
+    Anchors = [akLeft, akBottom]
+    TabOrder = 9
+    Kind = bkOK
+  end
+  object CancelBtn: TBitBtn
+    Left = 128
+    Top = 275
+    Width = 75
+    Height = 25
+    Anchors = [akLeft, akBottom]
+    TabOrder = 10
+    Kind = bkCancel
+  end
+  object HelpBtn: TBitBtn
+    Left = 240
+    Top = 275
+    Width = 75
+    Height = 25
+    Anchors = [akLeft, akBottom]
+    TabOrder = 11
+    OnClick = HelpBtnClick
+    Kind = bkHelp
+  end
+  object InterCharDelayEdit: TEdit
+    Left = 216
+    Top = 239
+    Width = 41
+    Height = 21
+    TabOrder = 8
+    OnKeyPress = InterCharDelayEditKeyPress
+  end
+  object CloseOnReceiveComboBox: TEComboBox
+    Left = 200
+    Top = 161
+    Width = 113
+    Height = 21
+    ItemHeight = 13
+    TabOrder = 5
+    OnKeyPress = ComboBoxKeyPress
+    Items.Strings = ('<none>' '"Bye"' '"Exit"' 'Ctrl-Z' '<ESC>')
+    OnDropUp = ComboBoxDropUp
+  end
+  object OnEnterSendComboBox: TEComboBox
+    Left = 200
+    Top = 81
+    Width = 113
+    Height = 21
+    ItemHeight = 13
+    TabOrder = 3
+    OnKeyPress = ComboBoxKeyPress
+    Items.Strings = ('<none>' '0D' '0D0A' '0A' '<NUL>')
+    OnDropUp = ComboBoxDropUp
+  end
+  object NewlineOnReceiveComboBox: TEComboBox
+    Left = 200
+    Top = 121
+    Width = 113
+    Height = 21
+    ItemHeight = 13
+    TabOrder = 4
+    OnKeyPress = ComboBoxKeyPress
+    Items.Strings = ('<none>' '0D' '0D0A' '0A' '<NUL>')
+    OnDropUp = ComboBoxDropUp
+  end
+  object LogFileEdit: TEdit
+    Left = 8
+    Top = 209
+    Width = 249
+    Height = 21
+    TabOrder = 6
+  end
+  object LogFileBtn: TButton
+    Left = 264
+    Top = 209
+    Width = 49
+    Height = 21
+    Caption = 'Open...'
+    TabOrder = 7
+    OnClick = LogFileBtnClick
+  end
+  object ShowNonDispCharsChkBox: TCheckBox
+    Left = 8
+    Top = 8
+    Width = 281
+    Height = 17
+    Caption = 'Show non-displayable characters as hollow rectangles'
+    TabOrder = 0
+  end
+  object LocalEchoOnChkBox: TCheckBox
+    Left = 20
+    Top = 54
+    Width = 161
+    Height = 17
+    Caption = 'Echo sent characters locally'
+    TabOrder = 2
+  end
+  object SendOnEnterChkBox: TCheckBox
+    Left = 8
+    Top = 32
+    Width = 129
+    Height = 17
+    Caption = 'Send only on <Enter>'
+    TabOrder = 1
+    OnClick = SendOnEnterChkBoxClick
+  end
+end

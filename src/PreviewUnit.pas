@@ -20,7 +20,7 @@ var
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 
 end.
 

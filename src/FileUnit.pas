@@ -43,7 +43,7 @@ var      // needed by GetSpecialFolder - see below
                               nFolder   : integer;
                               hToken    : THandle;
                               dwFlags   : DWORD;
-                              lpszPath  : PChar): HRESULT; StDCall = NIL;
+                              lpszPath  : PChar): HRESULT; stdcall = NIL;
 
 implementation
 

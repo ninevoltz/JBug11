@@ -123,9 +123,11 @@ procedure ListMacros;
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 
-uses Main, CmdUnit, MiscUnit, CheckUnit, TermSettingsUnit;
+uses
+  RichEditPort,
+  Main, CmdUnit, MiscUnit, CheckUnit, TermSettingsUnit;
 
 type
   tLineType  = (ltTOF,ltDEFM,ltBegin,ltCmd,ltEnd,ltBOF);
@@ -247,7 +249,7 @@ var
 begin
   with MEEdit do
   begin
-    MEEditStartRow  := SendMessage(Handle,EM_LINEFROMCHAR,SelStart,0);
+    MEEditStartRow  := LineFromChar(MEEdit,SelStart);
     MEEdit.Lines.Delete(MEEditStartRow);
   end;
 end; // procedure TMEForm.DeleteLineAExecute
@@ -305,7 +307,7 @@ var
   P: TPoint;
 begin
   P := Point(X, Y);
-  Result := SendMessage(Memo.Handle, EM_CHARFROMPOS, 0, Longint(@P));
+  Result := CharIndexByPos(Memo, X, Y);
 end; // function MECharIndexByPos
 
 procedure TMEForm.ExecuteLineAExecute(Sender: TObject);
@@ -317,7 +319,7 @@ begin
   begin
 // EM_EXLINEFROMCHAR has the value WM_USER + 54 = 1024 + 54 = 1078
 {Discover the line containing SelStart}
-    MEEditStartRow  := SendMessage(Handle,EM_LINEFROMCHAR,SelStart,0);
+    MEEditStartRow  := LineFromChar(MEEdit,SelStart);
     Buf := Lines[MEEditStartRow];
     if copy(Buf,1,1) = '*' then exit;
     DelComment(Buf,[cdSemiColon,cdDoubleSlash,cdCurlyBrace]);
@@ -723,7 +725,7 @@ begin
       else HelpCtx := IDH_MACROS;
       MessageDlg('Syntax error encountered at line ' + IntToStr(i+1) + CRLF + CRLF +
                  ErrorStrArray[ErrorCode],mtError,[mbOK,mbHelp],HelpCtx);
-      CharIndex := SendMessage(MEForm.MEEdit.Handle,EM_LINEINDEX,i,0);
+      CharIndex := LineIndexOf(MEForm.MEEdit,i);
       MEForm.MEEdit.SelStart := CharIndex;
     end;
   end;
@@ -742,10 +744,10 @@ begin
   with MEForm.MEEdit do
   begin
 {Discover the line containing SelStart}
-    StartRow  := SendMessage(Handle,EM_LINEFROMCHAR,SelStart,0);
+    StartRow  := LineFromChar(MEForm.MEEdit,SelStart);
 
 {Discover the line containing SelStart+SelLength}
-    EndRow    := SendMessage(Handle,EM_LINEFROMCHAR,SelStart+SelLength,0);
+    EndRow    := LineFromChar(MEForm.MEEdit,SelStart+SelLength);
 
 {Indent intermediate lines}
     i := StartRow;
@@ -765,7 +767,7 @@ begin
     Lines.Insert(StartRow,'DEFM ');
 
 {Position cursor to insert macro name}
-    StartChar := SendMessage(Handle,EM_LINEINDEX,StartRow,0);
+    StartChar := LineIndexOf(MEForm.MEEdit,StartRow);
     SelStart  := StartChar + 5;
   end; // with MEForm.Memo1 do
 end; // procedure TMEForm.MakeMacroExecute

@@ -43,7 +43,7 @@ var
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 
 uses FileUnit, TermUnit;
 

@@ -42,7 +42,7 @@ var
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 
 uses BPUnit, Main, LookupUnit;
 

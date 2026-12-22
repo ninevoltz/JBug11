@@ -1,0 +1,238 @@
+object AddToWatchForm: TAddToWatchForm
+  Left = 575
+  Top = 100
+  BorderStyle = bsDialog
+  Caption = 'Add to Watch'
+  ClientHeight = 217
+  ClientWidth = 368
+  Color = clBtnFace
+  DefaultMonitor = dmMainForm
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OnClose = FormClose
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object UDGroupBox: TGroupBox
+    Left = 8
+    Top = 8
+    Width = 353
+    Height = 81
+    Caption = 'User Defined'
+    TabOrder = 0
+    TabStop = True
+    OnEnter = GroupBoxEnter
+    object Label1: TLabel
+      Left = 8
+      Top = 24
+      Width = 38
+      Height = 13
+      Caption = 'Address'
+    end
+    object Label2: TLabel
+      Left = 80
+      Top = 24
+      Width = 99
+      Height = 13
+      Caption = 'Description (optional)'
+    end
+    object Label7: TLabel
+      Left = 80
+      Top = 63
+      Width = 128
+      Height = 13
+      Caption = '(Alphanumeric - no spaces)'
+    end
+    object UDAddrEdit: TEdit
+      Left = 8
+      Top = 40
+      Width = 49
+      Height = 24
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'Courier New'
+      Font.Style = []
+      MaxLength = 4
+      ParentFont = False
+      TabOrder = 0
+      Text = '0000'
+      OnEnter = EditBoxEnter
+      OnExit = UDAddrEditBoxExit
+      OnKeyPress = RelKeyPress
+    end
+    object UDDescEdit: TEdit
+      Left = 80
+      Top = 40
+      Width = 121
+      Height = 21
+      MaxLength = 15
+      TabOrder = 1
+      OnKeyPress = UDDescEditKeyPress
+    end
+    object UDAddBtn: TButton
+      Left = 272
+      Top = 16
+      Width = 73
+      Height = 17
+      Caption = 'Add'
+      TabOrder = 2
+      OnClick = AddBtnClick
+    end
+    object UDAddCloseBtn: TButton
+      Left = 272
+      Top = 40
+      Width = 73
+      Height = 17
+      Caption = 'Add && Close'
+      TabOrder = 3
+      OnClick = AddBtnClick
+    end
+  end
+  object IXGroupBox: TGroupBox
+    Left = 8
+    Top = 96
+    Width = 169
+    Height = 73
+    Caption = 'IX Relative'
+    TabOrder = 1
+    TabStop = True
+    OnEnter = GroupBoxEnter
+    object Label4: TLabel
+      Left = 60
+      Top = 28
+      Width = 17
+      Height = 13
+      Caption = ', X'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object IXComboBox: TComboBox
+      Left = 8
+      Top = 24
+      Width = 49
+      Height = 21
+      ItemHeight = 13
+      MaxLength = 3
+      TabOrder = 0
+      Text = '0'
+      OnEnter = ComboBoxEnter
+      OnExit = ComboBoxExit
+      OnKeyPress = RelKeyPress
+      Items.Strings = ('0' '1' '2' '3' '4' '5' '6' '7' '8' '9' '10')
+    end
+    object IXAddBtn: TButton
+      Left = 88
+      Top = 16
+      Width = 73
+      Height = 17
+      Caption = 'Add'
+      TabOrder = 1
+      OnClick = AddBtnClick
+    end
+    object IXAddCloseBtn: TButton
+      Left = 88
+      Top = 40
+      Width = 73
+      Height = 17
+      Caption = 'Add && Close'
+      TabOrder = 2
+      OnClick = AddBtnClick
+    end
+  end
+  object ViewSymbolBtn: TButton
+    Left = 8
+    Top = 184
+    Width = 137
+    Height = 25
+    Anchors = [akLeft, akBottom]
+    Caption = 'Go to Symbols/Registers'
+    TabOrder = 3
+    OnClick = ViewSymbolBtnClick
+  end
+  object CloseBtn: TBitBtn
+    Left = 198
+    Top = 184
+    Width = 75
+    Height = 25
+    Anchors = [akRight, akBottom]
+    Caption = '&Close'
+    Default = True
+    TabOrder = 4
+    OnClick = CloseBtnClick
+    Glyph.Data = {de010000424dde01000000000000760000002800000024000000120000000100040000000000680100000000000000000000100000001000000000000000000080000080000000808000800000008000800080800000c0c0c000808080000000ff0000ff000000ffff00ff000000ff00ff00ffff0000ffffff00388888888877f7f787f8888888888333333f00004444400888fff444448888888888f333ff8f000033334d5007fff4333388888888883338888f0000333345d50ffff4333333338f888f3338f33f000033334d5d0ffff43333333388788f3338f33f0000333345d50fefe4333333338f878f3338f33f000033334d5d0ffff43333333388788f3338f33f0000333345d50fefe4333333338f878f3338f33f000033334d5d0ffff43333333388788f3338f33f0000333345d50fefe4333333338f878f3338f33f000033334d5d0efef43333333388788f3338f33f0000333345d50fefe4333333338f878f3338f33f000033334d5d0efef43333333388788f3338f33f000033334444444444333333338f8f8ffff8f33f000033333333333333333333338888888888333f00003333330000003333333333333ffffff3333f00003333330aaaa0333333333333888888f3333f00003333330000003333333333338ffff8f3333f0000}
+    NumGlyphs = 2
+  end
+  object HelpBtn: TBitBtn
+    Left = 286
+    Top = 184
+    Width = 75
+    Height = 25
+    Anchors = [akRight, akBottom]
+    TabOrder = 5
+    OnClick = HelpBtnClick
+    Kind = bkHelp
+  end
+  object IYGroupBox: TGroupBox
+    Left = 192
+    Top = 96
+    Width = 169
+    Height = 73
+    Caption = 'IY Relative'
+    TabOrder = 2
+    TabStop = True
+    OnEnter = GroupBoxEnter
+    object Label3: TLabel
+      Left = 60
+      Top = 28
+      Width = 13
+      Height = 13
+      Caption = ',Y'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object IYComboBox: TComboBox
+      Left = 8
+      Top = 24
+      Width = 49
+      Height = 21
+      ItemHeight = 13
+      MaxLength = 3
+      TabOrder = 0
+      Text = '0'
+      OnEnter = ComboBoxEnter
+      OnExit = ComboBoxExit
+      OnKeyPress = RelKeyPress
+      Items.Strings = ('0' '1' '2' '3' '4' '5' '6' '7' '8' '9' '10')
+    end
+    object IYAddBtn: TButton
+      Left = 88
+      Top = 16
+      Width = 73
+      Height = 17
+      Caption = 'Add'
+      TabOrder = 1
+      OnClick = AddBtnClick
+    end
+    object IYAddCloseBtn: TButton
+      Left = 88
+      Top = 40
+      Width = 73
+      Height = 17
+      Caption = 'Add && Close'
+      TabOrder = 2
+      OnClick = AddBtnClick
+    end
+  end
+end

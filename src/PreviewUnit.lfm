@@ -1,0 +1,37 @@
+object PreviewForm: TPreviewForm
+  Left = 69
+  Top = 66
+  Width = 430
+  Height = 443
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderWidth = 3
+  Caption = 'Preview'
+  Color = clBtnFace
+  DefaultMonitor = dmMainForm
+  ParentFont = True
+  PixelsPerInch = 96
+  TextHeight = 13
+  object BitBtn1: TBitBtn
+    Left = 339
+    Top = 384
+    Width = 75
+    Height = 25
+    Anchors = [akRight, akBottom]
+    TabOrder = 0
+    Kind = bkClose
+  end
+  object Memo1: TMemo
+    Left = 0
+    Top = 0
+    Width = 416
+    Height = 377
+    Align = alTop
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    BorderStyle = bsNone
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 1
+    WantReturns = False
+    WordWrap = False
+  end
+end

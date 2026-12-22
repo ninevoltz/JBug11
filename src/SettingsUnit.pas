@@ -264,7 +264,7 @@ uses
   Main, InitUnit, CheckUnit, FileUnit, MemUnit, CFGUnit, Comms1, 
   SymbolUnit, MacroUnit, CalcUnit;
   
-{$R *.DFM}
+{$R *.lfm}
 
 var
   SetData          : tProjDataRecord;

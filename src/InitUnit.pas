@@ -3,7 +3,7 @@ unit InitUnit;
 interface
 
 uses
-  Forms, Controls, Classes, SysUtils, Registry, Dialogs, TypeDefs, Windows,
+  ShellApi,  Forms, Controls, Classes, SysUtils, Registry, Dialogs, TypeDefs, Windows,
   ShlObj, Graphics;
 {
 uses Classes, Forms, SysUtils, Registry, CPort, TypeDefs, Dialogs, Controls,
