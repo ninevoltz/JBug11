@@ -130,6 +130,8 @@ type
     function  GetConnected: Boolean;
     function  GetBytesWaiting: LongInt;
     procedure SetPort(const V: string);
+    procedure SetBaudRateV(const V: TBaudRate);
+    procedure SetCustomBaudV(const V: LongWord);
     procedure SetConnected(const V: Boolean);
     procedure ApplyTermios;
     function  ResolveDevice(const AName: string): string;
@@ -157,8 +159,8 @@ type
   published
     property Port: string read FPort write SetPort;
     property Connected: Boolean read GetConnected write SetConnected default False;
-    property BaudRate: TBaudRate read FBaudRate write FBaudRate default br9600;
-    property CustomBaudRate: LongWord read FCustomBaud write FCustomBaud default 9600;
+    property BaudRate: TBaudRate read FBaudRate write SetBaudRateV default br9600;
+    property CustomBaudRate: LongWord read FCustomBaud write SetCustomBaudV default 9600;
     property Parity: TParityObj read FParity write FParity;
     property StopBits: TStopBits read FStopBits write FStopBits default sbOneStopBit;
     property DataBits: TDataBits read FDataBits write FDataBits default dbEight;
@@ -193,8 +195,9 @@ const
   TCIOFLUSH = 2;
   TIOCMBIS  = LongInt($5416);
   TIOCMBIC  = LongInt($5417);
-  TIOCSBRK  = LongInt($5418);
-  TIOCCBRK  = LongInt($541A);
+  TCSBRK    = LongInt($5409);  // arg 1 = drain output (tcdrain)
+  TIOCSBRK  = LongInt($5427);
+  TIOCCBRK  = LongInt($5428);
   BOTHER    = $2000;      // 0o10000
   CBAUD     = $020F;      // 0o10017
   CS8       = $30;
@@ -245,6 +248,15 @@ procedure TReaderThread.FeedByte(B : Byte);
 begin
   case FParmrkState of
     0: if B = $FF then FParmrkState := 1
+       else if B = $00 then
+       begin
+         { HC11 bootstrap 'break' arrives through FTDI as plain NUL bytes:
+           Windows VCP maps them to EV_BREAK, Linux leaves them unmarked.
+           Emulate Windows: NUL == break. JBug11 nulls OnBreak during the
+           only phase where real NUL data flows (talker upload echo). }
+         FBreakSeen := True;
+         FKeep[FN] := B; Inc(FN);
+       end
        else begin FKeep[FN] := B; Inc(FN); end;
     1: case B of
          $FF: begin FKeep[FN] := $FF; Inc(FN); end;          // FF FF -> data FF, stay armed
@@ -296,7 +308,9 @@ begin
     begin
       if FN > 0 then FPort.RingPush(FKeep[0], FN);
       if FBreakSeen then FPort.FBreakPending := True;
-      TThread.Synchronize(nil, @DoEvents);
+      { Queue, never Synchronize: the UI thread may be mid-upload and
+        pumping no events; blocking there starves the fd read loop. }
+      TThread.Queue(nil, @DoEvents);
     end;
   end;
 end;
@@ -431,6 +445,46 @@ begin
   end;
 end;
 
+procedure TComPort.SetBaudRateV(const V: TBaudRate);
+begin
+  if FBaudRate <> V then
+  begin
+    FBaudRate := V;
+    if FConnected then ApplyTermios;
+  end;
+end;
+
+procedure TComPort.SetCustomBaudV(const V: LongWord);
+begin
+  if FCustomBaud <> V then
+  begin
+    FCustomBaud := V;
+    FBaudRate := brCustom;   // Custom is authoritative whenever it is set,
+    if FConnected then ApplyTermios;   // mirroring the original CPort behaviour
+  end;
+end;
+
+procedure SetFtdiLatency(const PortName: string);
+var
+  Base : string;
+  F : TextFile;
+begin
+  { FTDI default 16 ms latency wrecks per-byte TX pacing at low baud and
+    delays RX bursts; force 1 ms (needed for HC11 bootstrap upload). }
+  if Copy(PortName,1,5) <> '/dev/' then Exit;
+  Base := Copy(PortName,6,MaxInt);
+  if Pos('/',Base) > 0 then Exit;
+  if Pos('ttyUSB',Base) <> 1 then Exit;
+  AssignFile(F, '/sys/bus/usb-serial/devices/'+Base+'/latency_timer');
+  try
+    Rewrite(F);
+    WriteLn(F, '1');
+    CloseFile(F);
+  except
+    // permission or not-FTDI: live with default latency
+  end;
+end;
+
 procedure TComPort.ApplyTermios;
 var
   t : TTermios2;
@@ -469,6 +523,7 @@ begin
   if SerialIoctl(FHandle, TCSETS2, @t) <> 0 then
     raise EInOutError.CreateFmt('Cannot configure serial port (%d): %s',
       [fpGetErrNo, SysErrorMessage(fpGetErrNo)]);
+  SetFtdiLatency(FPort);
 end;
 
 procedure TComPort.SetDTRLine(Value: Boolean);
@@ -609,19 +664,57 @@ begin
         [fpGetErrNo, SysErrorMessage(fpGetErrNo)]);
     end;
     Inc(p, n); Dec(remaining, n); Inc(Result, n);
+    { Pace TX like Windows WriteFile: drain the shift register so callers
+      that time serial protocols between Write calls (talker upload!)
+      see real character timing, not kernel-buffer speed.
+      FSync is RE-USED as a reader-thread gate, not a writer mutex:
+      readers block only for the raw write / the drain, never both, so
+      echo bytes arriving during a 9-second upload keep being drained
+      into the ring instead of overflowing the kernel tty buffer. }
+    { Drain only at the end of MULTI-byte writes (command strings):
+      a per-byte drain here adds ~35 ms inter-character gaps through
+      FTDI, overrunning the HC11 boot loader's listen timeout and
+      killing the talker download. Single-byte Write calls (the upload
+      loop) must leave the tty queue packed so the UART paces the wire
+      continuously at exactly 1 baud-period per byte, like Windows. }
+    if (FHandle >= 0) and (Count > 1) then SerialIoctl(FHandle, TCSBRK, Pointer(1));
   end;
 end;
 
 function TComPort.ReadStr(var Str: string; Count: LongInt): LongInt;
 var
-  buf : array of Byte;
+  got, m, quiet : LongInt;
+  chunk : string;
 begin
-  SetLength(buf, Count);
-  Result := 0;
-  if Count > 0 then Result := Read(buf[0], Count);
-  SetLength(Str, Result);
-  if Result > 0 then Move(buf[0], Str[1], Result);
+  { Windows CPort ReadStr blocks on COMMTIMEOUTS: return when Count bytes
+    are in, or after a long inter-character gap / overall timeout. }
+  Str := '';
+  got := 0;
+  quiet := 0;
+  while got < Count do
+  begin
+    SetLength(chunk, Count - got);
+    m := RingPull(chunk[1], Count - got);
+    if m > 0 then
+    begin
+      SetLength(chunk, m);
+      Str := Str + chunk;
+      Inc(got, m);
+      quiet := 0;
+    end
+    else
+    begin
+      Sleep(5);
+      Inc(quiet, 5);
+      if (got = 0) and (quiet >= 1000 + Count * 10) then Break; // Windows-style total timeout
+      if (got > 0)  and (quiet >= 300)  then Break;     // stream went idle
+      if (got = 0) and (quiet > 30000) then Break;      // safety
+    end;
+    if not FConnected then Break;
+  end;
+  Result := got;
 end;
+
 
 function TComPort.WriteStr(const Str: string): LongInt;
 begin
