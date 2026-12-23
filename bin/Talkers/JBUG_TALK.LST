@@ -1,0 +1,516 @@
+JBug_Talk.asm    1                                                             ; JB assembly file for talkers
+JBug_Talk.asm    2                                                             
+JBug_Talk.asm    3                                                             ; This file may be used to assemble talkers for A, E and F1 variants of the MC68HC11
+JBug_Talk.asm    4                                                             
+JBug_Talk.asm    5                                                             ; This assembly language file will produce talkers identical with the Motorola ones,
+JBug_Talk.asm    6                                                             ; but note that a leading $FF must be added to establish the baud rate.
+JBug_Talk.asm    7                                                             
+JBug_Talk.asm    8                                                             ; Use the conditional assemby commands below to select the type of interrupt
+JBug_Talk.asm    9                                                             ; control mechanism which JBug11 will use to get control of the MCU:
+JBug_Talk.asm    10                                                            
+JBug_Talk.asm    11                 IntType      EQU      $00                  ; $00 for a .BOO talker not using XIRQ
+JBug_Talk.asm    12                                                            ; $01 for a .XOO talker using XIRQ
+JBug_Talk.asm    13                                                            
+JBug_Talk.asm    14                                                            ; Select where the stack will go:
+JBug_Talk.asm    15                                                            
+JBug_Talk.asm    16                 Stack        EQU      $00ED                ; for A and 811E2
+JBug_Talk.asm    17                                                            ;Stack  EQU $01FF  ; for E0, E1, E9
+JBug_Talk.asm    18                                                            ;Stack  EQU $02FF  ; for E20
+JBug_Talk.asm    19                                                            ;Stack  EQU $03FF  ; for F1
+JBug_Talk.asm    20                                                            
+JBug_Talk.asm    21                                                            
+JBug_Talk.asm    22                 RegBase      EQU      $1000                ; Base address for control registers
+JBug_Talk.asm    23                 oSCSR        EQU      $2E                  ; Offset to SCI status register
+JBug_Talk.asm    24                 oSCDR        EQU      $2F                  ; Offset to SCI data register
+JBug_Talk.asm    25                 oBAUD        EQU      $2B                  ; Offset to the BAUD register
+JBug_Talk.asm    26                 oSCCR1       EQU      $2C                  ; Offset to SCI control register 1
+JBug_Talk.asm    27                 oSCCR2       EQU      $2D                  ; Offset to SCI control register 2
+JBug_Talk.asm    28                 SCSR         EQU      RegBase + oSCSR      ; SCI status register
+JBug_Talk.asm    29                 SCDR         EQU      RegBase + oSCDR      ; SCI data register
+JBug_Talk.asm    30                                                            
+JBug_Talk.asm    31                                                            
+JBug_Talk.asm    32                 talker_start EQU      $0000                
+JBug_Talk.asm    33                                                            
+JBug_Talk.asm    34                              ORG      talker_start         
+JBug_Talk.asm    35                                                            
+JBug_Talk.asm    36                                                            ; Set the stack pointer SP to a suitable value for the chip
+JBug_Talk.asm    37                                                            
+JBug_Talk.asm    38   0000 8e00ed                LDS      #Stack               
+JBug_Talk.asm    39                                                            
+JBug_Talk.asm    40                                                            ; Set up the SCI for communication with the host
+JBug_Talk.asm    41                                                            
+JBug_Talk.asm    42   0003 ce1000                LDX      #RegBase             
+JBug_Talk.asm    43   0006 6f2c                  CLR      oSCCR1,X             ; Clear SCCR1, i.e. 1 start, 8 data,
+JBug_Talk.asm    44                                                            ; 1 stop; and idle-line wake-up
+JBug_Talk.asm    45                                                            
+JBug_Talk.asm    46                                                            ; Load the BAUD and SCCR2 registers. BAUD is loaded with $30 for a communication rate
+JBug_Talk.asm    47                                                            ; of 9612 with an 8MHz crystal. This is the closest available rate to 9600, and quite
+JBug_Talk.asm    48                                                            ; close enough to work with the UART in PC's
+JBug_Talk.asm    49                                                            
+JBug_Talk.asm    50                                                            ; SCCR2 is loaded with either $2C for a .BOO type talker, or $0C for an .XOO one.
+JBug_Talk.asm    51                                                            
+JBug_Talk.asm    52                                                            ; $2C means:
+JBug_Talk.asm    53                                                            ; TIE Transmit interrupt enable  = 0
+JBug_Talk.asm    54                                                            ; TCIE Transmit complete interrupt enable = 0
+JBug_Talk.asm    55                                                            ; RIE Receive interrupt enable  = 1 for a .BOO talker
+JBug_Talk.asm    56                                                            ; ILIE Idle line interrupt enable  = 0
+JBug_Talk.asm    57                                                            ; TE Transmit enable    = 1
+JBug_Talk.asm    58                                                            ; RE Receive enable    = 1
+JBug_Talk.asm    59                                                            ; RWU Receiver wake-up   = 0
+JBug_Talk.asm    60                                                            ; SBK Send break    = 0
+JBug_Talk.asm    61                                                            
+JBug_Talk.asm    62                                                            ; $0C means:
+JBug_Talk.asm    63                                                            ; TIE Transmit interrupt enable  = 0
+JBug_Talk.asm    64                                                            ; TCIE Transmit complete interrupt enable = 0
+JBug_Talk.asm    65                                                            ; RIE Receive interrupt enable  = 0 for an .XOO talker
+JBug_Talk.asm    66                                                            ; ILIE Idle line interrupt enable  = 0
+JBug_Talk.asm    67                                                            ; TE Transmit enable    = 1
+JBug_Talk.asm    68                                                            ; RE Receive enable    = 1
+JBug_Talk.asm    69                                                            ; RWU Receiver wake-up   = 0
+JBug_Talk.asm    70                                                            ; SBK Send break    = 0
+JBug_Talk.asm    71                                                            
+JBug_Talk.asm    73   0008 cc302c                LDD      #$302C               
+JBug_Talk.asm    78                                                            
+JBug_Talk.asm    79   000b a72b                  STAA     oBAUD,X              ; 9600 baud. $2B is the BAUD register offset
+JBug_Talk.asm    80                                                            
+JBug_Talk.asm    81                                                            ;
+JBug_Talk.asm    82   000d e72d                  STAB     oSCCR2,X             ; See note above
+JBug_Talk.asm    83                                                            
+JBug_Talk.asm    85   000f 8640                  LDAA     #$40                 ; CCR = - X - - - - - -
+JBug_Talk.asm    86                                                            ; i.e. XIRQ\ disabled, IRQ\ enabled
+JBug_Talk.asm    92                                                            
+JBug_Talk.asm    93   0011 06                    TAP                           ; Transfer to CCR
+JBug_Talk.asm    94                                                            
+JBug_Talk.asm    95                                                            ;
+JBug_Talk.asm    96   0012 7e0012   talker_idle  JMP      talker_idle          ; Hang-around loop
+JBug_Talk.asm    97                                                            
+JBug_Talk.asm    98   0015 b6102e   sci_srv      LDAA     SCSR                 ; Load A with the SCI status register
+JBug_Talk.asm    99   0018 8420                  ANDA     #$20                 ; AND it with the RDRF mask
+JBug_Talk.asm    100                                                           ; (receive data register full)
+JBug_Talk.asm    101  001a 27f9                  BEQ      sci_srv              ; loop back if RDRF is zero
+JBug_Talk.asm    102                                                           
+JBug_Talk.asm    103                                                           ; Talker code to process received byte
+JBug_Talk.asm    104                                                           
+JBug_Talk.asm    105  001c b6102f                LDAA     SCDR                 ; Load A with SCDR, the SCI Data Register
+JBug_Talk.asm    106                                                           
+JBug_Talk.asm    107                                                           ; Echo the received character back to the host in inverted form
+JBug_Talk.asm    108                                                           ; inverted as a safety precaution?
+JBug_Talk.asm    109                                                           
+JBug_Talk.asm    110  001f 43                    COMA                          ; Do a one's complement
+JBug_Talk.asm    111  0020 8d46                  BSR      OutSci               ; and echo to host
+JBug_Talk.asm    112                                                           
+JBug_Talk.asm    113                                                           ; The most significant bit of command bytes is used as a flag that what follows is a
+JBug_Talk.asm    114                                                           ; command to read or write the CPU inherent registers. This bit is tested next, by the
+JBug_Talk.asm    115                                                           ; Branch if Plus (BPL) operation, remembering that the command byte has been inverted
+JBug_Talk.asm    116                                                           
+JBug_Talk.asm    117  0022 2a51                  BPL      Inh1                 ; branch if inherent register command
+JBug_Talk.asm    118                                                           
+JBug_Talk.asm    119                                                           ; Else read byte count from host into ACCB
+JBug_Talk.asm    120                                                           
+JBug_Talk.asm    121  0024 8d33                  BSR      InSci                ; Read byte count from host
+JBug_Talk.asm    122                                                           
+JBug_Talk.asm    123  0026 8f                    XGDX                          ; Save command & byte count in IX
+JBug_Talk.asm    124                                                           
+JBug_Talk.asm    125                                                           ; Read the high address byte from host into ACCA, then read low address byte into ACCB
+JBug_Talk.asm    126                                                           
+JBug_Talk.asm    127  0027 8d30                  BSR      InSci                ; Read
+JBug_Talk.asm    128  0029 17                    TBA                           ; Result returns in B, so move to A
+JBug_Talk.asm    129  002a 8d2d                  BSR      InSci                ; Read
+JBug_Talk.asm    130                                                           
+JBug_Talk.asm    131                                                           ; Restore (inverted) command byte to A, byte count to B, and save address in IX
+JBug_Talk.asm    132                                                           
+JBug_Talk.asm    133  002c 8f                    XGDX                          
+JBug_Talk.asm    134                                                           
+JBug_Talk.asm    135                                                           ; Is the command a 'memory read'?  Check by comparing the (inverted) command with $FE
+JBug_Talk.asm    136                                                           ; This implies original memory read command is $01
+JBug_Talk.asm    137                                                           
+JBug_Talk.asm    138  002d 81fe                  CMPA     #$FE                 
+JBug_Talk.asm    139  002f 260d                  BNE      RxSrv1               ; Maybe it's a 'memory write' command ?
+JBug_Talk.asm    140                                                           
+JBug_Talk.asm    141                                                           ; Following section reads memory and sends it to the host
+JBug_Talk.asm    142                                                           
+JBug_Talk.asm    143  0031 a600     TReadMem     LDAA     $00,X                ; Fetch byte from memory
+JBug_Talk.asm    144  0033 8d33                  BSR      OutSci               ; Send byte to host
+JBug_Talk.asm    145  0035 17                    TBA                           ; Save byte count
+JBug_Talk.asm    146  0036 8d21                  BSR      InSci                ; Wait for host acknowledgement (may be any char)
+JBug_Talk.asm    147  0038 16                    TAB                           ; Restore byte count
+JBug_Talk.asm    148  0039 08                    INX                           ; Increment address
+JBug_Talk.asm    149  003a 5a                    DECB                          ; Decrement byte count
+JBug_Talk.asm    150  003b 26f4                  BNE      TreadMem             ; branch until done
+JBug_Talk.asm    151  003d 3b                    RTI                           ; Return to idle loop or user code
+JBug_Talk.asm    152                                                           
+JBug_Talk.asm    153                                                           ; Is the command a 'memory write'?  Check by comparing the (inverted) command with $BE
+JBug_Talk.asm    154                                                           ; This implies original memory write command is $41
+JBug_Talk.asm    155                                                           
+JBug_Talk.asm    156  003e 81be     RxSrv1       CMPA     #$BE                 ; If unrecognised command received simply return
+JBug_Talk.asm    157  0040 2616                  BNE      NullSrv              ; i.e. branch to an RTI
+JBug_Talk.asm    158                                                           
+JBug_Talk.asm    159                                                           ; Following section writes bytes from the host to memory
+JBug_Talk.asm    160                                                           
+JBug_Talk.asm    161  0042 17                    TBA                           ; Save byte count in A
+JBug_Talk.asm    162                                                           
+JBug_Talk.asm    163                                                           ; Read the next byte from the host.  Byte goes into B
+JBug_Talk.asm    164                                                           
+JBug_Talk.asm    165  0043 8d14     TWritMem     BSR      InSci                ; Read byte
+JBug_Talk.asm    166  0045 e700                  STAB     $00,X                ; Store it at the next address
+JBug_Talk.asm    167                                                           
+JBug_Talk.asm    168                                                           ; Run a 'wait' loop to allow for external EEPROM.  The value of the LDY operand has to
+JBug_Talk.asm    169                                                           ; be adjusted to allow for the time it takes to program the EEPROM. In the standard
+JBug_Talk.asm    170                                                           ; talker this value is 1.
+JBug_Talk.asm    171                                                           
+JBug_Talk.asm    172                                                           ; The loop takes 7 cycles, so with an 8 MHz crytal and 2 MHz E clock, the loop time
+JBug_Talk.asm    173                                                           ; is 7 * 0.5 µs = 3.5 µs. So for a delay of 5 ms, we need to load IY with
+JBug_Talk.asm    174                                                           ; 5000/3.5 = 1429  This facility is used for the MicroStamp11 'D' series talker
+JBug_Talk.asm    175                                                           
+JBug_Talk.asm    176  0047 18ce0001              LDY      #$0001               ; Set up wait loop and run
+JBug_Talk.asm    177  004b 1809     WaitPoll     DEY                           ; [4]
+JBug_Talk.asm    178  004d 26fc                  BNE      WaitPoll             ; [3]
+JBug_Talk.asm    179                                                           
+JBug_Talk.asm    180  004f e600                  LDAB     $00,X                ; Read stored byte, and
+JBug_Talk.asm    181  0051 f7102f                STAB     SCDR                 ; echo back to host
+JBug_Talk.asm    182                                                           
+JBug_Talk.asm    183  0054 08                    INX                           ; Increment memory location
+JBug_Talk.asm    184  0055 4a                    DECA                          ; Decrement byte count
+JBug_Talk.asm    185  0056 26eb                  BNE      TWritMem             ; until all done
+JBug_Talk.asm    186                                                           
+JBug_Talk.asm    187  0058 3b       NullSrv      RTI                           
+JBug_Talk.asm    188                                                           
+JBug_Talk.asm    189                                                           ; SUBROUTINES TO SEND AND RECEIVE A SINGLE BYTE ***************************************
+JBug_Talk.asm    190                                                           
+JBug_Talk.asm    191                                                           ; InSCI gets the received byte from the host PC via the SCI. Byte is returned in B
+JBug_Talk.asm    192                                                           
+JBug_Talk.asm    193  0059 f6102e   InSCI        LDAB     SCSR                 ; Load B from the SCI status register
+JBug_Talk.asm    194                                                           
+JBug_Talk.asm    195                                                           ; Test B against $0A, %00001010, for a 'break' character being received.  If a 'break'
+JBug_Talk.asm    196                                                           ; character is received, then the OR and/or FE flags will be set
+JBug_Talk.asm    197                                                           
+JBug_Talk.asm    198                                                           ; TDRE Transmit data register empty = ? (? = irrelevent)
+JBug_Talk.asm    199                                                           ; TC Transmit complete  = ?
+JBug_Talk.asm    200                                                           ; RDRF Receive data register full = ?
+JBug_Talk.asm    201                                                           ; IDLE Idle-line detect  = ?
+JBug_Talk.asm    202                                                           ; OR Overrun error   = 0
+JBug_Talk.asm    203                                                           ; NF Noise flag   = ?
+JBug_Talk.asm    204                                                           ; FE Framing error   = 0
+JBug_Talk.asm    205                                                           ; 0     = ?
+JBug_Talk.asm    206                                                           
+JBug_Talk.asm    207  005c c50a                  BITB     #$0A                 ; If break detected, then
+JBug_Talk.asm    208  005e 26a0                  BNE      talker_start         ; branch to $0000 - restart talker
+JBug_Talk.asm    209                                                           
+JBug_Talk.asm    210                                                           ; Test B against the RDRF mask, $20, %0010:0000
+JBug_Talk.asm    211                                                           
+JBug_Talk.asm    212                                                           ; TDRE Transmit data register empty = ?
+JBug_Talk.asm    213                                                           ; TC Transmit complete  = ?
+JBug_Talk.asm    214                                                           ; RDRF Receive data register full = 1
+JBug_Talk.asm    215                                                           ; IDLE Idle-line detect  = ?
+JBug_Talk.asm    216                                                           ; OR Overrun error   = ?
+JBug_Talk.asm    217                                                           ; NF Noise flag   = ?
+JBug_Talk.asm    218                                                           ; FE Framing error   = ?
+JBug_Talk.asm    219                                                           ; 0 (always reads zero)  = ?
+JBug_Talk.asm    220                                                           
+JBug_Talk.asm    221  0060 c420                  ANDB     #$20                 ; If RDRF not set then
+JBug_Talk.asm    222  0062 27f5                  BEQ      InSci                ; listen for char from host
+JBug_Talk.asm    223                                                           
+JBug_Talk.asm    224                                                           ; Read data received from host and return it in B
+JBug_Talk.asm    225                                                           
+JBug_Talk.asm    226  0064 f6102f                LDAB     SCDR                 
+JBug_Talk.asm    227  0067 39                    RTS                           
+JBug_Talk.asm    228                                                           
+JBug_Talk.asm    229                                                           ;
+JBug_Talk.asm    230                                                           ; OutSCI is the subroutine which transmits a byte from the SCI to the host PC
+JBug_Talk.asm    231                                                           ; Byte to send in A on entry
+JBug_Talk.asm    232                                                           
+JBug_Talk.asm    233  0068 188f     OutSci       XGDY                          ; save A and B in IY
+JBug_Talk.asm    234  006a b6102e   OutSci1      LDAA     SCSR                 ; Load A from the SCI status register
+JBug_Talk.asm    235                                                           
+JBug_Talk.asm    236                                                           ; If TDRE, the Transmit Data Register Empty flag is not set then loop round.
+JBug_Talk.asm    237                                                           ; Not by chance, the TDRE flag is the msb of the SCI status register
+JBug_Talk.asm    238                                                           
+JBug_Talk.asm    239  006d 2afb                  BPL      OutSci1              
+JBug_Talk.asm    240                                                           
+JBug_Talk.asm    241  006f 188f                  XGDY                          ; Restore A and B
+JBug_Talk.asm    242  0071 b7102f                STAA     SCDR                 ; Send byte
+JBug_Talk.asm    243  0074 39                    RTS                           
+JBug_Talk.asm    244                                                           
+JBug_Talk.asm    245                                                           ; READING AND WRITING THE CPU INHERENT REGISTERS **************************************
+JBug_Talk.asm    246                                                           
+JBug_Talk.asm    247                                                           ; Now decide which CPU inherent register command was sent.  If command is to read the
+JBug_Talk.asm    248                                                           ; MCU registers then the one's complement of the command will be $7E (command = $81)
+JBug_Talk.asm    249                                                           
+JBug_Talk.asm    250  0075 817e     Inh1         CMPA     #$7E                 
+JBug_Talk.asm    251  0077 260c                  BNE      Inh2                 ; Maybe a write of the registers?
+JBug_Talk.asm    252                                                           
+JBug_Talk.asm    253                                                           ; READ REGISTERS
+JBug_Talk.asm    254                                                           
+JBug_Talk.asm    255  0079 30       Inh1a        TSX                           ; Store stack pointer in IX
+JBug_Talk.asm    256  007a 8f                    XGDX                          ; then to D
+JBug_Talk.asm    257                                                           
+JBug_Talk.asm    258                                                           ; Send stack pointer to host, high byte first. Note that the value sent is SP+1 because
+JBug_Talk.asm    259                                                           ; the TSX command increments SP on transfer to IX
+JBug_Talk.asm    260                                                           
+JBug_Talk.asm    261  007b 8deb                  BSR      OutSci               ; Send byte
+JBug_Talk.asm    262  007d 17                    TBA                           
+JBug_Talk.asm    263  007e 8de8                  BSR      OutSci               ; Send byte
+JBug_Talk.asm    264                                                           
+JBug_Talk.asm    265  0080 30                    TSX                           ; Again store stack pointer to IX
+JBug_Talk.asm    266                                                           
+JBug_Talk.asm    267                                                           ; Use TReadMem to send 9 bytes on the stack
+JBug_Talk.asm    268                                                           
+JBug_Talk.asm    269  0081 c609                  LDAB     #$09                 
+JBug_Talk.asm    270  0083 20ac                  BRA      TReadMem             
+JBug_Talk.asm    271                                                           
+JBug_Talk.asm    272                                                           ; If the command was to write MCU registers, then the one's complement of the command
+JBug_Talk.asm    273                                                           ; would be $3E (command = $C1)
+JBug_Talk.asm    274                                                           
+JBug_Talk.asm    275  0085 813e     Inh2         CMPA     #$3E                 ; If not $3E then
+JBug_Talk.asm    276  0087 2612                  BNE      SwiSrv1              ; Maybe to service an SWI?
+JBug_Talk.asm    277                                                           
+JBug_Talk.asm    278                                                           ; WRITE REGISTERS
+JBug_Talk.asm    279                                                           
+JBug_Talk.asm    280                                                           ; Get stack pointer from host, high byte first. Note that the host needs to send SP+1
+JBug_Talk.asm    281                                                           ; because the TXS operation will decrement the IX value by 1 on transfer to SP.
+JBug_Talk.asm    282                                                           
+JBug_Talk.asm    283  0089 8dce                  BSR      InSci                
+JBug_Talk.asm    284  008b 17                    TBA                           
+JBug_Talk.asm    285  008c 8dcb                  BSR      InSci                
+JBug_Talk.asm    286                                                           
+JBug_Talk.asm    287  008e 8f                    XGDX                          ; Move to IX
+JBug_Talk.asm    288  008f 35                    TXS                           ; and copy to Stack Pointer
+JBug_Talk.asm    289                                                           
+JBug_Talk.asm    290                                                           ; Use TWritMem to get the next nine bytes from the host onto the stack
+JBug_Talk.asm    291                                                           
+JBug_Talk.asm    292  0090 8609                  LDAA     #$09                 
+JBug_Talk.asm    293  0092 20af                  BRA      TWritMem             
+JBug_Talk.asm    294                                                           
+JBug_Talk.asm    295                                                           ;
+JBug_Talk.asm    296                                                           ; Breakpoints generated by SWI instructions cause this routine to run
+JBug_Talk.asm    297                                                           ; The code $4A is sent to the host as a signal that a breakpoint has been reached
+JBug_Talk.asm    298                                                           
+JBug_Talk.asm    299  0094 864a     swi_srv      LDAA     #$4A                 
+JBug_Talk.asm    300  0096 8dd0                  BSR      OutSci               
+JBug_Talk.asm    301                                                           
+JBug_Talk.asm    302                                                           ; Now enter idle loop until the acknowledge signal is received from the host (also $4A)
+JBug_Talk.asm    303                                                           
+JBug_Talk.asm    304  0098          SWIidle      EQU      *                    
+JBug_Talk.asm    305                                                           
+JBug_Talk.asm    307  0098 0e                    CLI                           ; Enable interrupts
+JBug_Talk.asm    312                                                           
+JBug_Talk.asm    313  0099 20fd                  BRA      SWIidle              
+JBug_Talk.asm    314                                                           
+JBug_Talk.asm    315                                                           ; If command from host is an acknowledgement of breakpoint ($B5 complemented, = $4A),
+JBug_Talk.asm    316                                                           ; then the stack pointer is unwound 9 places, ie to where it was before the host
+JBug_Talk.asm    317                                                           ; acknowledged the SWI
+JBug_Talk.asm    318                                                           
+JBug_Talk.asm    319  009b 814a     SwiSrv1      CMPA     #$4A                 
+JBug_Talk.asm    320  009d 26b9                  BNE      NullSrv              ; branch to $0058 (NullSrv). If not
+JBug_Talk.asm    321                                                           ; $4A then simply return
+JBug_Talk.asm    322                                                           
+JBug_Talk.asm    323                                                           ; HOST SERVICE SWI
+JBug_Talk.asm    324                                                           
+JBug_Talk.asm    325  009f 30                    TSX                           ; Copy stack pointer to IX
+JBug_Talk.asm    326  00a0 c609                  LDAB     #$09                 ; Load B with 9
+JBug_Talk.asm    327  00a2 3a                    ABX                           ; Add 9 to IX
+JBug_Talk.asm    328  00a3 35                    TXS                           ; Copy IX to the stack pointer
+JBug_Talk.asm    329                                                           
+JBug_Talk.asm    330                                                           ; Send the breakpoint return address to the host, high byte first. Note that the address
+JBug_Talk.asm    331                                                           ; sent is actually the one immediately following the address at which the break occurred.
+JBug_Talk.asm    332                                                           
+JBug_Talk.asm    333  00a4 ec07                  LDD      $07,X                
+JBug_Talk.asm    334  00a6 8dc0                  BSR      OutSci               
+JBug_Talk.asm    335  00a8 17                    TBA                           
+JBug_Talk.asm    336  00a9 8dbd                  BSR      OutSci               
+JBug_Talk.asm    337                                                           
+JBug_Talk.asm    338                                                           ; Alter the value of PC on the return stack to be the address of the SWIidle routine, so
+JBug_Talk.asm    339                                                           ; that after sending the CPU registers to the host the CPU will enter the idle routine
+JBug_Talk.asm    340                                                           
+JBug_Talk.asm    341  00ab cc0098                LDD      #SwiIdle             ; Force idle loop on return from breakpoint
+JBug_Talk.asm    342                                                           ; processing
+JBug_Talk.asm    343  00ae ed07                  STD      $07,X                
+JBug_Talk.asm    344  00b0 20c7                  BRA      Inh1A                ; Return all CPU registers to host
+JBug_Talk.asm    345                                                           
+JBug_Talk.asm    346                                                           ; END OF TALKER CODE ******************************************************************
+JBug_Talk.asm    347                                                           
+JBug_Talk.asm    348                                                           ; Following space is blank
+JBug_Talk.asm    349                                                           
+JBug_Talk.asm    350  00b2 00000000 TalkEnd      FCB      0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 
+JBug_Talk.asm    351                                                           
+JBug_Talk.asm    352                                                           ; Interrupt pseudo-vectors.  Unlabelled interrupts all point to NullSrv which is an
+JBug_Talk.asm    353                                                           ; RTI instruction
+JBug_Talk.asm    354                                                           
+JBug_Talk.asm    355  00c4 7e0015                JMP      sci_srv              ; SCI -> sci_srv
+JBug_Talk.asm    356  00c7 7e0058                JMP      NullSrv              ; SPI
+JBug_Talk.asm    357  00ca 7e0058                JMP      NullSrv              ; PAIE
+JBug_Talk.asm    358  00cd 7e0058                JMP      NullSrv              ; PAO
+JBug_Talk.asm    359  00d0 7e0058                JMP      NullSrv              ; TO
+JBug_Talk.asm    360  00d3 7e0058                JMP      NullSrv              ; TOC5
+JBug_Talk.asm    361  00d6 7e0058                JMP      NullSrv              ; TOC4
+JBug_Talk.asm    362  00d9 7e0058                JMP      NullSrv              ; TOC3
+JBug_Talk.asm    363  00dc 7e0058                JMP      NullSrv              ; TOC2
+JBug_Talk.asm    364  00df 7e0058                JMP      NullSrv              ; TOC1
+JBug_Talk.asm    365  00e2 7e0058                JMP      NullSrv              ; TIC3
+JBug_Talk.asm    366  00e5 7e0058                JMP      NullSrv              ; TIC2
+JBug_Talk.asm    367  00e8 7e0058                JMP      NullSrv              ; TIC1
+JBug_Talk.asm    368  00eb 7e0058                JMP      NullSrv              ; RTI
+JBug_Talk.asm    369  00ee 7e0058                JMP      NullSrv              ; IRQ\
+JBug_Talk.asm    370                                                           
+JBug_Talk.asm    372  00f1 7e0058   xirq_jmp     JMP      NullSrv              ; XIRQ\ -> Nullsrv
+JBug_Talk.asm    377                                                           
+JBug_Talk.asm    378  00f4 7e0094                JMP      swi_srv              ; SWI
+JBug_Talk.asm    379                                                           
+JBug_Talk.asm    380  00f7          swi_jmp      EQU      * - 2                ; label refers to address
+JBug_Talk.asm    381                                                           
+JBug_Talk.asm    382  00f7 7e0000                JMP      talker_start         ; Illegal opcode -> restart
+JBug_Talk.asm    383                                                           
+JBug_Talk.asm    384  00fa          illop_jmp    EQU      * - 2                ; label refers to address
+JBug_Talk.asm    385                                                           
+JBug_Talk.asm    386  00fa 7e0058                JMP      NullSrv              ; COP fail
+JBug_Talk.asm    387  00fd 7e0058                JMP      NullSrv              ; Clock Monitor fail
+JBug_Talk.asm    388                                                           
+JBug_Talk.asm    389                                                           ; COMMUNICATION FLOW - PC <--> TALKER **********************************************
+JBug_Talk.asm    390                                                           
+JBug_Talk.asm    391                                                           ; Read Memory Bytes
+JBug_Talk.asm    392                                                           
+JBug_Talk.asm    393                                                           ; 1. Host sends $01
+JBug_Talk.asm    394                                                           ; 2. MCU replies with $FE (one's complement of $01)
+JBug_Talk.asm    395                                                           ; 3. Host sends byte count ($00 to $FF)
+JBug_Talk.asm    396                                                           ; 4. Host sends high byte of address
+JBug_Talk.asm    397                                                           ; 5. Host sends low byte of address
+JBug_Talk.asm    398                                                           
+JBug_Talk.asm    399                                                           ; 6. MCU  sends first byte of memory
+JBug_Talk.asm    400                                                           ; 7. Host acknowledges with any old byte
+JBug_Talk.asm    401                                                           
+JBug_Talk.asm    402                                                           ; 8. Repeat 6 & 7 until all bytes read
+JBug_Talk.asm    403                                                           
+JBug_Talk.asm    404                                                           ; Write Memory bytes
+JBug_Talk.asm    405                                                           
+JBug_Talk.asm    406                                                           ; 1. Host sends $41
+JBug_Talk.asm    407                                                           ; 2. MCU replies with $BE (one's complement of $41)
+JBug_Talk.asm    408                                                           ; 3. Host sends byte count ($00 to $FF)
+JBug_Talk.asm    409                                                           ; 4. Host sends high byte of address
+JBug_Talk.asm    410                                                           ; 5. Host sends low byte of address
+JBug_Talk.asm    411                                                           
+JBug_Talk.asm    412                                                           ; 6. Host sends first byte of memory
+JBug_Talk.asm    413                                                           ; 7. MCU acknowledges by echoing same byte
+JBug_Talk.asm    414                                                           
+JBug_Talk.asm    415                                                           ; 8. Repeat 6 & 7 until all bytes sent
+JBug_Talk.asm    416                                                           
+JBug_Talk.asm    417                                                           ; Read MCU Registers
+JBug_Talk.asm    418                                                           
+JBug_Talk.asm    419                                                           ; 1. Host sends $81
+JBug_Talk.asm    420                                                           ; 2. MCU replies with $7E
+JBug_Talk.asm    421                                                           ; 3. MCU  sends high byte of Stack Pointer } Note 1
+JBug_Talk.asm    422                                                           ; 4. MCU  sends low byte of Stack Pointer }
+JBug_Talk.asm    423                                                           
+JBug_Talk.asm    424                                                           ; 5. MCU  sends lowest byte on stack
+JBug_Talk.asm    425                                                           ; 6. Host acknowledges with any old byte
+JBug_Talk.asm    426                                                           
+JBug_Talk.asm    427                                                           ; 7. Repeat steps 5 & 6 for a total of 9 times
+JBug_Talk.asm    428                                                           ;  Bytes are sent in this order:
+JBug_Talk.asm    429                                                           ;  CCR
+JBug_Talk.asm    430                                                           ;  B
+JBug_Talk.asm    431                                                           ;  A
+JBug_Talk.asm    432                                                           ;  IXH
+JBug_Talk.asm    433                                                           ;  IXL
+JBug_Talk.asm    434                                                           ;  IYH
+JBug_Talk.asm    435                                                           ;  IYL
+JBug_Talk.asm    436                                                           ;  PCH
+JBug_Talk.asm    437                                                           ;  PCL
+JBug_Talk.asm    438                                                           
+JBug_Talk.asm    439                                                           ; Write MCU Registers
+JBug_Talk.asm    440                                                           
+JBug_Talk.asm    441                                                           ; 1. Host sends $C1
+JBug_Talk.asm    442                                                           ; 2. MCU replies with $3E
+JBug_Talk.asm    443                                                           ; 3. Host sends high byte of Stack Pointer } Note 2
+JBug_Talk.asm    444                                                           ; 4. Host sends low byte of Stack Pointer }
+JBug_Talk.asm    445                                                           
+JBug_Talk.asm    446                                                           ; 5. Host sends lowest byte on stack
+JBug_Talk.asm    447                                                           ; 6. MCU acknowledges by echoing same byte
+JBug_Talk.asm    448                                                           
+JBug_Talk.asm    449                                                           ; 7. Repeat steps 5 & 6 for a total of 9 times
+JBug_Talk.asm    450                                                           ;  Bytes are sent in this order:
+JBug_Talk.asm    451                                                           ;  CCR
+JBug_Talk.asm    452                                                           ;  B
+JBug_Talk.asm    453                                                           ;  A
+JBug_Talk.asm    454                                                           ;  IXH
+JBug_Talk.asm    455                                                           ;  IXL
+JBug_Talk.asm    456                                                           ;  IYH
+JBug_Talk.asm    457                                                           ;  IYL
+JBug_Talk.asm    458                                                           ;  PCH
+JBug_Talk.asm    459                                                           ;  PCL
+JBug_Talk.asm    460                                                           
+JBug_Talk.asm    461                                                           ;
+JBug_Talk.asm    462                                                           ; Software Interrupt
+JBug_Talk.asm    463                                                           
+JBug_Talk.asm    464                                                           ; When an SWI is encountered, the MCU transmits the character $4A (ASCII
+JBug_Talk.asm    465                                                           ; letter 'J'). This triggers JBug11 to make use of the following routine:
+JBug_Talk.asm    466                                                           
+JBug_Talk.asm    467                                                           ; SWI Service Routine
+JBug_Talk.asm    468                                                           
+JBug_Talk.asm    469                                                           ; 1. Host sends $B5
+JBug_Talk.asm    470                                                           ; 2. MCU replies with $4A
+JBug_Talk.asm    471                                                           
+JBug_Talk.asm    472                                                           ; 3. MCU sends high byte of breakpoint address } Note 3
+JBug_Talk.asm    473                                                           ; 4. MCU sends low byte of breakpoint address }
+JBug_Talk.asm    474                                                           
+JBug_Talk.asm    475                                                           ; 5. MCU sends high byte of Stack Pointer  } Note 1
+JBug_Talk.asm    476                                                           ; 6. MCU sends low byte of Stack Pointer  }
+JBug_Talk.asm    477                                                           ; 7. MCU sends lowest byte on stack
+JBug_Talk.asm    478                                                           ; 8. Host acknowledges by echoing any old byte
+JBug_Talk.asm    479                                                           
+JBug_Talk.asm    480                                                           ; 9. Repeat steps 7 & 8 for a total of 9 times
+JBug_Talk.asm    481                                                           ;  Bytes are sent in this order:
+JBug_Talk.asm    482                                                           ;  CCR
+JBug_Talk.asm    483                                                           ;  B
+JBug_Talk.asm    484                                                           ;  A
+JBug_Talk.asm    485                                                           ;  IXH
+JBug_Talk.asm    486                                                           ;  IXL
+JBug_Talk.asm    487                                                           ;  IYH
+JBug_Talk.asm    488                                                           ;  IYL
+JBug_Talk.asm    489                                                           ;  PCH } Note 4
+JBug_Talk.asm    490                                                           ;  PCL }
+JBug_Talk.asm    491                                                           
+JBug_Talk.asm    492                                                           ; NOTES
+JBug_Talk.asm    493                                                           
+JBug_Talk.asm    494                                                           ; 1 The MCU sends the actual value of the stack pointer plus 1
+JBug_Talk.asm    495                                                           ; 2 The host must send the desired value of the stack pointer plus 1
+JBug_Talk.asm    496                                                           ; 3 The MCU sends the actual value of the breakpoint plus 1
+JBug_Talk.asm    497                                                           ; 4 The value of PC returned by the SWI service routine is always the address
+JBug_Talk.asm    498                                                           ; of SwiIdle.
+
+
+************************* MACRO USE - ALPHABETIC ORDER ***********************
+No macros were defined.
+
+*********************** SYMBOL TABLE - ALPHABETIC ORDER **********************
+Symbol                            Value   References
+
+illop_jmp                         00f8    0
+Inh1                              0075    1
+Inh1a                             0079    1
+Inh2                              0085    1
+InSCI                             0059    8
+IntType                           0000    0
+NullSrv                           0058   19
+oBAUD                             002b    1
+oSCCR1                            002c    1
+oSCCR2                            002d    1
+oSCDR                             002f    1
+oSCSR                             002e    1
+OutSci                            0068    7
+OutSci1                           006a    1
+RegBase                           1000    3
+RxSrv1                            003e    1
+SCDR                              102f    4
+sci_srv                           0015    2
+SCSR                              102e    3
+Stack                             00ed    1
+swi_jmp                           00f5    0
+swi_srv                           0094    1
+SWIidle                           0098    2
+SwiSrv1                           009b    1
+TalkEnd                           00b2    0
+talker_idle                       0012    1
+talker_start                      0000    3
+TReadMem                          0031    2
+TWritMem                          0043    2
+WaitPoll                          004b    1
+xirq_jmp                          00f1    0

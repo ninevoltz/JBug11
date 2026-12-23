@@ -1,0 +1,237 @@
+Talk_K.asm       1                                                             * JB assembly file for talkers
+Talk_K.asm       2                                                             *
+Talk_K.asm       3                                                             * This file may be used to assemble talkers for 'K' variants of the MC68HC11
+Talk_K.asm       4                                                             *
+Talk_K.asm       5                                                             * Use the conditional assemby commands below to select the
+Talk_K.asm       6                                                             * type of interrupt control mechanism.
+Talk_K.asm       7                                                             *
+Talk_K.asm       8                  IntType      EQU      $00                  ; $00 for a .BOO talker not using XIRQ
+Talk_K.asm       9                                                             ; $01 for a .XOO talker using XIRQ
+Talk_K.asm       10                                                            *
+Talk_K.asm       11                                                            *
+Talk_K.asm       12                 RegBase      EQU      $0000                ; Base address for control registers
+Talk_K.asm       13                 SCBDH        EQU      $0070                ; SCI baud rate control high
+Talk_K.asm       14                 SCBDL        EQU      $0071                ; SCI baud rate control low
+Talk_K.asm       15                 SCCR1        EQU      $0072                ; SCI control register 1
+Talk_K.asm       16                 SCCR2        EQU      $0073                ; SCI control register 2
+Talk_K.asm       17                 SCSR1        EQU      $0074                ; SCI status register 1
+Talk_K.asm       18                 SCDR         EQU      $0077                ; SCI data register
+Talk_K.asm       19                                                            *
+Talk_K.asm       20                 talker_start EQU      $0080                
+Talk_K.asm       21                 BootVect     EQU      $00C4                
+Talk_K.asm       22                 StackTop     EQU      $037F                
+Talk_K.asm       23                                                            *
+Talk_K.asm       24                                                            *
+Talk_K.asm       25                              ORG      talker_start         
+Talk_K.asm       26                                                            *
+Talk_K.asm       27                                                            
+Talk_K.asm       28   0080 8e037f                LDS      #StackTop            ; Stack at top of on-chip RAM
+Talk_K.asm       29   0083 7f0072                CLR      SCCR1                ; Clear SCCR1, i.e. 1 start, 8 data,
+Talk_K.asm       30                                                            ; 1 stop, idle line wake-up
+Talk_K.asm       31   0086 cc001a                LDD      #$001A               ; 9600 Baud with an 8 MHz crystal
+Talk_K.asm       32   0089 dd70                  STD      SCBDH                ; Fills in SCBDH and SCBDL
+Talk_K.asm       33                                                            *
+Talk_K.asm       34                                                            * Now set up the SCI control register 2.  Send either $2c or $0C
+Talk_K.asm       35                                                            * depending on the type of talker interrupt
+Talk_K.asm       36                                                            *
+Talk_K.asm       37                                                            * $2C means:
+Talk_K.asm       38                                                            * TIE Transmit interrupt enable  = 0
+Talk_K.asm       39                                                            * TCIE Transmit complete interrupt enable = 0
+Talk_K.asm       40                                                            * RIE Receive interrupt enable  = 1 for .BOO talker
+Talk_K.asm       41                                                            * ILIE Idle line interrupt enable  = 0
+Talk_K.asm       42                                                            * TE Transmit enable    = 1
+Talk_K.asm       43                                                            * RE Receive enable    = 1
+Talk_K.asm       44                                                            * RWU Receiver wake-up   = 0
+Talk_K.asm       45                                                            * SBK Send break    = 0
+Talk_K.asm       46                                                            *
+Talk_K.asm       47                                                            * $0C means:
+Talk_K.asm       48                                                            * TIE Transmit interrupt enable  = 0
+Talk_K.asm       49                                                            * TCIE Transmit complete interrupt enable = 0
+Talk_K.asm       50                                                            * RIE Receive interrupt enable  = 0
+Talk_K.asm       51                                                            * ILIE Idle line interrupt enable  = 0
+Talk_K.asm       52                                                            * TE Transmit enable    = 1
+Talk_K.asm       53                                                            * RE Receive enable    = 1
+Talk_K.asm       54                                                            * RWU Receiver wake-up   = 0
+Talk_K.asm       55                                                            * SBK Send break    = 0
+Talk_K.asm       56                                                            *
+Talk_K.asm       58   008b 862c                  LDAA     #$2C                 
+Talk_K.asm       63                                                            *
+Talk_K.asm       64   008d 9773                  STAA     SCCR2                
+Talk_K.asm       65                                                            *
+Talk_K.asm       66                                                            * Set up the Condition Code Register
+Talk_K.asm       67                                                            *
+Talk_K.asm       69   008f 8640                  LDAA     #$40                 
+Talk_K.asm       74                                                            *
+Talk_K.asm       75   0091 06                    TAP                           
+Talk_K.asm       76                                                            *
+Talk_K.asm       77   0092 7e0100                JMP      talker_idle          ; Jump to the body of the talker
+Talk_K.asm       78                                                            *
+Talk_K.asm       79                                                            * Interrupt pseudo-vectors.  Unlabelled interrupts all point to NullSrv which is an
+Talk_K.asm       80                                                            * RTI instruction
+Talk_K.asm       81                                                            *
+Talk_K.asm       82                              ORG      BootVect             
+Talk_K.asm       83   00c4 7e0103                JMP      SciSrv               ; SCI -> SCIsrv
+Talk_K.asm       84   00c7 7e0143                JMP      NullSrv              ; SPI
+Talk_K.asm       85   00ca 7e0143                JMP      NullSrv              ; PAIE
+Talk_K.asm       86   00cd 7e0143                JMP      NullSrv              ; PAO
+Talk_K.asm       87   00d0 7e0143                JMP      NullSrv              ; TO
+Talk_K.asm       88   00d3 7e0143                JMP      NullSrv              ; TOC5
+Talk_K.asm       89   00d6 7e0143                JMP      NullSrv              ; TOC4
+Talk_K.asm       90   00d9 7e0143                JMP      NullSrv              ; TOC3
+Talk_K.asm       91   00dc 7e0143                JMP      NullSrv              ; TOC2
+Talk_K.asm       92   00df 7e0143                JMP      NullSrv              ; TOC1
+Talk_K.asm       93   00e2 7e0143                JMP      NullSrv              ; TIC3
+Talk_K.asm       94   00e5 7e0143                JMP      NullSrv              ; TIC2
+Talk_K.asm       95   00e8 7e0143                JMP      NullSrv              ; TIC1
+Talk_K.asm       96   00eb 7e0143   AStack       JMP      NullSrv              ; RTI  (used as head of stack on A type chips)
+Talk_K.asm       97   00ee 7e0143                JMP      NullSrv              ; IRQ\
+Talk_K.asm       98                                                            *
+Talk_K.asm       100  00f1 7e0143   xirq_jmp     JMP      NullSrv              ; XIRQ\ -> Nullsrv
+Talk_K.asm       105                                                           *
+Talk_K.asm       106  00f4 7e017e   swi_jmp      JMP      swi_srv              ; SWI
+Talk_K.asm       107  00f7 7e0080                JMP      talker_start         ; Illegal opcode -> restart
+Talk_K.asm       108  00fa 7e0143                JMP      NullSrv              ; COP fail
+Talk_K.asm       109  00fd 7e0143                JMP      NullSrv              ; Clock Monitor fail
+Talk_K.asm       110                                                           *
+Talk_K.asm       111                                                           * For comments on the remainder of this file see the listing JBug_Talk.asm
+Talk_K.asm       112                                                           *
+Talk_K.asm       113  0100 7e0100   talker_idle  JMP      talker_idle          
+Talk_K.asm       114  0103 9674     SciSrv       LDAA     SCSR1                
+Talk_K.asm       115  0105 8420                  ANDA     #$20                 
+Talk_K.asm       116  0107 27fa                  BEQ      SciSrv               
+Talk_K.asm       117  0109 9677     RxSrv        LDAA     SCDR                 
+Talk_K.asm       118  010b 43                    COMA                          
+Talk_K.asm       119  010c 8d46                  BSR      OutSci               
+Talk_K.asm       120  010e 2a4f                  BPL      Inh1                 
+Talk_K.asm       121  0110 8d32                  BSR      InSci                
+Talk_K.asm       122  0112 8f                    XGDX                          
+Talk_K.asm       123  0113 8d2f                  BSR      InSci                
+Talk_K.asm       124  0115 17                    TBA                           
+Talk_K.asm       125  0116 8d2c                  BSR      InSci                
+Talk_K.asm       126  0118 8f                    XGDX                          
+Talk_K.asm       127  0119 81fe                  CMPA     #$FE                 
+Talk_K.asm       128  011b 260d                  BNE      RxSrv1               
+Talk_K.asm       129  011d a600     TReadMem     LDAA     $00,X                
+Talk_K.asm       130  011f 8d33                  BSR      OutSci               
+Talk_K.asm       131  0121 17                    TBA                           
+Talk_K.asm       132  0122 8d20                  BSR      InSci                
+Talk_K.asm       133  0124 16                    TAB                           
+Talk_K.asm       134  0125 08                    INX                           
+Talk_K.asm       135  0126 5a                    DECB                          
+Talk_K.asm       136  0127 26f4                  BNE      TReadMem             
+Talk_K.asm       137  0129 3b                    RTI                           
+Talk_K.asm       138                                                           *
+Talk_K.asm       139  012a 81be     RxSrv1       CMPA     #$BE                 
+Talk_K.asm       140  012c 2615                  BNE      NullSrv              
+Talk_K.asm       141  012e 17                    TBA                           
+Talk_K.asm       142  012f 8d13     TWritMem     BSR      InSci                
+Talk_K.asm       143  0131 e700                  STAB     $00,X                
+Talk_K.asm       144  0133 18ce0001              LDY      #$0001               
+Talk_K.asm       145  0137 1809     WaitPoll     DEY                           
+Talk_K.asm       146  0139 26fc                  BNE      WaitPoll             
+Talk_K.asm       147  013b e600                  LDAB     $00,X                
+Talk_K.asm       148  013d d777                  STAB     SCDR                 
+Talk_K.asm       149  013f 08                    INX                           
+Talk_K.asm       150  0140 4a                    DECA                          
+Talk_K.asm       151  0141 26ec                  BNE      TWritMem             
+Talk_K.asm       152  0143 3b       NullSrv      RTI                           
+Talk_K.asm       153  0144 d674     InSci        LDAB     SCSR1                
+Talk_K.asm       154  0146 c50a                  BITB     #$0A                 ; If break not detected, then
+Talk_K.asm       155  0148 2703                  BEQ      InSci1               ;  then continue,
+Talk_K.asm       156  014a 7e0080                JMP      talker_start         ;  else branch to $0080 - restart talker
+Talk_K.asm       157  014d c420     InSci1       ANDB     #$20                 
+Talk_K.asm       158  014f 27f3                  BEQ      InSci                
+Talk_K.asm       159  0151 d677                  LDAB     SCDR                 
+Talk_K.asm       160  0153 39                    RTS                           
+Talk_K.asm       161  0154 188f     OutSci       XGDY                          
+Talk_K.asm       162  0156 9674     OutSci1      LDAA     SCSR1                
+Talk_K.asm       163  0158 2afc                  BPL      OutSci1              
+Talk_K.asm       164  015a 188f                  XGDY                          
+Talk_K.asm       165  015c 9777                  STAA     SCDR                 
+Talk_K.asm       166  015e 39                    RTS                           
+Talk_K.asm       167                                                           *
+Talk_K.asm       168  015f 817e     Inh1         CMPA     #$7E                 
+Talk_K.asm       169  0161 260c                  BNE      Inh2                 
+Talk_K.asm       170  0163 30       Inh1a        TSX                           
+Talk_K.asm       171  0164 8f                    XGDX                          
+Talk_K.asm       172  0165 8ded                  BSR      OutSci               
+Talk_K.asm       173  0167 17                    TBA                           
+Talk_K.asm       174  0168 8dea                  BSR      OutSci               
+Talk_K.asm       175  016a 30                    TSX                           
+Talk_K.asm       176  016b c609                  LDAB     #$09                 
+Talk_K.asm       177  016d 20ae                  BRA      TReadMem             
+Talk_K.asm       178                                                           *
+Talk_K.asm       179  016f 813e     Inh2         CMPA     #$3E                 
+Talk_K.asm       180  0171 2612                  BNE      SwiSrv1              
+Talk_K.asm       181  0173 8dcf                  BSR      InSci                
+Talk_K.asm       182  0175 17                    TBA                           
+Talk_K.asm       183  0176 8dcc                  BSR      InSci                
+Talk_K.asm       184  0178 8f                    XGDX                          
+Talk_K.asm       185  0179 35                    TXS                           
+Talk_K.asm       186  017a 8609                  LDAA     #$09                 
+Talk_K.asm       187  017c 20b1                  BRA      TWritMem             
+Talk_K.asm       188  017e 864a     swi_srv      LDAA     #$4A                 
+Talk_K.asm       189  0180 8dd2                  BSR      OutSci               
+Talk_K.asm       190                                                           *
+Talk_K.asm       191  0182          SwiIdle      EQU      *                    
+Talk_K.asm       192                                                           *
+Talk_K.asm       194  0182 0e                    CLI                           
+Talk_K.asm       199                                                           *
+Talk_K.asm       200  0183 20fd                  BRA      SwiIdle              
+Talk_K.asm       201                                                           *
+Talk_K.asm       202  0185 814a     SwiSrv1      CMPA     #$4A                 
+Talk_K.asm       203  0187 26ba                  BNE      NullSrv              
+Talk_K.asm       204  0189 30                    TSX                           
+Talk_K.asm       205  018a c609                  LDAB     #$09                 
+Talk_K.asm       206  018c 3a                    ABX                           
+Talk_K.asm       207  018d 35                    TXS                           
+Talk_K.asm       208  018e ec07                  LDD      $07,X                
+Talk_K.asm       209  0190 8dc2                  BSR      OutSci               
+Talk_K.asm       210  0192 17                    TBA                           
+Talk_K.asm       211  0193 8dbf                  BSR      OutSci               
+Talk_K.asm       212  0195 cc0182                LDD      #SwiIdle             
+Talk_K.asm       213  0198 ed07                  STD      $07,X                
+Talk_K.asm       214  019a 20c7                  BRA      Inh1a                
+Talk_K.asm       215  019c          TalkEnd      EQU      * - 1                
+Talk_K.asm       216                                                           
+
+
+************************* MACRO USE - ALPHABETIC ORDER ***********************
+No macros were defined.
+
+*********************** SYMBOL TABLE - ALPHABETIC ORDER **********************
+Symbol                            Value   References
+
+AStack                            00eb    0
+BootVect                          00c4    1
+Inh1                              015f    1
+Inh1a                             0163    1
+Inh2                              016f    1
+InSci                             0144    8
+InSci1                            014d    1
+IntType                           0000    0
+NullSrv                           0143   19
+OutSci                            0154    7
+OutSci1                           0156    1
+RegBase                           0000    0
+RxSrv                             0109    0
+RxSrv1                            012a    1
+SCBDH                             0070    1
+SCBDL                             0071    0
+SCCR1                             0072    1
+SCCR2                             0073    1
+SCDR                              0077    4
+SciSrv                            0103    2
+SCSR1                             0074    3
+StackTop                          037f    1
+swi_jmp                           00f4    0
+swi_srv                           017e    1
+SwiIdle                           0182    2
+SwiSrv1                           0185    1
+TalkEnd                           019b    0
+talker_idle                       0100    2
+talker_start                      0080    3
+TReadMem                          011d    2
+TWritMem                          012f    2
+WaitPoll                          0137    1
+xirq_jmp                          00f1    0

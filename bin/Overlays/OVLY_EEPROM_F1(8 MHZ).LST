@@ -1,0 +1,121 @@
+Ovly_Eeprom_F1(8 MHz).asm 1                                                             * JBug11 supplementary talker file for writing to EEPROM on F1 series chips
+Ovly_Eeprom_F1(8 MHz).asm 2                                                             * The s19 file produced from this is used to
+Ovly_Eeprom_F1(8 MHz).asm 3                                                             * overwrite the standard talker (Talk_F1.BOO) in page-zero
+Ovly_Eeprom_F1(8 MHz).asm 4                                                             * memory when programming EEPROM. When the
+Ovly_Eeprom_F1(8 MHz).asm 5                                                             * operation is finished, the standard talker is reinstated.
+Ovly_Eeprom_F1(8 MHz).asm 6                                                             *
+Ovly_Eeprom_F1(8 MHz).asm 7                                                             * This utility is arranged to erase bytes back to $FF if necessary,
+Ovly_Eeprom_F1(8 MHz).asm 8                                                             * before writing them, and to skip the programming of bytes if they
+Ovly_Eeprom_F1(8 MHz).asm 9                                                             * already have the correct value.
+Ovly_Eeprom_F1(8 MHz).asm 10                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 11                 RxSrv1       EQU      $003E                
+Ovly_Eeprom_F1(8 MHz).asm 12                 NullSrv      EQU      $0058                
+Ovly_Eeprom_F1(8 MHz).asm 13                 InSci        EQU      $0059                
+Ovly_Eeprom_F1(8 MHz).asm 14                 Inh1         EQU      $0075                
+Ovly_Eeprom_F1(8 MHz).asm 15                 RegBase      EQU      $1000                
+Ovly_Eeprom_F1(8 MHz).asm 16                 SCDR         EQU      $102F                
+Ovly_Eeprom_F1(8 MHz).asm 17                 PPROG        EQU      $103B                
+Ovly_Eeprom_F1(8 MHz).asm 18                 oPPROG       EQU      $3B                  ; offset to the PPROG register
+Ovly_Eeprom_F1(8 MHz).asm 19                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 20                                                            * Command accepted by this talker for writing EEPROM is:
+Ovly_Eeprom_F1(8 MHz).asm 21                                                            * EEPROM byte write: $02 (1's complement: $FD)
+Ovly_Eeprom_F1(8 MHz).asm 22                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 23                                                            * This file alters two different locations within the talker. The first
+Ovly_Eeprom_F1(8 MHz).asm 24                                                            * alteration puts a different branch destination at RxSrv1 in the standard
+Ovly_Eeprom_F1(8 MHz).asm 25                                                            * talker:
+Ovly_Eeprom_F1(8 MHz).asm 26                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 27                              ORG      RxSrv1               
+Ovly_Eeprom_F1(8 MHz).asm 28   003e 81be                  CMPA     #$BE                 
+Ovly_Eeprom_F1(8 MHz).asm 29   0040 2633                  BNE      RxSrv2               
+Ovly_Eeprom_F1(8 MHz).asm 30                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 31                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 32                                                            * The second alteration overwrites the area of the talker devoted to
+Ovly_Eeprom_F1(8 MHz).asm 33                                                            * processing requests for inherent (register) data, and the routine
+Ovly_Eeprom_F1(8 MHz).asm 34                                                            * which responds to SWI's.  These are not needed during EEPROM writing
+Ovly_Eeprom_F1(8 MHz).asm 35                                                            * operations
+Ovly_Eeprom_F1(8 MHz).asm 36                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 37                              ORG      Inh1                 
+Ovly_Eeprom_F1(8 MHz).asm 38   0075          RxSrv2       EQU      *                    
+Ovly_Eeprom_F1(8 MHz).asm 39   0075 81fd                  CMPA     #$FD                 ; is it (not) EEPROM byte write?
+Ovly_Eeprom_F1(8 MHz).asm 40   0077 26df                  BNE      NullSrv              
+Ovly_Eeprom_F1(8 MHz).asm 41                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 42   0079 17                    TBA                           ; Transfer byte count to A
+Ovly_Eeprom_F1(8 MHz).asm 43                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 44                                                            * At this point in the program:
+Ovly_Eeprom_F1(8 MHz).asm 45                                                            * A  = Byte count
+Ovly_Eeprom_F1(8 MHz).asm 46                                                            * IX = Write address
+Ovly_Eeprom_F1(8 MHz).asm 47                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 48   007a          TWritEE      EQU      *                    
+Ovly_Eeprom_F1(8 MHz).asm 49   007a 8ddd                  BSR      InSci                ; Read byte (byte returns in B)
+Ovly_Eeprom_F1(8 MHz).asm 50   007c 18ce1000              LDY      #RegBase             
+Ovly_Eeprom_F1(8 MHz).asm 51   0080 e100                  CMPB     0,X                  ; Does byte already have desired value?
+Ovly_Eeprom_F1(8 MHz).asm 52   0082 271c                  BEQ      DoneIt               ;  then skip programming cycle
+Ovly_Eeprom_F1(8 MHz).asm 53                                                            
+Ovly_Eeprom_F1(8 MHz).asm 54   0084 36                    PSHA                          ; store A (byte count) temporarily
+Ovly_Eeprom_F1(8 MHz).asm 55                                                            ;  so that this accumulator may be
+Ovly_Eeprom_F1(8 MHz).asm 56                                                            ;  used to check erased state
+Ovly_Eeprom_F1(8 MHz).asm 57   0085 a600                  LDAA     0,X                  ; Fetch current memory value
+Ovly_Eeprom_F1(8 MHz).asm 58   0087 81ff                  CMPA     #$FF                 ; Is it an erased byte?
+Ovly_Eeprom_F1(8 MHz).asm 59   0089 32                    PULA                          
+Ovly_Eeprom_F1(8 MHz).asm 60   008a 270c                  BEQ      TWrit1               ;  then skip the erase cycle
+Ovly_Eeprom_F1(8 MHz).asm 61                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 62   008c 181c3b16              BSET     oPPROG,Y,$16         ; Set 'byte erase' mode
+Ovly_Eeprom_F1(8 MHz).asm 63   0090 e700                  STAB     0,X                  ; Store (any) data to EEPROM address
+Ovly_Eeprom_F1(8 MHz).asm 64   0092 8d16                  BSR      Prog                 
+Ovly_Eeprom_F1(8 MHz).asm 65   0094 18ce1000              LDY      #RegBase             
+Ovly_Eeprom_F1(8 MHz).asm 66                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 67   0098 181c3b02 TWrit1       BSET     oPPROG,Y,$02         ; Set 'byte programming' mode
+Ovly_Eeprom_F1(8 MHz).asm 68   009c e700                  STAB     0,X                  ; Store data to EEPROM address
+Ovly_Eeprom_F1(8 MHz).asm 69   009e 8d0a                  BSR      Prog                 
+Ovly_Eeprom_F1(8 MHz).asm 70                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 71   00a0 e600     DoneIt       LDAB     0,X                  ; Read stored byte, and
+Ovly_Eeprom_F1(8 MHz).asm 72   00a2 f7102f                STAB     SCDR                 ; echo back to host.
+Ovly_Eeprom_F1(8 MHz).asm 73   00a5 08                    INX                           ; Increment memory location
+Ovly_Eeprom_F1(8 MHz).asm 74   00a6 4a                    DECA                          ; Decrement byte count
+Ovly_Eeprom_F1(8 MHz).asm 75   00a7 26d1                  BNE      TWritEE              ; until all done
+Ovly_Eeprom_F1(8 MHz).asm 76   00a9 3b                    RTI                           
+Ovly_Eeprom_F1(8 MHz).asm 77                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 78   00aa 181c3b01 Prog         BSET     oPPROG,Y,$01         ; Turn on EPGM
+Ovly_Eeprom_F1(8 MHz).asm 79   00ae 18ce0fa0              LDY      #4000                ; Delay 10 ms = 2857 x (4+3) x 0.5µs
+Ovly_Eeprom_F1(8 MHz).asm 80   00b2 1809     DlyLoop      DEY                           ; [4 cycles]
+Ovly_Eeprom_F1(8 MHz).asm 81   00b4 26fc                  BNE      DlyLoop              ; [3 cycles]
+Ovly_Eeprom_F1(8 MHz).asm 82   00b6 7f103b                CLR      PPROG                ; turn off high voltage & set to read mode
+Ovly_Eeprom_F1(8 MHz).asm 83   00b9 39                    RTS                           
+Ovly_Eeprom_F1(8 MHz).asm 84                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 85                                                            * Interaction with the outside world:
+Ovly_Eeprom_F1(8 MHz).asm 86                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 87                                                            * write EEPROM bytes
+Ovly_Eeprom_F1(8 MHz).asm 88                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 89                                                            * 1. Host sends $02
+Ovly_Eeprom_F1(8 MHz).asm 90                                                            * 2. MCU replies with $FD (one's complement of $02)
+Ovly_Eeprom_F1(8 MHz).asm 91                                                            * 3. Host sends byte count ($00 to $FF)
+Ovly_Eeprom_F1(8 MHz).asm 92                                                            * 4. Host sends high byte of address
+Ovly_Eeprom_F1(8 MHz).asm 93                                                            * 5. Host sends low byte of address
+Ovly_Eeprom_F1(8 MHz).asm 94                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 95                                                            * 6. Host sends first byte for EEPROM
+Ovly_Eeprom_F1(8 MHz).asm 96                                                            * 7. MCU acknowledges by echoing same byte
+Ovly_Eeprom_F1(8 MHz).asm 97                                                            *
+Ovly_Eeprom_F1(8 MHz).asm 98                                                            * 8. Repeat 6 & 7 until all bytes sent
+Ovly_Eeprom_F1(8 MHz).asm 99                                                            
+
+
+************************* MACRO USE - ALPHABETIC ORDER ***********************
+No macros were defined.
+
+*********************** SYMBOL TABLE - ALPHABETIC ORDER **********************
+Symbol                            Value   References
+
+DlyLoop                           00b2    1
+DoneIt                            00a0    1
+Inh1                              0075    1
+InSci                             0059    1
+NullSrv                           0058    1
+oPPROG                            003b    3
+PPROG                             103b    1
+Prog                              00aa    2
+RegBase                           1000    2
+RxSrv1                            003e    1
+RxSrv2                            0075    1
+SCDR                              102f    1
+TWrit1                            0098    1
+TWritEE                           007a    1

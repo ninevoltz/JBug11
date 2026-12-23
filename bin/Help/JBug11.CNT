@@ -1,0 +1,61 @@
+
+:Base JBUG11.HLP
+:Title Help for JBug11
+
+1 Getting Started
+2 Getting Started=IDH_GETTING_STARTED
+2 Screen Layout=IDH_SCREEN_LAYOUT
+2 Hardware=IDH_HARDWARE
+2 Quick Tour=IDH_QUICK_TOUR
+1 Introduction
+2 Introduction to JBug11=IDH_INTRODUCTION_TO_JBUG11
+2 Supporting Files=IDH_SUPPORTING_FILES
+2 Philosophy=IDH_PHILOSOPHY
+2 Import=IDH_IMPORT
+1 How Do I ...
+2 Configure JBug11
+3 Settings Dialog=IDH_SETTINGS_DIALOG
+2 List Memory
+3 List Memory=IDH_LIST_MEMORY
+Register Display and Change=IDH_REGISTER_DISPLAY_AND_CHANGE
+2 Change memory
+3 Alter CONFIG=IDH_ALTERING_CONFIG
+Duplicate Memory=IDH_DUPLICATE_MEMORY
+Fill Memory=IDH_FILL_MEMORY
+Load Memory=IDH_LOAD_MEMORY
+Modify Memory=IDH_MODIFY_MEMORY
+2 Run a program
+3 Go (Run)=IDH_GO__RUN_
+Stop=IDH_STOP
+2 Trace a program
+3 Trace=IDH_TRACE
+Step Over=IDH_STEP_OVER
+2 Use other commands
+3 Set Breakpoints=IDH_SET_BREAKPOINTS
+Clear Breakpoints=IDH_CLEAR_BREAKPOINTS
+Compare Memory=IDH_COMPARE_MEMORY
+Cyclic Redundancy Check=IDH_CYCLIC_REDUNDANCY_CHECK
+Bulk Erase EEPROM=IDH_BULK_ERASE_EEPROM
+Find Bytes=IDH_FIND_BYTES
+Save Memory=IDH_SAVE_MEMORY
+Terminal Window Menu Items=IDH_TERMINAL_WINDOW_MENU_ITEMS
+2 Automate JBug11
+3 Automation=IDH_AUTOMATION
+Macros=IDH_MACROS
+Autostart Macro=IDH_AUTOSTART_MACRO
+Replaceable Parameters=IDH_REPLACEABLE_PARAMETERS
+Playing and Recording Macros=IDH_PLAYING_AND_RECORDING_MACROS
+Macro Editor=IDH_MACRO_EDITOR
+2 Use the Terminal Window
+3 Using the Terminal Window=IDH_TERMINAL_WINDOW
+Terminal Demonstration Program=IDH_TERMINAL_DEMONSTRATION_PROGRAM
+2 Uninstall JBug11
+3 Uninstalling=IDH_UNINSTALLING
+1 Troubleshooting 
+2 Command Line Errors=IDH_COMMAND_LINE_ERRORS
+2 Communication errors=IDH_COMMS_ERROR
+2 Echo errors=IDH_ECHO_ERROR
+2 Diagnostics=IDH_DIAGNOSTICS
+1 Support
+2 Error Report=IDH_ERROR_REPORT 
+

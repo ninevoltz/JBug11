@@ -1,0 +1,64 @@
+$x000,PA7,PA6,PA5,PA4,PA3,PA2,PA1,PA0,PORTA,"I/O Port A (3 In only, 5 Out only)",S
+$x001,0,0,0,0,0,0,0,0,,Reserved,S
+$x002,0,0,CWOM,0,0,0,0,0,,Parallel I/O Control Register,S
+$x003,PC7,PC6,PC5,PC4,PC3,PC2,PC1,PC0,PORTC,I/O Port C,S
+$x004,PB7,PB6,PB5,PB4,PB3,PB2,PB1,PB0,PORTB,I/O Port B,S
+$x005,0,0,0,0,0,0,0,0,,Reserved,S
+$x006,DDB7,DDB6,DDB5,DDB4,DDB3,DDB2,DDB1,DDB0,DDRB,Data Direction for Port B,S
+$x007,DDC7,DDC6,DDC5,DDC4,DDC3,DDC2,DDC1,DDC0,DDRC,Data Direction for Port C,S
+$x008,0,0,PD5,PD4,PD3,PD2,PD1,PD0,PORTD,I/O Port D,S
+$x009,0,0,DDD5,DDD4,DDD3,DDD2,DDD1,DDD0,DDRD,Data Direction for Port D,S
+$x00A,0,0,0,0,0,0,0,0,,Reserved,S
+$x00B,FOC1,FOC2,FOC3,FOC4,FOC5,0,0,0,CFORC,Compare Force Register,S
+$x00C,OC1M7,OC1M6,OC1M5,OC1M4,OC1M3,0,0,0,OC1M,OC1 Action Mask Register,S
+$x00D,OC1D7,OC1D6,OC1D5,OC1D4,OC1D3,0,0,0,OC1D,OC1 Action Data Register,S
+$x00E,X,X,X,X,X,X,X,X,TCNTH,Timer Counter Register (High),H
+$x00F,X,X,X,X,X,X,X,X,TCNTL,Timer Counter Register (Low),L
+$x010,X,X,X,X,X,X,X,X,TIC1H,Input Capture 1 Register (High),H
+$x011,X,X,X,X,X,X,X,X,TIC1L,Input Capture 1 Register (Low),L
+$x012,X,X,X,X,X,X,X,X,TIC2H,Input Capture 2 Register (High),H
+$x013,X,X,X,X,X,X,X,X,TIC2L,Input Capture 2 Register (Low),L
+$x014,X,X,X,X,X,X,X,X,TIC3H,Input Capture 3 Register (High),H
+$x015,X,X,X,X,X,X,X,X,TIC3L,Input Capture 3 Register (Low),L
+$x016,X,X,X,X,X,X,X,X,TOC1H,Output Compare 1 Register (High),H
+$x017,X,X,X,X,X,X,X,X,TOC1L,Output Compare 1 Register (Low),L
+$x018,X,X,X,X,X,X,X,X,TOC2H,Output Compare 2 Register (High),H
+$x019,X,X,X,X,X,X,X,X,TOC2L,Output Compare 2 Register (Low),L
+$x01A,X,X,X,X,X,X,X,X,TOC3H,Output Compare 3 Register (High),H
+$x01B,X,X,X,X,X,X,X,X,TOC3L,Output Compare 3 Register (Low),L
+$x01C,X,X,X,X,X,X,X,X,TOC4H,Output Compare 4 Register (High),H
+$x01D,X,X,X,X,X,X,X,X,TOC4L,Output Compare 4 Register (Low),L
+$x01E,X,X,X,X,X,X,X,X,TI4/O5,Input Capture 4/Output compare 5 (High),H
+$x01F,X,X,X,X,X,X,X,X,TI4/O5,Input Capture 4/Output compare 5 (Low),L
+$x020,OM2,OL2,OM3,OL3,OM4,OL4,OM5,OL5,TCTL1,Timer Control Register 1,S
+$x021,EDG4B,EDG4A,EDG1B,EDG1A,EDG2B,EDG2A,EDG3B,EDG3A,TCTL2,Timer Control Register 2,S
+$x022,OC1I,OC2I,OC3I,OC4I,I4/O5I,IC1I,IC2I,IC3I,TMSK1,Main Timer Interrupt Mask Register 1,S
+$x023,OC1F,OC2F,OC3F,OC4F,I4/O5F,IC1F,IC2F,IC3F,TFLG1,Main Timer Interrupt Flag Register 1,S
+$x024,TOI,RTII,PAOVI,PAII,0,0,PR1,PR0,TMSK2,Main Timer Interrupt Mask Register 2,S
+$x025,TOF,RTIF,PAOVF,PAIF,0,0,0,0,TFLG2,Main Timer Interrupt Flag Register 2,S
+$x026,DDRA7,PAEN,PAMOD,PEDGE,DDRA3,I4/O5,RTR1,RTR0,PACTL,Pulse Accumulator Control Register,S
+$x027,X,X,X,X,X,X,X,X,PACNT,Pulse Accumulator Count Register,S
+$x028,SPIE,SPE,DWOM,MSTR,CPOL,CPHA,SPR1,SPR0,SPCR,SPI Control Register,S
+$x029,SPIF,WCOL,0,MODF,0,0,0,0,SPSR,SPI Status Register,S
+$x02A,X,X,X,X,X,X,X,X,SPDR,SPI Date In/Out,S
+$x02B,TCLR,(SCP2),SCP1,SCP0,RCKB,SCR2,SCR1,SCR0,BAUD,SPI Baud Rate Control,S
+$x02C,R8,T8,0,M,WAKE,0,0,0,SCCR1,SCI Control Register 1,S
+$x02D,TIE,TCIE,RIE,ILIE,TE,RE,RWU,SBK,SCCR2,SCI Control Register 2,S
+$x02E,TDRE,TC,RDRF,IDLE,OR,NF,FE,0,SCSR,SCI Status Register,S
+$x02F,X,X,X,X,X,X,X,X,SCDR,"SCI Data (Read RDR, Write TDR)",S
+$x030,0,0,0,0,0,0,0,0,,Reserved,S
+$x031,0,0,0,0,0,0,0,0,,Reserved,S
+$x032,0,0,0,0,0,0,0,0,,Reserved,S
+$x033,0,0,0,0,0,0,0,0,,Reserved,S
+$x034,0,0,0,0,0,0,0,0,,Reserved,S
+$x035,0,0,0,0,0,0,0,0,,Reserved,S
+$x036,0,0,0,0,0,0,0,0,,Reserved,S
+$x037,0,0,0,0,0,0,0,0,,Reserved,S
+$x038,0,0,0,0,0,0,0,0,,Reserved,S
+$x039,0,0,IRQE,DLY,CME,0,CR1,CR0,OPTION,System Configuration Options,S
+$x03A,X,X,X,X,X,X,X,X,COPRST,Arm/Reset COP Timer Circuitry,S
+$x03B,0,0,0,0,0,0,0,0,,Reserved,S
+$x03C,RBOOT,SMOD,MDA,IRVNE,PSEL3,PSEL2,PSEL1,PSEL0,HPRIO,Highest Priority I-bit Interrupt and Misc,S
+$x03D,RAM3,RAM2,RAM1,RAM0,REG3,REG2,REG1,REG0,INIT,RAM - I/O Mapping Register,S
+$x03E,TILOP,0,OCCR,CBYP,DISR,FCM,FCOP,0,TEST1,Factory TEST Control Register,S
+$x03F,0,0,0,0,0,NOCOP,ROMON,0,CONFIG,Reset Configuration Register,S
