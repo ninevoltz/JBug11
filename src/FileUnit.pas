@@ -43,7 +43,7 @@ var      // needed by GetSpecialFolder - see below
                               nFolder   : integer;
                               hToken    : THandle;
                               dwFlags   : DWORD;
-                              lpszPath  : PChar): HRESULT; StDCall = NIL;
+                              lpszPath  : PChar): HRESULT; stdcall = NIL;
 
 implementation
 
@@ -549,12 +549,11 @@ begin
   try
     if length(ExtractFileName(ProjectFileName)) = 0
     then begin
-      MessageDlg('No project file specified' + CRLF + CRLF +
-                 chr(149) + ' Open another project' + CRLF +
-                 'or' + CRLF +
-                 chr(149) + ' Start a new project' + CRLF + CRLF +
-                 '(First-time users should consult' + CRLF +
-                 'Help>Getting Started)',mtInformation,[mbOK],0);
+      if (MainForm <> nil) and (MainForm.OWEdit <> nil)
+      then MainForm.OWEdit.Lines.Add(
+        'No project file specified: use File>New or File>Open.')
+      else
+        MessageDlg('No project file specified',mtInformation,[mbOK],0);
 //      Prog.FN_Project := '';
       Prog.FN_Project := DetokenizeFileName('[JBug11]\Projects\');
       exit;
@@ -610,6 +609,9 @@ function DeTokenizeFileName(FName : string) : string;
 begin
   Result := StringReplace(FName,LaunchDirToken,LaunchDirFull,[rfIgnoreCase]);
   Result := StringReplace(Result,MyDocsDirToken,MyDocsDirFull,[rfIgnoreCase]);
+{$IFNDEF MSWINDOWS}
+  Result := StringReplace(Result,'\','/',[rfReplaceAll]);
+{$ENDIF}
 end; // function DeTokenizeFileName
 
 {Procedure to detokenize all the file names in DefaultProjData}

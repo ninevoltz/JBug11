@@ -86,7 +86,7 @@ begin
     SEInfo.cbSize := SizeOf(TShellExecuteInfo) ;
     with SEInfo do begin
       fMask  := SEE_MASK_NOCLOSEPROCESS;
-      Wnd    := Application.Handle;
+      Wnd    := Pointer(Application.Handle);
       lpFile := PChar(FileName) ;
 
 // ParamStr can contain the application parameters.
@@ -106,9 +106,9 @@ begin
       nShow := SW_SHOWNORMAL;
     end;
 
-    if not ShellExecuteEx(@SEInfo)
+    if not ShellExecuteEx(SEInfo)
     then begin
-      ExitCode := SEInfo.hInstApp;
+      ExitCode := Cardinal(PtrInt(SEInfo.hInstApp));
       ShowMessage(FileName + CRLF + 'failed with error code: ' + IntToStr(ExitCode)) ;
     end;
   finally

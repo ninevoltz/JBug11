@@ -45,7 +45,7 @@ var
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 
 uses Main, CFGUnit, FileUnit, PreviewUnit, MiscUnit, InitUnit;
 

@@ -53,7 +53,7 @@ implementation
 
 uses Main, CmdUnit, LookupUnit;
 
-{$R *.DFM}
+{$R *.lfm}
 
 procedure ClearSymbolList;
 var

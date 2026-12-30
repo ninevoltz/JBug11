@@ -1,0 +1,16 @@
+* Map file for 711D3 series chips. Note that operations involving
+* the inherent registers, for example running and tracing, are not
+* possible with the talker associated with this map file.
+*
+* Name of constant must be spelled correctly
+* At least one space or tab must separate the name from the value
+* Comments must begin with an asterisk in column 1, or a semicolon
+*
+talker_start	$0040	; Talker code start address
+talker_idle	$0052	; Talker code idle loop address
+swi_srv		$FF21	; Talker's SWI service address for break points
+swi_jmp		$00F5	; SWI vector
+illop_jmp	$00F8	; Illegal opcode vector
+*
+* Note that future versions may introduce additional constants
+*

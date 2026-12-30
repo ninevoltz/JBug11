@@ -1,0 +1,79 @@
+Ovly_Eprom_711D3.asm 1                                                             ; JBug11 overlay file for programming EPROM on 711D3 chips
+Ovly_Eprom_711D3.asm 2                                                             ; The s19 file produced from this is used to
+Ovly_Eprom_711D3.asm 3                                                             ; overwrite the special talker (Talk_711D3.BOO) in page-zero
+Ovly_Eprom_711D3.asm 4                                                             ; memory when programming EPROM. When the
+Ovly_Eprom_711D3.asm 5                                                             ; operation is finished, the standard talker is reinstated.
+Ovly_Eprom_711D3.asm 6                                                             
+Ovly_Eprom_711D3.asm 7                                                             ; This utility is arranged to skip the programming of bytes which
+Ovly_Eprom_711D3.asm 8                                                             ; already have the desired value
+Ovly_Eprom_711D3.asm 9                                                             
+Ovly_Eprom_711D3.asm 10                                                            ; Command accepted by this talker for programming EPROM is:
+Ovly_Eprom_711D3.asm 11                                                            ; EPROM byte burn: $20 (1's complement: $DF)
+Ovly_Eprom_711D3.asm 12                                                            
+Ovly_Eprom_711D3.asm 13                                                            ; Equates
+Ovly_Eprom_711D3.asm 14                                                            
+Ovly_Eprom_711D3.asm 15                 NullSrv      equ      $008B                
+Ovly_Eprom_711D3.asm 16                 InSci        equ      $008C                
+Ovly_Eprom_711D3.asm 17                 OutSci       equ      $0099                
+Ovly_Eprom_711D3.asm 18                 Ovly         equ      $00A4                
+Ovly_Eprom_711D3.asm 19                                                            
+Ovly_Eprom_711D3.asm 20                 SCDR         equ      $002F                
+Ovly_Eprom_711D3.asm 21                 PPROG        equ      $003B                
+Ovly_Eprom_711D3.asm 22                                                            
+Ovly_Eprom_711D3.asm 23                                                            ; Overlay begins here
+Ovly_Eprom_711D3.asm 24                                                            
+Ovly_Eprom_711D3.asm 25                              org      Ovly                 
+Ovly_Eprom_711D3.asm 26   00a4 81df                  cmpa     #$DF                 ; is it (not) EPROM burn command?
+Ovly_Eprom_711D3.asm 27   00a6 26e3                  bne      NullSrv              
+Ovly_Eprom_711D3.asm 28                                                            
+Ovly_Eprom_711D3.asm 29   00a8 17                    tba                           ; transfer byte count to A
+Ovly_Eprom_711D3.asm 30                                                            
+Ovly_Eprom_711D3.asm 31                                                            ; Get next byte to programme from the host PC
+Ovly_Eprom_711D3.asm 32                                                            
+Ovly_Eprom_711D3.asm 33   00a9          TWriteE                                    
+Ovly_Eprom_711D3.asm 34   00a9 8de1                  bsr      InSci                ; byte returns in B
+Ovly_Eprom_711D3.asm 35   00ab e100                  cmpb     0,X                  ; if already programmed..
+Ovly_Eprom_711D3.asm 36   00ad 2718                  beq      DoneIt               ;  .. don't do it again
+Ovly_Eprom_711D3.asm 37                                                            
+Ovly_Eprom_711D3.asm 38                                                            ; Begin programming immediately
+Ovly_Eprom_711D3.asm 39                                                            
+Ovly_Eprom_711D3.asm 40   00af 143b20                bset     PPROG,$20            ; set LAT
+Ovly_Eprom_711D3.asm 41   00b2 e700                  stab     0,X                  ; latch the byte
+Ovly_Eprom_711D3.asm 42   00b4 143b01                bset     PPROG,$01            ; set EPGM bit (turn on prog volts)
+Ovly_Eprom_711D3.asm 43                                                            
+Ovly_Eprom_711D3.asm 44   00b7 18ce0477              ldy      #1143                ; delay 4 ms = 1143 x (4+3) x 0.5µs
+Ovly_Eprom_711D3.asm 45   00bb 1809     DlyLoop      dey                           ; [4]
+Ovly_Eprom_711D3.asm 46   00bd 26fc                  bne      DlyLoop              ; [3]
+Ovly_Eprom_711D3.asm 47                                                            
+Ovly_Eprom_711D3.asm 48   00bf 7f003b                clr      PPROG                ; stop programming
+Ovly_Eprom_711D3.asm 49                                                            
+Ovly_Eprom_711D3.asm 50   00c2 2003                  bra      DoneIt               
+Ovly_Eprom_711D3.asm 51                              ds.b     3                    ; skip over SCI interrupt pseudo vector
+Ovly_Eprom_711D3.asm 52                                                            
+Ovly_Eprom_711D3.asm 53   00c7          DoneIt                                     
+Ovly_Eprom_711D3.asm 54   00c7 e600                  ldab     $0,X                 ; read byte for verification
+Ovly_Eprom_711D3.asm 55   00c9 d72f                  stab     SCDR                 ; echo it back to the host PC
+Ovly_Eprom_711D3.asm 56                                                            
+Ovly_Eprom_711D3.asm 57   00cb 08                    inx                           ; increment memory location
+Ovly_Eprom_711D3.asm 58   00cc 4a                    deca                          ; decrement byte count
+Ovly_Eprom_711D3.asm 59   00cd 26da                  bne      TWriteE              ; loop back for next if not done
+Ovly_Eprom_711D3.asm 60                                                            
+Ovly_Eprom_711D3.asm 61   00cf 3b                    rti                           
+Ovly_Eprom_711D3.asm 62                              end                           
+
+
+************************* MACRO USE - ALPHABETIC ORDER ***********************
+No macros were defined.
+
+*********************** SYMBOL TABLE - ALPHABETIC ORDER **********************
+Symbol                            Value   References
+
+DlyLoop                           00bb    1
+DoneIt                            00c7    2
+InSci                             008c    1
+NullSrv                           008b    1
+OutSci                            0099    0
+Ovly                              00a4    1
+PPROG                             003b    3
+SCDR                              002f    1
+TWriteE                           00a9    1

@@ -46,7 +46,7 @@ var
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 
 uses Main, CmdUnit, MemRW, IndRW, CheckUnit, FileUnit, MemUnit, LookupUnit,
      VerifyUnit ;

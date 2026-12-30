@@ -26,7 +26,7 @@ implementation
 
 uses CalcUnit;
 
-{$R *.DFM}
+{$R *.lfm}
 
 var
   GCol,GRow : integer;

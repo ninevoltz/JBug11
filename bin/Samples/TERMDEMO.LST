@@ -1,0 +1,263 @@
+TermDemo.asm     1                                                             * Demonstration program to use with terminal window on the JBug11
+TermDemo.asm     2                                                             * Monitor/Debugger for 68HC11 microcontroller units
+TermDemo.asm     3                                                             *
+TermDemo.asm     4                                                             * ASSEMBLY INSTRUCTIONS
+TermDemo.asm     5                                                             *
+TermDemo.asm     6                                                             * This program requires 10 (decimal) bytes of RAM.  The remainder
+TermDemo.asm     7                                                             * can be placed in any (accessible) kind of memory.  The first
+TermDemo.asm     8                                                             * ORG statement should be altered as necessary to point to 10
+TermDemo.asm     9                                                             * free bytes of RAM, and the second ORG statement to wherever
+TermDemo.asm     10                                                            * the program proper will reside. To run the program from JBug11
+TermDemo.asm     11                                                            * issue the command G xxxx where xxxx is the address of the
+TermDemo.asm     12                                                            * second ORG statement.
+TermDemo.asm     13                                                            *
+TermDemo.asm     14                                                            * Sending the character string: 'Exit' to the program will return
+TermDemo.asm     15                                                            * control to the talker
+TermDemo.asm     16                                                            *
+TermDemo.asm     17                                                            * General equates
+TermDemo.asm     18                                                            *
+TermDemo.asm     19                 RegBase      EQU      $1000                
+TermDemo.asm     20                 SCCR2        EQU      $102D                
+TermDemo.asm     21                 oSCCR2       EQU      $2D                  ; offset to SCI control reg 2
+TermDemo.asm     22                 oSCSR        EQU      $2E                  
+TermDemo.asm     23                 oSCDR        EQU      $2F                  
+TermDemo.asm     24                 SCSR         EQU      RegBase + oSCSR      
+TermDemo.asm     25                 SCDR         EQU      RegBase + oSCDR      
+TermDemo.asm     26                                                            *
+TermDemo.asm     27                                                            * Place the character stacking buffer in RAM
+TermDemo.asm     28                                                            *
+TermDemo.asm     29                              ORG      $0100                ; Alter as necessary
+TermDemo.asm     30                                                            *
+TermDemo.asm     31   0100          Buffer       RMB      9                    ; Character stacking buffer
+TermDemo.asm     32   0109 00       BufEnd       FCB      $00                  ; safety net null
+TermDemo.asm     33                                                            *
+TermDemo.asm     34                                                            * Place the body of the program in expansion RAM, EEPROM or wherever
+TermDemo.asm     35                                                            *
+TermDemo.asm     36                              ORG      $8000                ; Alter as necessary
+TermDemo.asm     37                                                            *
+TermDemo.asm     38                                                            * Write to SCCR2, all bits zero except TE and RE
+TermDemo.asm     39                                                            * Note that the talker needs the 'Receive Interrupt Enable' bit,
+TermDemo.asm     40                                                            * RIE, set so this will have to be re-enabled before returning
+TermDemo.asm     41                                                            * to the talker.
+TermDemo.asm     42                                                            *
+TermDemo.asm     43   8000 c60c                  LDAB     #%00001100           
+TermDemo.asm     44   8002 ce1000                LDX      #RegBase             
+TermDemo.asm     45   8005 e72d                  STAB     oSCCR2,X             
+TermDemo.asm     46                                                            *
+TermDemo.asm     47                                                            * Enter loop to wait for a character to be sent from the host
+TermDemo.asm     48                                                            *
+TermDemo.asm     49   8007          InSci        EQU      *                    
+TermDemo.asm     50   8007 b6102e                LDAA     SCSR                 ; SCI Status Register
+TermDemo.asm     51   800a 8420                  ANDA     #%00100000           ; RDRF mask
+TermDemo.asm     52                                                            ; (recieve data register full)
+TermDemo.asm     53   800c 27f9                  BEQ      InSci                ; Loop back if no data
+TermDemo.asm     54   800e b6102f                LDAA     SCDR                 
+TermDemo.asm     55                                                            *
+TermDemo.asm     56                                                            * Echo it back to the host
+TermDemo.asm     57                                                            *
+TermDemo.asm     58   8011 8d70                  BSR      OutSci               
+TermDemo.asm     59                                                            *
+TermDemo.asm     60                                                            * Add it to the top of the input character push-down stacking buffer
+TermDemo.asm     61                                                            *
+TermDemo.asm     62   8013 bd806d                JSR      Add2Buf              
+TermDemo.asm     63                                                            *
+TermDemo.asm     64                                                            * Does the stack contain the word 'Hello'?
+TermDemo.asm     65                                                            *
+TermDemo.asm     66   8016 ce0104                LDX      #BufH                ; Pass parameters. Target
+TermDemo.asm     67   8019 3c                    PSHX                          ;  location, then..
+TermDemo.asm     68   801a ce8098                LDX      #HelloStr            ;  reference location
+TermDemo.asm     69   801d 3c                    PSHX                          
+TermDemo.asm     70   801e 8d2d                  BSR      Compare              
+TermDemo.asm     71   8020 31                    INS                           ; De-allocate parameter space
+TermDemo.asm     72   8021 31                    INS                           
+TermDemo.asm     73   8022 31                    INS                           
+TermDemo.asm     74   8023 31                    INS                           
+TermDemo.asm     75                                                            *
+TermDemo.asm     76   8024 2609                  BNE      ChkExit              ; Branch if Z flag not set to
+TermDemo.asm     77                                                            ;  check for 'Exit'
+TermDemo.asm     78                                                            *
+TermDemo.asm     79                                                            * Send the word 'world'
+TermDemo.asm     80                                                            *
+TermDemo.asm     81   8026 ce80a3                LDX      #WorldStr            
+TermDemo.asm     82   8029 bd808e                JSR      SendStr              
+TermDemo.asm     83                                                            *
+TermDemo.asm     84                                                            * Return to waiting for serial characters
+TermDemo.asm     85                                                            *
+TermDemo.asm     86   802c 7e8007                JMP      InSci                
+TermDemo.asm     87                                                            *
+TermDemo.asm     88                                                            * Does the stack contain the word 'Exit'?
+TermDemo.asm     89                                                            *
+TermDemo.asm     90   802f          ChkExit      EQU      *                    
+TermDemo.asm     91   802f ce0105                LDX      #BufX                ; Pass parameters
+TermDemo.asm     92   8032 3c                    PSHX                          
+TermDemo.asm     93   8033 ce809e                LDX      #ExitStr             
+TermDemo.asm     94   8036 3c                    PSHX                          
+TermDemo.asm     95   8037 8d14                  BSR      Compare              
+TermDemo.asm     96   8039 31                    INS                           ; De-allocate parameter space
+TermDemo.asm     97   803a 31                    INS                           
+TermDemo.asm     98   803b 31                    INS                           
+TermDemo.asm     99   803c 31                    INS                           
+TermDemo.asm     100                                                           *
+TermDemo.asm     101                                                           * If Z flag set, return to the talker (re-activate the RIE bit in SCCR2)
+TermDemo.asm     102                                                           * otherwise loop back to wait for more
+TermDemo.asm     103                                                           *
+TermDemo.asm     104  803d 2703                  BEQ      Talker               
+TermDemo.asm     105  803f 7e8007                JMP      InSci                
+TermDemo.asm     106                                                           *
+TermDemo.asm     107                                                           * Return to talker. Setting the RIE (Receiver interrupt enable) bit in
+TermDemo.asm     108                                                           * SCCR2 means that the talker can re-establish control
+TermDemo.asm     109                                                           *
+TermDemo.asm     110  8042 b6102d   Talker       LDAA     SCCR2                
+TermDemo.asm     111  8045 8a20                  ORAA     #%00100000           
+TermDemo.asm     112  8047 b7102d                STAA     SCCR2                ; Set RIE
+TermDemo.asm     113  804a 7e804a   Self         JMP      Self                 ; Enter an idle loop
+TermDemo.asm     114                                                           *
+TermDemo.asm     115                                                           * SUBROUTINES -----------------------------------------------------------
+TermDemo.asm     116                                                           *
+TermDemo.asm     117                                                           * String comparison routine.  Looks for the reference string at the
+TermDemo.asm     118                                                           * top end of the character push-down stacking buffer
+TermDemo.asm     119                                                           *
+TermDemo.asm     120                                                           * [1] Look at char in buffer. Is it the null character? If yes, then
+TermDemo.asm     121                                                           * comparison is valid, and the function returns with the Z flag set.
+TermDemo.asm     122                                                           * Does it match the first char of the comparison string? No - then
+TermDemo.asm     123                                                           * function returns with Z flag cleared, yes - increment character
+TermDemo.asm     124                                                           * pointers and loop back to [1]
+TermDemo.asm     125                                                           *
+TermDemo.asm     126                                                           * This routine is also an example of parameter passing by use of the
+TermDemo.asm     127                                                           * stack, as described in Motorola Application Note AN1064 by Gordon
+TermDemo.asm     128                                                           * Doughman
+TermDemo.asm     129                                                           *
+TermDemo.asm     130                                                           * Input data: start adresses of buffer and comparison string, passed
+TermDemo.asm     131                                                           * on stack
+TermDemo.asm     132                                                           * All registers preserved except for CCR
+TermDemo.asm     133                                                           * Return value: Z Flag: 1: Success, 0: Failure
+TermDemo.asm     134                                                           *
+TermDemo.asm     135  804d          Compare      EQU      *                    
+TermDemo.asm     136  804d 36                    PSHA                          
+TermDemo.asm     137  804e 3c                    PSHX                          
+TermDemo.asm     138  804f 183c                  PSHY                          ; Save IY
+TermDemo.asm     139  8051 30                    TSX                           ; Initialize stack frame pointers
+TermDemo.asm     140  8052 1830                  TSY                           
+TermDemo.asm     141  8054 1aee09                LDY      9,X                  ; IY to point to BufStr
+TermDemo.asm     142  8057 ee07                  LDX      7,X                  ; IX to point to CompStr
+TermDemo.asm     143  8059 a600     CLoop1       LDAA     0,X                  ; Fetch first byte of CompStr
+TermDemo.asm     144  805b 270a                  BEQ      CompOK               ; Null byte terminates string
+TermDemo.asm     145  805d 18a100                CMPA     0,Y                  ; Do bytes compare?
+TermDemo.asm     146  8060 2606                  BNE      CompFail             ; RTS without Z flag set
+TermDemo.asm     147  8062 08                    INX                           
+TermDemo.asm     148  8063 1808                  INY                           
+TermDemo.asm     149  8065 20f2                  BRA      CLoop1               
+TermDemo.asm     150  8067 4f       CompOK       CLRA                          ; Set the Z flag
+TermDemo.asm     151  8068 1838     CompFail     PULY                          
+TermDemo.asm     152  806a 38                    PULX                          
+TermDemo.asm     153  806b 32                    PULA                          
+TermDemo.asm     154  806c 39                    RTS                           ; 'Compare' ends
+TermDemo.asm     155                                                           *
+TermDemo.asm     156                                                           *
+TermDemo.asm     157                                                           * Stacking buffer maintenance routine
+TermDemo.asm     158                                                           *
+TermDemo.asm     159                                                           * Adds a character to the right hand end of the buffer.
+TermDemo.asm     160                                                           *
+TermDemo.asm     161                                                           * Buffer is 9 bytes long, numbered from 0 to 8
+TermDemo.asm     162                                                           * Characters are always added in position 8, after shuffling all the
+TermDemo.asm     163                                                           * other characters one place to the left.
+TermDemo.asm     164                                                           *
+TermDemo.asm     165                                                           * On entry A holds character to add to the buffer
+TermDemo.asm     166                                                           * No registers affected (IY not used)
+TermDemo.asm     167                                                           *
+TermDemo.asm     168  806d          Add2Buf      EQU      *                    
+TermDemo.asm     169  806d 37                    PSHB                          
+TermDemo.asm     170  806e 3c                    PSHX                          
+TermDemo.asm     171                                                           *
+TermDemo.asm     172  806f 36                    PSHA                          
+TermDemo.asm     173  8070 c608                  LDAB     #8                   
+TermDemo.asm     174  8072 ce0100                LDX      #Buffer              
+TermDemo.asm     175  8075 a601     A2Bloop1     LDAA     1,X                  ; Shuffle bytes one place to
+TermDemo.asm     176  8077 a700                  STAA     0,X                  ;  the left
+TermDemo.asm     177  8079 08                    INX                           
+TermDemo.asm     178  807a 5a                    DECB                          
+TermDemo.asm     179  807b 26f8                  BNE      A2Bloop1             
+TermDemo.asm     180  807d 32                    PULA                          
+TermDemo.asm     181                                                           *
+TermDemo.asm     182  807e a700                  STAA     0,X                  ; store A to top of stack
+TermDemo.asm     183  8080 38                    PULX                          
+TermDemo.asm     184  8081 33                    PULB                          
+TermDemo.asm     185  8082 39                    RTS                           ; 'Add2Buf' ends
+TermDemo.asm     186                                                           *
+TermDemo.asm     187                                                           * Routine to transmit a byte to the host
+TermDemo.asm     188                                                           *
+TermDemo.asm     189                                                           * On entry: A contains byte to send
+TermDemo.asm     190                                                           * All registers preserved
+TermDemo.asm     191                                                           *
+TermDemo.asm     192  8083          OutSci       EQU      *                    
+TermDemo.asm     193  8083 36                    PSHA                          ; Save A
+TermDemo.asm     194  8084 b6102e   OutSci1      LDAA     SCSR                 ; Loop until transmitter is
+TermDemo.asm     195  8087 2afb                  BPL      OutSci1              ;  empty
+TermDemo.asm     196  8089 32                    PULA                          
+TermDemo.asm     197  808a b7102f                STAA     SCDR                 ; Send byte
+TermDemo.asm     198  808d 39                    RTS                           ; 'OutSci' ends
+TermDemo.asm     199                                                           *
+TermDemo.asm     200                                                           * Routine to send a null-terminated string
+TermDemo.asm     201                                                           *
+TermDemo.asm     202                                                           * On entry: IX is a pointer to the start of the string
+TermDemo.asm     203                                                           * A, B and IY preserved
+TermDemo.asm     204                                                           *
+TermDemo.asm     205  808e          SendStr      EQU      *                    
+TermDemo.asm     206  808e a600     SendStr1     LDAA     0,X                  
+TermDemo.asm     207  8090 2705                  BEQ      SSDone               ; Null char terminates
+TermDemo.asm     208  8092 8def                  BSR      OutSci               
+TermDemo.asm     209  8094 08                    INX                           
+TermDemo.asm     210  8095 20f7                  BRA      SendStr1             
+TermDemo.asm     211  8097 39       SSDone       RTS                           ; 'SendStr' ends
+TermDemo.asm     212                                                           *
+TermDemo.asm     213                                                           * CONSTANTS ---------------------------------------------------------
+TermDemo.asm     214                                                           *
+TermDemo.asm     215  8098 48656c6c HelloStr     FCC      "Hello"              
+TermDemo.asm     216  809d 00       HelloEnd     FCB      $00                  ; Terminating null
+TermDemo.asm     217  809e 45786974 ExitStr      FCC      "Exit"               
+TermDemo.asm     218  80a2 00       ExitEnd      FCB      $00                  
+TermDemo.asm     219  80a3 20776f72 WorldStr     FCC      " world",$0D,$0A,$00 
+TermDemo.asm     220  80ac          BufH         EQU      BufEnd - (HelloEnd - HelloStr) 
+TermDemo.asm     221  80ac          BufX         EQU      BufEnd - (ExitEnd - ExitStr) 
+TermDemo.asm     222                                                           *
+TermDemo.asm     223                                                           
+TermDemo.asm     224                                                           
+
+
+************************* MACRO USE - ALPHABETIC ORDER ***********************
+No macros were defined.
+
+*********************** SYMBOL TABLE - ALPHABETIC ORDER **********************
+Symbol                            Value   References
+
+A2Bloop1                          8075    1
+Add2Buf                           806d    1
+BufEnd                            0109    2
+Buffer                            0100    1
+BufH                              0104    1
+BufX                              0105    1
+ChkExit                           802f    1
+CLoop1                            8059    1
+Compare                           804d    2
+CompFail                          8068    1
+CompOK                            8067    1
+ExitEnd                           80a2    1
+ExitStr                           809e    2
+HelloEnd                          809d    1
+HelloStr                          8098    2
+InSci                             8007    3
+oSCCR2                            002d    1
+oSCDR                             002f    1
+oSCSR                             002e    1
+OutSci                            8083    2
+OutSci1                           8084    1
+RegBase                           1000    3
+SCCR2                             102d    2
+SCDR                              102f    2
+SCSR                              102e    2
+Self                              804a    1
+SendStr                           808e    1
+SendStr1                          808e    1
+SSDone                            8097    1
+Talker                            8042    1
+WorldStr                          80a3    1

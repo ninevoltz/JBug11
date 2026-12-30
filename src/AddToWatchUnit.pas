@@ -55,7 +55,7 @@ procedure RefreshWatch;
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 
 uses
   Main, SymbolUnit, MemRW, RegRW, MiscUnit;

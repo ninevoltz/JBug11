@@ -3,9 +3,9 @@ unit Main;
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLType, Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls, ExtCtrls, ComCtrls, ToolWin, Menus, ActnList, ImgList, Buttons,
-  TypeDefs, CPort, ShlObj;
+  TypeDefs, CPort, ShlObj, RichEditPort;
 
 type
   TMainForm = class(TForm)
@@ -366,7 +366,7 @@ uses
   SaveUnit, MacroUnit, Comms1, ERUnit, ImportUnit, MemRW, BPUnit, TermUnit,
   AddBPUnit, RunTraceUnit, LoadUnit, ClearUnit;
 
-{$R *.DFM}
+{$R *.lfm}
 
 var
   LastEditText,WatchListText : string;
@@ -463,7 +463,7 @@ begin
   SymbolTable     := nil;
 
 {Fill in various initial values}
-  LaunchDirFull := ExtractFileDir(Application.ExeName);
+  LaunchDirFull := IncludeTrailingPathDelimiter(ExtractFileDir(Application.ExeName));
   MyDocsDirFull := GetSpecialFolder(CSIDL_PERSONAL);
   EnumComPorts(Ports);
   Ports.Sorted  := true;
@@ -656,17 +656,17 @@ begin
   begin
 // EM_EXLINEFROMCHAR has the value WM_USER + 54 = 1024 + 54 = 1078  
 {Discover the line containing SelStart}
-    CHEditStartRow := SendMessage(Handle,EM_LINEFROMCHAR,SelStart,0);
+    CHEditStartRow := LineFromChar(CHEdit,SelStart);
 
 {Discover the line containing SelStart+SelLength}
-    CHEditEndRow   := SendMessage(Handle,EM_LINEFROMCHAR,SelStart+SelLength,0);
+    CHEditEndRow   := LineFromChar(CHEdit,SelStart+SelLength);
 
 {Discover the character index at the start of the line containing SelStart}
-    CHEditStartChar := SendMessage(Handle,EM_LINEINDEX,CHEditStartRow,0);
+    CHEditStartChar := LineIndexOf(CHEdit,CHEditStartRow);
 
 {Discover the character index at the end of the line containing
  SelStart+ SelLength}
-    CHEditEndChar   := SendMessage(Handle,EM_LINEINDEX,CHEditEndRow+1,0) - 2;
+    CHEditEndChar   := LineIndexOf(CHEdit,CHEditEndRow+1) - 1;
 
     SelStart  := CHEditStartChar;
     SelLength := CHEditEndChar - CHEditStartChar;
@@ -1695,7 +1695,7 @@ begin
 
   LB.Canvas.FillRect(Rect);
 
-  DrawText(LB.Canvas.Handle,PChar(Buf),Length(Buf),Rect,DT_EDITCONTROL);
+  LB.Canvas.TextRect(Rect, Rect.Left, Rect.Top, Buf);
 
 {If Addr = Prog.BRAddr then overwrite the clSiver address with clBlack}
   if LineType in [ltNext1,ltNext2]
@@ -1717,7 +1717,7 @@ begin
     end;
     Rect.Right := Rect.Left + AddrW;
     LB.Canvas.Font.Color := clBlack;
-    DrawText(LB.Canvas.Handle,PChar(Buf),Length(Buf),Rect,DT_EDITCONTROL);
+    LB.Canvas.TextRect(Rect, Rect.Left, Rect.Top, Buf);
   end; // if LineType in [ltNext1,ltNext2]
 end; // procedure TMainForm.BPListBoxDrawItem
 

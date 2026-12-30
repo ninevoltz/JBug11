@@ -1,0 +1,186 @@
+object CalcForm: TCalcForm
+  Left = 597
+  Top = 101
+  BorderStyle = bsSingle
+  Caption = 'Base Converter'
+  ClientHeight = 185
+  ClientWidth = 255
+  Color = clBtnFace
+  DefaultMonitor = dmDesktop
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OnActivate = FormActivate
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Label1: TLabel
+    Left = 8
+    Top = 32
+    Width = 19
+    Height = 13
+    Caption = 'Hex'
+  end
+  object Label2: TLabel
+    Left = 8
+    Top = 64
+    Width = 20
+    Height = 13
+    Caption = 'Dec'
+  end
+  object Label3: TLabel
+    Left = 8
+    Top = 96
+    Width = 15
+    Height = 13
+    Caption = 'Bin'
+  end
+  object Label4: TLabel
+    Left = 80
+    Top = 111
+    Width = 8
+    Height = 16
+    Caption = '|'
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Courier New'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object Label5: TLabel
+    Left = 103
+    Top = 111
+    Width = 8
+    Height = 16
+    Caption = '|'
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Courier New'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object Label6: TLabel
+    Left = 55
+    Top = 111
+    Width = 8
+    Height = 16
+    Caption = '|'
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Courier New'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object Label7: TLabel
+    Left = 152
+    Top = 24
+    Width = 101
+    Height = 113
+    AutoSize = False
+    Caption = '0 0000  8 1000 1 0001  9 1001 2 0010  A 1010 3 0011  B 1011 4 0100  C 1100 5 0101  D 1101 6 0110  E 1110 7 0111  F 1111'
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Courier New'
+    Font.Style = []
+    ParentFont = False
+    WordWrap = True
+  end
+  object EquBtn: TBitBtn
+    Left = 8
+    Top = 152
+    Width = 49
+    Height = 25
+    Default = True
+    TabOrder = 3
+    OnClick = EquBtnClick
+    Glyph.Data = {f6000000424df600000000000000760000002800000010000000100000000100040000000000800000000000000000000000100000001000000000000000000080000080000000808000800000008000800080800000c0c0c000808080000000ff0000ff000000ffff00ff000000ff00ff00ffff0000ffffff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000fffff00000000000fffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000fffff00000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff}
+  end
+  object CloseBtn: TBitBtn
+    Left = 80
+    Top = 152
+    Width = 75
+    Height = 25
+    TabOrder = 5
+    Kind = bkClose
+  end
+  object HexEdit: TEdit
+    Left = 32
+    Top = 30
+    Width = 49
+    Height = 21
+    AutoSize = False
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -15
+    Font.Name = 'Courier New'
+    Font.Style = []
+    MaxLength = 4
+    ParentFont = False
+    TabOrder = 0
+    OnEnter = NumEditEnter
+    OnKeyPress = HexEditKeyPress
+  end
+  object DecEdit: TEdit
+    Left = 32
+    Top = 62
+    Width = 49
+    Height = 21
+    MaxLength = 5
+    TabOrder = 1
+    OnEnter = NumEditEnter
+    OnKeyPress = DecEditKeyPress
+  end
+  object BinEdit: TEdit
+    Left = 32
+    Top = 94
+    Width = 105
+    Height = 21
+    MaxLength = 16
+    TabOrder = 2
+    OnEnter = NumEditEnter
+    OnKeyPress = BinEditKeyPress
+  end
+  object AsciiBtn: TButton
+    Left = 94
+    Top = 30
+    Width = 43
+    Height = 25
+    Caption = 'ASCII...'
+    TabOrder = 4
+    OnClick = AsciiBtnClick
+  end
+  object AutoCompleteChkBox: TCheckBox
+    Left = 9
+    Top = 128
+    Width = 89
+    Height = 17
+    Caption = 'Auto complete'
+    TabOrder = 6
+  end
+  object HelpBtn: TBitBtn
+    Left = 176
+    Top = 152
+    Width = 75
+    Height = 25
+    TabOrder = 7
+    OnClick = HelpBtnClick
+    Kind = bkHelp
+  end
+  object KOTChkBox: TCheckBox
+    Left = 8
+    Top = 2
+    Width = 89
+    Height = 17
+    Caption = 'Keep on Top'
+    TabOrder = 8
+    OnClick = KOTChkBoxClick
+  end
+end

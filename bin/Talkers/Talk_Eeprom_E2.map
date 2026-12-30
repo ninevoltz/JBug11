@@ -1,0 +1,10 @@
+* Name of constant must be spelled correctly
+* At least one space or tab must separate the name from the value
+* Comments must begin with an asterisk in column 1, or a semicolon
+*
+talker_start	$F800	; Talker code start address.
+talker_idle	$F839	; Talker code idle loop address.
+swi_srv		$F8B6	; Talker's SWI service address for break points.
+swi_jmp		$00F5	; SWI vector.
+illop_jmp	$00F8	; Illegal opcode vector
+*

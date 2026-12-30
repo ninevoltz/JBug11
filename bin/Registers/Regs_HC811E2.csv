@@ -1,0 +1,59 @@
+$x000,PA7,PA6,PA5,PA4,PA3,PA2,PA1,PA0,PORTA,"I/O Port A (3 In only, 5 Out only)",S
+$x002,STAF,STAI,CWOM,HNDS,OIN,PLS,EGA,INVB,PIOC,Parallel I/O Control Register,S
+$x003,PC7,PC6,PC5,PC4,PC3,PC2,PC1,PC0,PORTC,I/O Port C,S
+$x004,PB7,PB6,PB5,PB4,PB3,PB2,PB1,PB0,PORTB,I/O Port B (Output only),S
+$x005,PCL7,PCL6,PCL5,PCL4,PCL3,PCL2,PCL1,PCL0,PORTCL,Alternate Latched Port C,S
+$x007,DDC7,DDC6,DDC5,DDC4,DDC3,DDC2,DDC1,DDC0,DDRC,Data Direction for Port C,S
+$x008,0,0,PD5,PD4,PD3,PD2,PD1,PD0,PORTD,I/O Port D,S
+$x009,0,0,DDD5,DDD4,DDD3,DDD2,DDD1,DDD0,DDRD,Data Direction for Port D,S
+$x00A,PE7,PE6,PE5,PE4,PE3,PE2,PE1,PE0,PORTE,I/O Port E (Input only),S
+$x00B,FOC1,FOC2,FOC3,FOC4,FOC5,0,0,0,CFORC,Compare Force Register,S
+$x00C,OC1M7,OC1M6,OC1M5,OC1M4,OC1M3,0,0,0,OC1M,OC1 Action Mask Register,S
+$x00D,OC1D7,OC1D6,OC1D5,OC1D4,OC1D3,0,0,0,OC1D,OC1 Action Data Register,S
+$x00E,X,X,X,X,X,X,X,X,TCNTH,Timer Counter Register (High),H
+$x00F,X,X,X,X,X,X,X,X,TCNTL,Timer Counter Register (Low),L
+$x010,X,X,X,X,X,X,X,X,TIC1H,Input Capture 1 Register (High),H
+$x011,X,X,X,X,X,X,X,X,TIC1L,Input Capture 1 Register (Low),L
+$x012,X,X,X,X,X,X,X,X,TIC2H,Input Capture 2 Register (High),H
+$x013,X,X,X,X,X,X,X,X,TIC2L,Input Capture 2 Register (Low),L
+$x014,X,X,X,X,X,X,X,X,TIC3H,Input Capture 3 Register (High),H
+$x015,X,X,X,X,X,X,X,X,TIC3L,Input Capture 3 Register (Low),L
+$x016,X,X,X,X,X,X,X,X,TOC1H,Output Compare 1 Register (High),H
+$x017,X,X,X,X,X,X,X,X,TOC1L,Output Compare 1 Register (Low),L
+$x018,X,X,X,X,X,X,X,X,TOC2H,Output Compare 2 Register (High),H
+$x019,X,X,X,X,X,X,X,X,TOC2L,Output Compare 2 Register (Low),L
+$x01A,X,X,X,X,X,X,X,X,TOC3H,Output Compare 3 Register (High),H
+$x01B,X,X,X,X,X,X,X,X,TOC3L,Output Compare 3 Register (Low),L
+$x01C,X,X,X,X,X,X,X,X,TOC4H,Output Compare 4 Register (High),H
+$x01D,X,X,X,X,X,X,X,X,TOC4L,Output Compare 4 Register (Low),L
+$x01E,X,X,X,X,X,X,X,X,TI4/O5H,Output Compare 5 Register (High),H
+$x01F,X,X,X,X,X,X,X,X,TI4/O5L,Output Compare 5 Register (Low),L
+$x020,OM2,OL2,OM3,OL3,OM4,OL4,OM5,OL5,TCTL1,Timer Control Register 1,S
+$x021,EDG4B,EDG4A,EDG1B,EDG1A,EDG2B,EDG2A,EDG3B,EDG3A,TCTL2,Timer Control Register 2,S
+$x022,OC1I,OC2I,OC3I,OC4I,I4/O5I,IC1I,IC2I,IC3I,TMSK1,Main Timer Interrupt Mask Register 1,S
+$x023,OC1F,OC2F,OC3F,OC4F,I4/O5F,IC1F,IC2F,IC3F,TFLG1,Main Timer Interrupt Flag Register 1,S
+$x024,TOI,RTII,PAOVI,PAII,0,0,PR1,PR0,TMSK2,Main Timer Interrupt Mask Register 2,S
+$x025,TOF,RTIF,PAOVF,PAIF,0,0,0,0,TFLG2,Main Timer Interrupt Flag Register 2,S
+$x026,DDRA7,PAEN,PAMOD,PEDGE,DDRA3,I4/O5,RTR1,RTR0,PACTL,Pulse Accumulator Control Register,S
+$x027,X,X,X,X,X,X,X,X,PACNT,Pulse Accumulator Count Register,S
+$x028,SPIE,SPE,DWOM,MSTR,CPOL,CPHA,SPR1,SPR0,SPCR,Serial Peripheral Control Register,S
+$x029,SPIF,WCOL,0,MODF,0,0,0,0,SPSR,Serial Peripheral Status,S
+$x02A,X,X,X,X,X,X,X,X,SPDR,Serial Peripheral Data Register,S
+$x02B,TCLR,0,SCP1,SCP0,RCKB,SCR2,SCR1,SCR0,BAUD,Baud Rate,S
+$x02C,R8,T8,0,M,WAKE,0,0,0,SCCR1,SCI Control Register 1,S
+$x02D,TIE,TCIE,RIE,ILIE,TE,RE,RWU,SBK,SCCR2,SCI Control Register 2,S
+$x02E,TDRE,TC,RDRF,IDLE,OR,NF,FE,0,SCSR,SCI Status Register,S
+$x02F,X,X,X,X,X,X,X,X,SCDR,SCI Data Register,S
+$x030,CCF,0,SCAN,MULT,CD,CC,CB,CA,ADCTL,A to D Control Register,S
+$x031,X,X,X,X,X,X,X,X,ADR1,A to D Result Register 1,S
+$x032,X,X,X,X,X,X,X,X,ADR2,A to D Result Register 2,S
+$x033,X,X,X,X,X,X,X,X,ADR3,A to D Result Register 3,S
+$x034,X,X,X,X,X,X,X,X,ADR4,A to D Result Register 4,S
+$x035,0,0,0,PTCON,BPRT3,BPRT2,BPRT1,BPRT0,BPROT,EEPROM Block Protect Register,S
+$x039,ADPU,CSEL,IRQE,DLY,CME,0,CR1,CR0,OPTION,System Configuration Options,S
+$x03A,X,X,X,X,X,X,X,X,COPRST,Arm/Reset COP Timer Circuitry,S
+$x03B,ODD,EVEN,0,BYTE,ROW,ERASE,EELAT,EPGM,PPROG,EEPROM Programming Control Register,S
+$x03C,RBOOT,SMOD,MDA,IRVNE,PSEL3,PSEL2,PSEL1,PSEL0,HPRIO,Highest Priority I-bit Interrupt and Misc,S
+$x03D,RAM3,RAM2,RAM1,RAM0,REG3,REG2,REG1,REG0,INIT,RAM - I/O Mapping Register,S
+$x03E,TILOP,0,OCCR,CBYP,DISR,FCM,FCOP,TCON,TEST1,Factory TEST Control Register,S
+$x03F,EE3,EE2,EE1,EE0,NOSEC,NOCOP,ROMON,EEON,CONFIG,Reset Configuration Register (copy),S

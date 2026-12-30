@@ -1,0 +1,181 @@
+Talk_711D3.asm   1                                                             ; 'D' SERIES TALKER for programming and verifying OTP EPROM on the
+Talk_711D3.asm   2                                                             ; 711D3 chip.
+Talk_711D3.asm   3                                                             
+Talk_711D3.asm   4                                                             ; This talker is loaded by the chip bootloader on reset.
+Talk_711D3.asm   5                                                             ; It contains only the routines to read and write MCU-controlled memory,
+Talk_711D3.asm   6                                                             ; and a little spare space for an overlay to be used for programming
+Talk_711D3.asm   7                                                             ; One-Time-Programmable EPROM
+Talk_711D3.asm   8                                                             
+Talk_711D3.asm   9                                                             ; This talker cannot be used for reading/writing the inherent registers,
+Talk_711D3.asm   10                                                            ; nor for running and tracing programs.
+Talk_711D3.asm   11                                                            
+Talk_711D3.asm   12                 BootVect     EQU      $00C4                
+Talk_711D3.asm   13                                                            
+Talk_711D3.asm   14                 RegBase      EQU      $0000                ; Base address for control registers
+Talk_711D3.asm   15                 oBAUD        EQU      $2B                  ; Offset to the BAUD register
+Talk_711D3.asm   16                 oSCCR1       EQU      $2C                  ; Offset to SCI control register 1
+Talk_711D3.asm   17                 oSCCR2       EQU      $2D                  ; Offset to SCI control register 2
+Talk_711D3.asm   18                 oSCSR        EQU      $2E                  ; Offset to SCI status register
+Talk_711D3.asm   19                 oSCDR        EQU      $2F                  ; Offset to SCI data register
+Talk_711D3.asm   20                 SCSR         EQU      RegBase + oSCSR      ; SCI status register
+Talk_711D3.asm   21                 SCDR         EQU      RegBase + oSCDR      ; SCI data register
+Talk_711D3.asm   22                                                            
+Talk_711D3.asm   23                              ORG      $0040                
+Talk_711D3.asm   24   0040 8e00ed   talker_start LDS      #DStack              ; Set stack pointer
+Talk_711D3.asm   25                                                            
+Talk_711D3.asm   26   0043 ce0000                LDX      #RegBase             
+Talk_711D3.asm   27   0046 6f2c                  CLR      oSCCR1,X             ; Clear SCCR1, i.e. 1 start, 8 data,
+Talk_711D3.asm   28                                                            ; 1 stop; and idle-line wake-up
+Talk_711D3.asm   29                                                            
+Talk_711D3.asm   30                                                            ; Load SCCR2 (pp 9-10 to 9-15)
+Talk_711D3.asm   31                                                            
+Talk_711D3.asm   32                                                            ; $2C means:
+Talk_711D3.asm   33                                                            ; TIE Transmit interrupt enable  = 0
+Talk_711D3.asm   34                                                            ; TCIE Transmit complete interrupt enable = 0
+Talk_711D3.asm   35                                                            ; RIE Receive interrupt enable  = 1
+Talk_711D3.asm   36                                                            ; ILIE Idle line interrupt enable  = 0
+Talk_711D3.asm   37                                                            ; TE Transmit enable    = 1
+Talk_711D3.asm   38                                                            ; RE Receive enable    = 1
+Talk_711D3.asm   39                                                            ; RWU Receiver wake-up   = 0
+Talk_711D3.asm   40                                                            ; SBK Send break    = 0
+Talk_711D3.asm   41                                                            
+Talk_711D3.asm   42   0048 cc302c                LDD      #$302C               
+Talk_711D3.asm   43   004b a72b                  STAA     oBAUD,X              ; 9600 baud. $2B is the BAUD register offset
+Talk_711D3.asm   44   004d e72d                  STAB     oSCCR2,X             ; See note above
+Talk_711D3.asm   45                                                            
+Talk_711D3.asm   46                                                            ; Set up the Condition Code Register
+Talk_711D3.asm   47   004f 8640                  LDAA     #$40                 
+Talk_711D3.asm   48   0051 06                    TAP                           
+Talk_711D3.asm   49                                                            
+Talk_711D3.asm   50                                                            ; For comments on the remainder of this file see the listing JBug_Talk.asm
+Talk_711D3.asm   51                                                            
+Talk_711D3.asm   52   0052 7e0052   talker_idle  JMP      talker_idle          
+Talk_711D3.asm   53                                                            
+Talk_711D3.asm   54   0055          SciSrv       EQU      *                    
+Talk_711D3.asm   55   0055 962e                  LDAA     SCSR                 
+Talk_711D3.asm   56   0057 8420                  ANDA     #$20                 
+Talk_711D3.asm   57   0059 27fa                  BEQ      SciSrv               
+Talk_711D3.asm   58   005b 962f     RxSrv        LDAA     SCDR                 
+Talk_711D3.asm   59   005d 43                    COMA                          
+Talk_711D3.asm   60   005e 8d39                  BSR      OutSci               
+Talk_711D3.asm   61   0060 8d2a                  BSR      InSci                
+Talk_711D3.asm   62   0062 8f                    XGDX                          
+Talk_711D3.asm   63   0063 8d27                  BSR      InSci                
+Talk_711D3.asm   64   0065 17                    TBA                           
+Talk_711D3.asm   65   0066 8d24                  BSR      InSci                
+Talk_711D3.asm   66   0068 8f                    XGDX                          
+Talk_711D3.asm   67   0069 81fe                  CMPA     #$FE                 
+Talk_711D3.asm   68   006b 260d                  BNE      RxSrv1               
+Talk_711D3.asm   69   006d a600     TReadMem     LDAA     $00,X                
+Talk_711D3.asm   70   006f 8d28                  BSR      OutSci               
+Talk_711D3.asm   71   0071 17                    TBA                           
+Talk_711D3.asm   72   0072 8d18                  BSR      InSci                
+Talk_711D3.asm   73   0074 16                    TAB                           
+Talk_711D3.asm   74   0075 08                    INX                           
+Talk_711D3.asm   75   0076 5a                    DECB                          
+Talk_711D3.asm   76   0077 26f4                  BNE      TReadMem             
+Talk_711D3.asm   77   0079 3b                    RTI                           
+Talk_711D3.asm   78                                                            
+Talk_711D3.asm   79   007a 81be     RxSrv1       CMPA     #$BE                 
+Talk_711D3.asm   80   007c 2626                  BNE      Ovly                 
+Talk_711D3.asm   81   007e 17                    TBA                           
+Talk_711D3.asm   82   007f 8d0b     TWritMem     BSR      InSci                
+Talk_711D3.asm   83   0081 e700                  STAB     $00,X                
+Talk_711D3.asm   84                                                            
+Talk_711D3.asm   85                                                            ;* 'Wait' loop deleted from here (see JBug_Talk.asm) to save space
+Talk_711D3.asm   86                                                            
+Talk_711D3.asm   87   0083 e600                  LDAB     $00,X                
+Talk_711D3.asm   88   0085 d72f                  STAB     SCDR                 
+Talk_711D3.asm   89   0087 08                    INX                           
+Talk_711D3.asm   90   0088 4a                    DECA                          
+Talk_711D3.asm   91   0089 26f4                  BNE      TWritMem             
+Talk_711D3.asm   92   008b 3b       NullSrv      RTI                           
+Talk_711D3.asm   93                                                            
+Talk_711D3.asm   94   008c d62e     InSci        LDAB     SCSR                 
+Talk_711D3.asm   95   008e c50a                  BITB     #$0A                 ; If break detected, then
+Talk_711D3.asm   96   0090 26ae                  bne      talker_start         ;  restart talker
+Talk_711D3.asm   97   0092 c420                  ANDB     #$20                 
+Talk_711D3.asm   98   0094 27f6                  BEQ      InSci                
+Talk_711D3.asm   99   0096 d62f                  LDAB     SCDR                 
+Talk_711D3.asm   100  0098 39                    RTS                           
+Talk_711D3.asm   101                                                           
+Talk_711D3.asm   102  0099 188f     OutSci       XGDY                          
+Talk_711D3.asm   103  009b 962e     OutSci1      LDAA     SCSR                 
+Talk_711D3.asm   104  009d 2afc                  BPL      OutSci1              
+Talk_711D3.asm   105  009f 188f                  XGDY                          
+Talk_711D3.asm   106  00a1 972f                  STAA     SCDR                 
+Talk_711D3.asm   107  00a3 39                    RTS                           
+Talk_711D3.asm   108                                                           
+Talk_711D3.asm   109  00a4 20e5     Ovly         bra      NullSrv              
+Talk_711D3.asm   110                                                           
+Talk_711D3.asm   111                                                           ; Interrupt pseudo-vectors.  Unlabelled interrupts all point to NullSrv which is an
+Talk_711D3.asm   112                                                           ; RTI instruction
+Talk_711D3.asm   113                                                           
+Talk_711D3.asm   114                             ORG      BootVect             
+Talk_711D3.asm   115  00c4 7e0055                JMP      SciSrv               ; SCI -> SCIsrv
+Talk_711D3.asm   116  00c7 7e008b                JMP      NullSrv              ; SPI
+Talk_711D3.asm   117  00ca 7e008b                JMP      NullSrv              ; PAIE
+Talk_711D3.asm   118  00cd 7e008b                JMP      NullSrv              ; PAO
+Talk_711D3.asm   119  00d0 7e008b                JMP      NullSrv              ; TO
+Talk_711D3.asm   120  00d3 7e008b                JMP      NullSrv              ; TOC5
+Talk_711D3.asm   121  00d6 7e008b                JMP      NullSrv              ; TOC4
+Talk_711D3.asm   122  00d9 7e008b                JMP      NullSrv              ; TOC3
+Talk_711D3.asm   123  00dc 7e008b                JMP      NullSrv              ; TOC2
+Talk_711D3.asm   124  00df 7e008b                JMP      NullSrv              ; TOC1
+Talk_711D3.asm   125  00e2 7e008b                JMP      NullSrv              ; TIC3
+Talk_711D3.asm   126  00e5 7e008b                JMP      NullSrv              ; TIC2
+Talk_711D3.asm   127  00e8 7e008b                JMP      NullSrv              ; TIC1
+Talk_711D3.asm   128  00eb 7e008b                JMP      NullSrv              ; RTI
+Talk_711D3.asm   129                                                           
+Talk_711D3.asm   130                                                           ; Last address of the Real-time Interrupt pseudo vector is used as the head of the
+Talk_711D3.asm   131                                                           ; stack on D0 and D3 chips with only 192 bytes of RAM
+Talk_711D3.asm   132                                                           
+Talk_711D3.asm   133  00ee          DStack       EQU      * - 1                
+Talk_711D3.asm   134                                                           
+Talk_711D3.asm   135  00ee 7e008b                JMP      NullSrv              ; IRQ\
+Talk_711D3.asm   136  00f1 7e008b   xirq_jmp     JMP      NullSrv              ; XIRQ\ -> Nullsrv
+Talk_711D3.asm   137  00f4 7e008b                JMP      NullSrv              ; SWI
+Talk_711D3.asm   138                                                           
+Talk_711D3.asm   139  00f7          swi_jmp      EQU      * - 2                ; label refers to address
+Talk_711D3.asm   140                                                           
+Talk_711D3.asm   141  00f7 7e0040                JMP      talker_start         ; Illegal opcode -> restart
+Talk_711D3.asm   142                                                           
+Talk_711D3.asm   143  00fa          illop_jmp    EQU      * - 2                ; label refers to address
+Talk_711D3.asm   144                                                           
+Talk_711D3.asm   145  00fa 7e008b                JMP      NullSrv              ; COP fail
+Talk_711D3.asm   146  00fd 7e008b                JMP      NullSrv              ; Clock Monitor fail
+Talk_711D3.asm   147                                                           
+Talk_711D3.asm   148                                                           
+
+
+************************* MACRO USE - ALPHABETIC ORDER ***********************
+No macros were defined.
+
+*********************** SYMBOL TABLE - ALPHABETIC ORDER **********************
+Symbol                            Value   References
+
+BootVect                          00c4    1
+DStack                            00ed    1
+illop_jmp                         00f8    0
+InSci                             008c    6
+NullSrv                           008b   19
+oBAUD                             002b    1
+oSCCR1                            002c    1
+oSCCR2                            002d    1
+oSCDR                             002f    1
+oSCSR                             002e    1
+OutSci                            0099    2
+OutSci1                           009b    1
+Ovly                              00a4    1
+RegBase                           0000    3
+RxSrv                             005b    0
+RxSrv1                            007a    1
+SCDR                              002f    4
+SciSrv                            0055    2
+SCSR                              002e    3
+swi_jmp                           00f5    0
+talker_idle                       0052    1
+talker_start                      0040    2
+TReadMem                          006d    1
+TWritMem                          007f    1
+xirq_jmp                          00f1    0

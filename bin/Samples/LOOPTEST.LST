@@ -1,0 +1,72 @@
+Looptest.asm     1                                                             * Looptest.asm
+Looptest.asm     2                                                             *
+Looptest.asm     3                                                             * Looping program to demonstrate tracing, etc. on JBug11
+Looptest.asm     4                                                             *
+Looptest.asm     5                                                             * Program counts the number of negative elements (msb set) in a list of 10 elements
+Looptest.asm     6                                                             * When the program has finished running, 'Counter' should contain $04
+Looptest.asm     7                                                             *
+Looptest.asm     8                                                             * The 'Delay' subroutine is present only to demonstrate tracing and stepping
+Looptest.asm     9                                                             * over subroutines
+Looptest.asm     10                                                            *
+Looptest.asm     11                                                            * This program may be assembled to reside in virtually any type of memory. Only a
+Looptest.asm     12                                                            * single RAM byte ( the 'Counter' varaiable) is required, this is located at $00C0
+Looptest.asm     13                                                            * which is usually unoccupied by talker code
+Looptest.asm     14                                                            *
+Looptest.asm     15                                                            * Alter the following equate to assemble at a different origin:
+Looptest.asm     16                                                            *
+Looptest.asm     17                 Main         EQU      $0020                ; Alter to suit memory availability
+Looptest.asm     18                                                            *
+Looptest.asm     19                 Counter      EQU      $00C0                ; can be anywhere safe in RAM
+Looptest.asm     20                                                            ; (not within a talker!)
+Looptest.asm     21                                                            *
+Looptest.asm     22                              ORG      Main                 
+Looptest.asm     23   0020 7f00c0   Start        CLR      Counter              
+Looptest.asm     24                                                            *
+Looptest.asm     25   0023 ce0038                LDX      #Data                ; point to start of data
+Looptest.asm     26   0026 c60a                  LDAB     #(EndData - Data)    ; 10 elements
+Looptest.asm     27   0028 a600     Loop1        LDAA     $00,X                
+Looptest.asm     28   002a 08                    INX                           
+Looptest.asm     29   002b 2a03                  BPL      Continue             ; if +ve, skip counter increment
+Looptest.asm     30   002d 7c00c0                INC      Counter              
+Looptest.asm     31   0030 5a       Continue     DECB                          
+Looptest.asm     32   0031 26f5                  BNE      Loop1                
+Looptest.asm     33                                                            *
+Looptest.asm     34   0033 8d0e                  BSR      Delay                
+Looptest.asm     35                                                            *
+Looptest.asm     36   0035 7e0035   Finish       JMP      Finish               ; endless loop to terminate
+Looptest.asm     37                                                            *
+Looptest.asm     38   0038 0668f287 Data         FCB      $06,$68,$F2,$87,$30,$59,$2A,$8B,$7F,$80 
+Looptest.asm     39   0042          EndData      EQU      *                    
+Looptest.asm     40                                                            *
+Looptest.asm     41   0042 01                    NOP                           
+Looptest.asm     42                                                            *
+Looptest.asm     43   0043          Delay        EQU      *                    
+Looptest.asm     44   0043 18ce0003              LDY      #3                   
+Looptest.asm     45   0047 01       Dly1         NOP                           
+Looptest.asm     46   0048 1809                  DEY                           
+Looptest.asm     47   004a 26fb                  BNE      Dly1                 
+Looptest.asm     48   004c 39                    RTS                           
+Looptest.asm     49                                                            *
+Looptest.asm     50   004d 01       Finish2      NOP                           ; program should never get here
+Looptest.asm     51   004e 7e004d                JMP      Finish2              
+Looptest.asm     52                                                            *
+Looptest.asm     53                              END                           
+
+
+************************* MACRO USE - ALPHABETIC ORDER ***********************
+No macros were defined.
+
+*********************** SYMBOL TABLE - ALPHABETIC ORDER **********************
+Symbol                            Value   References
+
+Continue                          0030    1
+Counter                           00c0    2
+Data                              0038    2
+Delay                             0043    1
+Dly1                              0047    1
+EndData                           0042    1
+Finish                            0035    1
+Finish2                           004d    1
+Loop1                             0028    1
+Main                              0020    1
+Start                             0020    0

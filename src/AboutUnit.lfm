@@ -1,0 +1,120 @@
+object AboutBox: TAboutBox
+  Left = 635
+  Top = 104
+  BorderStyle = bsDialog
+  BorderWidth = 10
+  Caption = 'About'
+  ClientHeight = 341
+  ClientWidth = 332
+  Color = clBtnFace
+  DefaultMonitor = dmMainForm
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Position = poDesktopCenter
+  OnCreate = FormCreate
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 332
+    Height = 303
+    Align = alTop
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    BorderWidth = 10
+    ParentColor = True
+    TabOrder = 0
+    object ProgramIcon: TImage
+      Left = 16
+      Top = 16
+      Width = 41
+      Height = 41
+      Stretch = True
+      IsControl = True
+    end
+    object ProductName: TLabel
+      Left = 88
+      Top = 16
+      Width = 217
+      Height = 52
+      AutoSize = False
+      Caption = 'JBug11  -  Freescale (Motorola) MC68HC11 debugger/ monitor interface program.  Developed with Delphi 4'
+      WordWrap = True
+      IsControl = True
+    end
+    object VersionLbl: TLabel
+      Left = 136
+      Top = 70
+      Width = 3
+      Height = 13
+      IsControl = True
+    end
+    object Copyright: TLabel
+      Left = 12
+      Top = 112
+      Width = 249
+      Height = 13
+      Caption = 'Developed by John Beatty  ( john.beatty@virgin.net )'
+      IsControl = True
+    end
+    object AckowledgeLbl: TLabel
+      Left = 12
+      Top = 134
+      Width = 93
+      Height = 13
+      Anchors = [akLeft, akBottom]
+      Caption = 'Acknowledgements'
+      WordWrap = True
+      IsControl = True
+    end
+    object Label1: TLabel
+      Left = 88
+      Top = 70
+      Width = 35
+      Height = 13
+      Caption = 'Version'
+      IsControl = True
+    end
+    object DateLbl: TLabel
+      Left = 136
+      Top = 86
+      Width = 3
+      Height = 13
+      IsControl = True
+    end
+    object Label3: TLabel
+      Left = 88
+      Top = 86
+      Width = 23
+      Height = 13
+      Caption = 'Date'
+      IsControl = True
+    end
+    object Memo1: TMemo
+      Left = 11
+      Top = 150
+      Width = 310
+      Height = 142
+      Align = alBottom
+      Lines.Strings = ('Freescale (Motorola)'#9 '--------------------------------' 'For their flexible design of the HC11 microcontroller, for their ' 'good documentation, and for their design of PCbug11 to ' 'which this program obviously owes plenty' '' 'Borland' '------------' 'For their Delphi RAD tool - just the greatest' '' 'Dejan Crnila' '-------------------' 'For his comms port component for Delphi, v2.63' '(Updated version on SourceForge)' '' 'Microsoft' '--------------' 'For their graphical user interface and OK operating systems' '' 'Sanjay Kanade' '------------------------' 'For his HelpHikes Pro help writing assistant.' 'Excellent, if unconventional.' '' 'Peter Johnson' '-----------------------' 'For the self-extracting installation program, SIBuilder' '' '' 'And finally, a very big THANK YOU to every user of JBug11 ' 'who has written to me with their comments, suggestions or ' 'problems. All of you have played a part in making the ' 'program what it is today.')
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object OKButton: TButton
+    Left = 127
+    Top = 315
+    Width = 75
+    Height = 25
+    Anchors = [akLeft, akBottom]
+    Caption = 'OK'
+    Default = True
+    ModalResult = 1
+    TabOrder = 1
+  end
+end

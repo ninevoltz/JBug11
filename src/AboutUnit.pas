@@ -33,7 +33,7 @@ implementation
 
 uses Main;
 
-{$R *.DFM}
+{$R *.lfm}
 
 procedure TAboutBox.FormShow(Sender: TObject);
 var

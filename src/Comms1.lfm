@@ -1,0 +1,55 @@
+object CommsForm: TCommsForm
+  Left = 966
+  Top = 109
+  BorderStyle = bsDialog
+  Caption = 'CommsForm'
+  ClientHeight = 47
+  ClientWidth = 156
+  Color = clBtnFace
+  DefaultMonitor = dmMainForm
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  FormStyle = fsStayOnTop
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  PixelsPerInch = 96
+  TextHeight = 13
+  object ComPort: TComPort
+    BaudRate = brCustom
+    Port = 'COM1'
+    Parity.Bits = prNone
+    StopBits = sbOneStopBit
+    DataBits = dbEight
+    Events = [evRxChar, evTxEmpty, evRxFlag, evRing, evBreak, evCTS, evDSR, evError, evRLSD, evRx80Full]
+    FlowControl.OutCTSFlow = False
+    FlowControl.OutDSRFlow = False
+    FlowControl.ControlDTR = dtrDisable
+    FlowControl.ControlRTS = rtsDisable
+    FlowControl.XonXoffOut = False
+    FlowControl.XonXoffIn = False
+    FlowControl.TxContinueOnXoff = True
+    Timeouts.ReadInterval = 0
+    Timeouts.ReadTotalMultiplier = 5
+    Timeouts.ReadTotalConstant = 50
+    Timeouts.WriteTotalMultiplier = 0
+    Timeouts.WriteTotalConstant = 0
+    StoredProps = [spBasic]
+    TriggersOnRxChar = True
+    OnAfterOpen = ComPortAfterOpen
+    OnAfterClose = ComPortAfterClose
+    OnBeforeOpen = ComPortBeforeOpen
+    OnRxChar = ComPortRxCharTest
+    OnBreak = ComPortBreak
+    Left = 24
+    Top = 8
+  end
+  object Timer1: TTimer
+    Enabled = False
+    Interval = 20
+    Left = 96
+    Top = 8
+  end
+end

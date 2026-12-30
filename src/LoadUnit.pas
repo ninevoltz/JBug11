@@ -50,7 +50,7 @@ var
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 
 uses Main, CmdUnit, MemRW, FileUnit, LookupUnit, CheckUnit, MemUnit,
      VerifyUnit, EraseUnit, SaveUnit, IndRW;

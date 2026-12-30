@@ -3,6 +3,7 @@ unit TermUnit;
 interface
 
 uses
+  RichEditPort,
   Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls, ComCtrls, ExtCtrls, Menus, ActnList, TypeDefs, CPort;
 
@@ -98,7 +99,7 @@ procedure UpdateStatusBar;
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 
 uses Main, InitUnit, FileUnit, TermSettingsUnit, Comms1, MiscUnit, CmdUnit,
      CheckUnit, ClearUnit;

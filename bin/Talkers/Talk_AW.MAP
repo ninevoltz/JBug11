@@ -1,0 +1,20 @@
+* Name of constant must be spelled correctly
+* At least one space or tab must separate the name from the value
+* Comments must begin with an asterisk in column 1, or a semicolon
+*
+talker_start	$F800	; Talker code start address.
+talker_idle	$F845	; Talker code idle loop address.
+swi_srv		$F8CC	; Talker's SWI service address for break points (SwiSrv).
+swi_jmp		$00F5	; SWI vector.
+*illop_jmp	$00F8	; Illegal opcode vector
+*
+* As of version 4.2.1, only the above constants are used. Future versions
+* may introduce additional constants
+*
+* Version 4.2.1 introduces the ability to trace through the illegal
+* opcode vector. If this facility is required the line beginning
+* *illop_jmp should be 'Un-commented-out' i.e. remove the asterisk
+* at the start of the line. If the line is left commented-out, JBug11
+* will behave as it did before, i.e. it will flag an error if you
+* try to set a breakpoint at an illegal opcode, and stop tracing if
+* you arrive at one.

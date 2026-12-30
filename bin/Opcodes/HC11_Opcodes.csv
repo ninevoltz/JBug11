@@ -1,0 +1,310 @@
+TEST,"TEST (only in test modes)",,INH,00,,,,,0,1
+NOP,"No operation",,INH,01,,,,,2,1
+IDIV,"16 bit integer division","IX := D div IX; D := D mod IX",INH,02,,,,,41,1
+FDIV,"16 bit fractional division","IX := D div IX; D := D mod IX",INH,03,,,,,41,1
+LSRD,"Logical shift right D",,INH,04,,,,,3,1
+LSLD,"Logical shift left D (= ASLD)",,INH,05,,,,,3,1
+TAP,"Transfer A to condition code register","CCR := A",INH,06,,,,,2,1
+TPA,"Transfer condition code register to A","A := CCR",INH,07,,,,,2,1
+INX,"Increment index register IX","IX := IX + 1",INH,08,,,,,3,1
+DEX,"Decrement index register IX","IX := IX - 1",INH,09,,,,,3,1
+CLV,"Clear overflow flag","V := 0",INH,0A,,,,,2,1
+SEV,"Set overflow flag","V := 1",INH,0B,,,,,2,1
+CLC,"Clear carry bit","C := 0",INH,0C,,,,,2,1
+SEC,"Set carry bit","C := 1",INH,0D,,,,,2,1
+CLI,"Clear interrupt mask bit","I := 0",INH,0E,,,,,2,1
+SEI,"Set interrupt mask bit","I := 1",INH,0F,,,,,2,1
+SBA,"Subtract B from A","A := A - B",INH,10,,,,,2,1
+CBA,"Compare B to A","A - B",INH,11,,,,,2,1
+BRSET,"Branch if memory bit(s) set","? not(M) and mm = 0",DIR,12,,dd,mm,rr,6,4
+BRCLR,"Branch if memory bit(s) clear","? M and mm = 0",DIR,13,,dd,mm,rr,6,4
+BSET,"Set bit(s) in memory","M := M or mm",DIR,14,,dd,mm,,6,3
+BCLR,"Clear bit(s) in memory","M := M and mm",DIR,15,,dd,mm,,6,3
+TAB,"Transfer A to B","B := A",INH,16,,,,,2,1
+TBA,"Transfer B to A","A := B",INH,17,,,,,2,1
+INY,"Increment index register IY","IY := IY + 1",INH,18,08,,,,4,2
+DEY,"Decrement index register IY","IY := IY - 1",INH,18,09,,,,4,2
+BSET,"Set bit(s) in memory","M := M or mm","IND,Y",18,1C,ff,mm,,8,4
+BCLR,"Clear bit(s) in memory","M := M and mm","IND,Y",18,1D,ff,mm,,8,4
+BRSET,"Branch if memory bit(s) set","? not(M) and mm = 0","IND,Y",18,1E,ff,mm,rr,8,5
+BRCLR,"Branch if memory bit(s) clear","? M and mm = 2","IND,Y",18,1F,ff,mm,rr,8,5
+TSY,"Transfer stack pointer to IY","IY := SP + 1",INH,18,30,,,,4,2
+TYS,"Transfer IY to stack pointer","SP := IY - 1",INH,18,35,,,,4,2
+PULY,"Pull IY from stack","IYH := (SP+1), IYL := (SP+2), SP := SP + 2",INH,18,38,,,,6,2
+ABY,"Add B to Y","Y := Y + B",INH,18,3A,,,,4,2
+PSHY,"Push IY onto stack","(SP) := IYL, (SP-1) := IYH, SP := SP - 1",INH,18,3C,,,,5,2
+NEG,"Two's complement memory byte","M := $00 - M","IND,Y",18,60,ff,,,7,3
+COM,"Ones complement of memory byte","M := $FF - M","IND,Y",18,63,ff,,,7,3
+LSR,"Logical shift right memory",,"IND,Y",18,64,ff,,,7,3
+ROR,"Rotate memory byte right",,"IND,Y",18,66,ff,,,7,3
+ASR,"Arithmetic shift right M",,"IND,Y",18,67,ff,,,7,3
+LSL,"Logical shift left memory (= ASL)",,"IND,Y",18,68,ff,,,7,3
+ROL,"Rotate memory byte left",,"IND,Y",18,69,ff,,,7,3
+DEC,"Decrement memory byte","M := M -1","IND,Y",18,6A,ff,,,7,3
+INC,"Increment memory byte","M := M +1","IND,Y",18,6C,ff,,,7,3
+TST,"Test memory for zero or minus","M - $00","IND,Y",18,6D,ff,,,7,3
+JMP,"Jump (unconditional)",,"IND,Y",18,6E,ff,,,4,3
+CLR,"Clear memory byte","M := 0","IND,Y",18,6F,ff,,,7,3
+CPY,"Compare Y to 16 bit word","IY - jj:kk",IMM,18,8C,jj,kk,,5,4
+XGDY,"Exchange D with Y","D := IY, IY := D",INH,18,8F,,,,4,2
+CPY,"Compare Y to memory 16 bit","IY - M:M+1",DIR,18,9C,dd,,,6,3
+SUBA,"Subtract memory from A","A := A - M","IND,Y",18,A0,ff,,,5,3
+CMPA,"Compare A to memory","A - M","IND,Y",18,A1,ff,,,5,3
+SBCA,"Subtract memory byte with carry from A","A := A - M - C","IND,Y",18,A2,ff,,,5,3
+SUBD,"Subtract memory from D","D := D - (M:M+1)","IND,Y",18,A3,ff,,,7,3
+ANDA,"AND A with memory","A := A and M","IND,Y",18,A4,ff,,,5,3
+BITA,"Bit(s) test A with memory","A and M","IND,Y",18,A5,ff,,,5,3
+LDAA,"Load accumulator A from memory","A := M","IND,Y",18,A6,ff,,,5,3
+STAA,"Store accumulator A to memory","M := A","IND,Y",18,A7,ff,,,5,3
+EORA,"Exclusive OR A with memory","A := A xor M","IND,Y",18,A8,ff,,,5,3
+ADCA,"Add memory to A with carry","A := A + M + C","IND,Y",18,A9,ff,,,5,3
+ORAA,"OR A with memory","A := A or M","IND,Y",18,AA,ff,,,5,3
+ADDA,"Add memory to A","A := A + M","IND,Y",18,AB,ff,,,5,3
+CPY,"Compare Y to memory 16 bit","IY - M:M+1","IND,Y",18,AC,ff,,,7,3
+JSR,"Jump to subroutine (unconditional)",,"IND,Y",18,AD,ff,,,7,3
+LDS,"Load stack pointer","SP := M:M+1","IND,Y",18,AE,ff,,,6,3
+STS,"Store stack pointer","M := SPH, M+1 := SPL","IND,Y",18,AF,ff,,,6,3
+CPY,"Compare Y to memory 16 bit","IY - M:M+1",EXT,18,BC,hh,ll,,7,4
+LDY,"Load index register IY","IY := jj:kk",IMM,18,CE,jj,kk,,4,4
+LDY,"Load index register IY","IY := M:M+1",DIR,18,DE,dd,,,5,3
+STY,"Store index register IY","M := IYH, M+1 := IYL",DIR,18,DF,dd,,,5,3
+SUBB,"Subtract memory from B","B := B - M","IND,Y",18,E0,ff,,,5,3
+CMPB,"Compare B to memory","B - M","IND,Y",18,E1,ff,,,5,3
+SBCB,"Subtract memory byte with carry from B","B := B - M - C","IND,Y",18,E2,ff,,,5,3
+ADDD,"Add 16 bit memory to D","D := D + (M:M+1)","IND,Y",18,E3,ff,,,7,3
+ANDB,"AND B with memory","B := B and M","IND,Y",18,E4,ff,,,5,3
+BITB,"Bit(s) test B with memory","B and M","IND,Y",18,E5,ff,,,5,3
+LDAB,"Load accumulator B from memory","B := M","IND,Y",18,E6,ff,,,5,3
+STAB,"Store accumulator B to memory","M := B","IND,Y",18,E7,ff,,,5,3
+EORB,"Exclusive OR B with memory","B := B xor M","IND,Y",18,E8,ff,,,5,3
+ADCB,"Add memory to B with carry","B := B + M + C","IND,Y",18,E9,ff,,,5,3
+ORAB,"OR B with memory","B := B or M","IND,Y",18,EA,ff,,,5,3
+ADDB,"Add memory to B","B := B + M","IND,Y",18,EB,ff,,,5,3
+LDD,"Load double accumulator D","D := M:M+1","IND,Y",18,EC,ff,,,6,3
+STD,"Store double accumulator","M := A, M+1 := B","IND,Y",18,ED,ff,,,6,3
+LDY,"Load index register IY","IY := M:M+1","IND,Y",18,EE,ff,,,6,3
+STY,"Store index register IY","M := IYH, M+1 := IYL","IND,Y",18,EF,ff,,,6,3
+LDY,"Load index register IY","IY := M:M+1",EXT,18,FE,hh,ll,,6,4
+STY,"Store index register IY","M := IYH, M+1 := IYL",EXT,18,FF,hh,ll,,6,4
+DAA,"Decimal adjust accumulator A",,INH,19,,,,,2,1
+CPD,"Compare D to 16 bit word","D - jj:kk",IMM,1A,83,jj,kk,,5,4
+CPD,"Compare D to memory 16 bit","D - M:M+1",DIR,1A,93,dd,,,6,3
+CPD,"Compare D to memory 16 bit","D - M:M+1","IND,X",1A,A3,ff,,,7,3
+CPY,"Compare Y to memory 16 bit","IY - M:M+1","IND,X",1A,AC,ff,,,7,3
+CPD,"Compare D to memory 16 bit","D - M:M+1",EXT,1A,B3,hh,ll,,7,4
+LDY,"Load index register IY","IY := M:M+1","IND,X",1A,EE,ff,,,6,3
+STY,"Store index register IY","M := IYH, M+1 := IYL","IND,X",1A,EF,ff,,,6,3
+ABA,"Add B to A","A := A + B",INH,1B,,,,,2,1
+BSET,"Set bit(s) in memory","M := M or mm","IND,X",1C,,ff,mm,,7,3
+BCLR,"Clear bit(s) in memory","M := M and mm","IND,X",1D,,ff,mm,,7,3
+BRSET,"Branch if memory bit(s) set","? not(M) and mm = 0","IND,X",1E,,ff,mm,rr,7,4
+BRCLR,"Branch if memory bit(s) clear","? M and mm = 1","IND,X",1F,,ff,mm,rr,7,4
+BRA,"Branch always","? 1 = 1",REL,20,,rr,,,3,2
+BRN,"Branch never","? 1 = 0",REL,21,,rr,,,3,2
+BHI,"Branch if higher","? C or Z = 0",REL,22,,rr,,,3,2
+BLS,"Branch if lower or same","? C or Z = 1",REL,23,,rr,,,3,2
+BHS,"Branch if higher or same","? C = 0",REL,24,,rr,,,3,2
+BCC,"Branch if carry clear","? C = 0",REL,24,,rr,,,3,2
+BLO,"Branch if lower","? C = 1",REL,25,,rr,,,3,2
+BCS,"Branch if carry set","? C = 1",REL,25,,rr,,,3,2
+BNE,"Branch if not zero","? Z = 0",REL,26,,rr,,,3,2
+BEQ,"Branch if zero","? Z = 1",REL,27,,rr,,,3,2
+BVC,"Branch if overflow clear","? V = 0",REL,28,,rr,,,3,2
+BVS,"Branch if overflow set","? V = 1",REL,29,,rr,,,3,2
+BPL,"Branch if positive","? N = 0",REL,2A,,rr,,,3,2
+BMI,"Branch if minus","? N = 1",REL,2B,,rr,,,3,2
+BGE,"Branch if > or =","? N xor V = 0",REL,2C,,rr,,,3,2
+BLT,"Branc h if < zero","? N xor V = 1",REL,2D,,rr,,,3,2
+BGT,"Branch if > zero","? Z or (N xor V) = 0",REL,2E,,rr,,,3,2
+BLE,"Branch if <= zero","? Z or (N xor V) = 1",REL,2F,,rr,,,3,2
+TSX,"Transfer stack pointer to IX","IX := SP + 1",INH,30,,,,,3,1
+INS,"Increment stack pointer","SP := SP + 1",INH,31,,,,,3,1
+PULA,"Pull A from stack","A := (SP+1), SP := SP + 1",INH,32,,,,,4,1
+PULB,"Pull B from stack","B := (SP+1), SP := SP + 1",INH,33,,,,,4,1
+DES,"Decrement stack pointer","SP := SP - 1",INH,34,,,,,3,1
+TXS,"Transfer IX to stack pointer","SP := IX - 1",INH,35,,,,,3,1
+PSHA,"Push A onto stack","(SP) := A, SP := SP - 1",INH,36,,,,,3,1
+PSHB,"Push B onto stack","(SP) := B, SP := SP - 1",INH,37,,,,,3,1
+PULX,"Pull IX from stack","IXH := (SP+1), IXL := (SP+2), SP := SP + 2",INH,38,,,,,5,1
+RTS,"Return from subroutine",,INH,39,,,,,5,1
+ABX,"Add B to X","X := X + B",INH,3A,,,,,3,1
+RTI,"Return from interrupt",,INH,3B,,,,,12,1
+PSHX,"Push IX onto stack","(SP) := IXL, (SP-1) := IXH, SP := SP - 2",INH,3C,,,,,4,1
+MUL,"8 bit multiply","D := A * B",INH,3D,,,,,10,1
+WAI,"Wait for interrupt",,INH,3E,,,,,14,1
+SWI,"Software interrupt",,INH,3F,,,,,14,1
+NEGA,"Two's complement A","A := $00 - A",INH,40,,,,,2,1
+COMA,"Ones complement of A","A := $FF - A",INH,43,,,,,2,1
+LSRA,"Logical shift right A",,INH,44,,,,,2,1
+RORA,"Rotate A right",,INH,46,,,,,2,1
+ASRA,"Arithmetic shift right A",,INH,47,,,,,2,1
+LSLA,"Logical shift left A (= ASLA)",,INH,48,,,,,2,1
+ROLA,"Rotate A left",,INH,49,,,,,2,1
+DECA,"Decrement A","A := A - 1",INH,4A,,,,,2,1
+INCA,"Increment A","A := A + 1",INH,4C,,,,,2,1
+TSTA,"Test A for zero or minus","A - $00",INH,4D,,,,,2,1
+CLRA,"Clear A","A := 0",INH,4F,,,,,2,1
+NEGB,"Two's complement B","B := $00 - B",INH,50,,,,,2,1
+COMB,"Ones complement of B","B := $FF - B",INH,53,,,,,2,1
+LSRB,"Logical shift right B",,INH,54,,,,,2,1
+RORB,"Rotate B right",,INH,56,,,,,2,1
+ASRB,"Arithmetic shift right B",,INH,57,,,,,2,1
+LSLB,"Logical shift left B (= ASLB)",,INH,58,,,,,2,1
+ROLB,"Rotate B left",,INH,59,,,,,2,1
+DECB,"Decrement B","B := B - 1",INH,5A,,,,,2,1
+INCB,"Increment B","B := B + 1",INH,5C,,,,,2,1
+TSTB,"Test B for zero or minus","B - $00",INH,5D,,,,,2,1
+CLRB,"Clear B","B := 0",INH,5F,,,,,2,1
+NEG,"Two's complement memory byte","M := $00 - M","IND,X",60,,ff,,,6,2
+COM,"Ones complement of memory byte","M := $FF - M","IND,X",63,,ff,,,6,2
+LSR,"Logical shift right memory",,"IND,X",64,,ff,,,6,2
+ROR,"Rotate memory byte right",,"IND,X",66,,ff,,,6,2
+ASR,"Arithmetic shift right M",,"IND,X",67,,ff,,,6,2
+LSL,"Logical shift left memory (= ASL)",,"IND,X",68,,ff,,,6,2
+ROL,"Rotate memory byte left",,"IND,X",69,,ff,,,6,2
+DEC,"Decrement memory byte","M := M -1","IND,X",6A,,ff,,,6,2
+INC,"Increment memory byte","M := M +1","IND,X",6C,,ff,,,6,2
+TST,"Test memory for zero or minus","M - $00","IND,X",6D,,ff,,,6,2
+JMP,"Jump (unconditional)",,"IND,X",6E,,ff,,,3,2
+CLR,"Clear memory byte","M := 0","IND,X",6F,,ff,,,6,2
+NEG,"Two's complement memory byte","M := $00 - M",EXT,70,,hh,ll,,6,3
+COM,"Ones complement of memory byte","M := $FF - M",EXT,73,,hh,ll,,6,3
+LSR,"Logical shift right memory",,EXT,74,,hh,ll,,6,3
+ROR,"Rotate memory byte right",,EXT,76,,hh,ll,,6,3
+ASR,"Arithmetic shift right M",,EXT,77,,hh,ll,,6,3
+LSL,"Logical shift left memory (= ASL)",,EXT,78,,hh,ll,,6,3
+ROL,"Rotate memory byte left",,EXT,79,,hh,ll,,6,3
+DEC,"Decrement memory byte","M := M -1",EXT,7A,,hh,ll,,6,3
+INC,"Increment memory byte","M := M +1",EXT,7C,,hh,ll,,6,3
+TST,"Test memory for zero or minus","M - $00",EXT,7D,,hh,ll,,6,3
+JMP,"Jump (unconditional)",,EXT,7E,,hh,ll,,3,3
+CLR,"Clear memory byte","M := 0",EXT,7F,,hh,ll,,6,3
+SUBA,"Subtract byte from A","A := A - ii",IMM,80,,ii,,,2,2
+CMPA,"Compare A to byte","A - ii",IMM,81,,ii,,,2,2
+SBCA,"Subtract byte with carry from A","A := A - ii - C",IMM,82,,ii,,,2,2
+SUBD,"Subtract word from D","D := D - jj:kk",IMM,83,,jj,kk,,4,3
+ANDA,"AND A with byte","A := A and ii",IMM,84,,ii,,,2,2
+BITA,"Bit(s) test A with byte","A and ii",IMM,85,,ii,,,2,2
+LDAA,"Load accumulator A from byte","A := ii",IMM,86,,ii,,,2,2
+EORA,"Exclusive OR A with byte","A := A xor ii",IMM,88,,ii,,,2,2
+ADCA,"Add byte to A with carry","A := A + ii + C",IMM,89,,ii,,,2,2
+ORAA,"OR A with byte","A := A or ii",IMM,8A,,ii,,,2,2
+ADDA,"Add byte to A","A := A + ii",IMM,8B,,ii,,,2,2
+CPX,"Compare X to 16 bit word","IX - jj:kk",IMM,8C,,jj,kk,,4,3
+BSR,"Branch to subroutine",,REL,8D,,rr,,,6,2
+LDS,"Load stack pointer","SP := jj:kk",IMM,8E,,jj,kk,,3,3
+XGDX,"Exchange D with X","D := IX, IX := D",INH,8F,,,,,3,1
+SUBA,"Subtract memory from A","A := A - M",DIR,90,,dd,,,3,2
+CMPA,"Compare A to memory","A - M",DIR,91,,dd,,,3,2
+SBCA,"Subtract memory byte with carry from A","A := A - M - C",DIR,92,,dd,,,3,2
+SUBD,"Subtract memory from D","D := D - (M:M+1)",DIR,93,,dd,,,5,2
+ANDA,"AND A with memory","A := A and M",DIR,94,,dd,,,3,2
+BITA,"Bit(s) test A with memory","A and M",DIR,95,,dd,,,3,2
+LDAA,"Load accumulator A from memory","A := M",DIR,96,,dd,,,3,2
+STAA,"Store accumulator A to memory","M := A",DIR,97,,dd,,,3,2
+EORA,"Exclusive OR A with memory","A := A xor M",DIR,98,,dd,,,3,2
+ADCA,"Add memory to A with carry","A := A + M + C",DIR,99,,dd,,,3,2
+ORAA,"OR A with memory","A := A or M",DIR,9A,,dd,,,3,2
+ADDA,"Add memory to A","A := A + M",DIR,9B,,dd,,,3,2
+CPX,"Compare X to memory 16 bit","IX - M:M+1",DIR,9C,,dd,,,5,2
+JSR,"Jump to subroutine (unconditional)",,DIR,9D,,dd,,,5,2
+LDS,"Load stack pointer","SP := M:M+1",DIR,9E,,dd,,,4,2
+STS,"Store stack pointer","M := SPH, M+1 := SPL",DIR,9F,,dd,,,4,2
+SUBA,"Subtract memory from A","A := A - M","IND,X",A0,,ff,,,4,2
+CMPA,"Compare A to memory","A - M","IND,X",A1,,ff,,,4,2
+SBCA,"Subtract memory byte with carry from A","A := A - M - C","IND,X",A2,,ff,,,4,2
+SUBD,"Subtract memory from D","D := D - (M:M+1)","IND,X",A3,,ff,,,6,2
+ANDA,"AND A with memory","A := A and M","IND,X",A4,,ff,,,4,2
+BITA,"Bit(s) test A with memory","A and M","IND,X",A5,,ff,,,4,2
+LDAA,"Load accumulator A from memory","A := M","IND,X",A6,,ff,,,4,2
+STAA,"Store accumulator A to memory","M := A","IND,X",A7,,ff,,,4,2
+EORA,"Exclusive OR A with memory","A := A xor M","IND,X",A8,,ff,,,4,2
+ADCA,"Add memory to A with carry","A := A + M + C","IND,X",A9,,ff,,,4,2
+ORAA,"OR A with memory","A := A or M","IND,X",AA,,ff,,,4,2
+ADDA,"Add memory to A","A := A + M","IND,X",AB,,ff,,,4,2
+CPX,"Compare X to memory 16 bit","IX - M:M+1","IND,X",AC,,ff,,,6,2
+JSR,"Jump to subroutine (unconditional)",,"IND,X",AD,,ff,,,6,2
+LDS,"Load stack pointer","SP := M:M+1","IND,X",AE,,ff,,,5,2
+STS,"Store stack pointer","M := SPH, M+1 := SPL","IND,X",AF,,ff,,,5,2
+SUBA,"Subtract memory from A","A := A - M",EXT,B0,,hh,ll,,4,3
+CMPA,"Compare A to memory","A - M",EXT,B1,,hh,ll,,4,3
+SBCA,"Subtract memory byte with carry from A","A := A - M - C",EXT,B2,,hh,ll,,4,3
+SUBD,"Subtract memory from D","D := D - (M:M+1)",EXT,B3,,hh,ll,,6,3
+ANDA,"AND A with memory","A := A and M",EXT,B4,,hh,ll,,4,3
+BITA,"Bit(s) test A with memory","A and M",EXT,B5,,hh,ll,,4,3
+LDAA,"Load accumulator A from memory","A := M",EXT,B6,,hh,ll,,4,3
+STAA,"Store accumulator A to memory","M := A",EXT,B7,,hh,ll,,4,3
+EORA,"Exclusive OR A with memory","A := A xor M",EXT,B8,,hh,ll,,4,3
+ADCA,"Add memory to A with carry","A := A + M + C",EXT,B9,,hh,ll,,4,3
+ORAA,"OR A with memory","A := A or M",EXT,BA,,hh,ll,,4,3
+ADDA,"Add memory to A","A := A + M",EXT,BB,,hh,ll,,4,3
+CPX,"Compare X to memory 16 bit","IX - M:M+1",EXT,BC,,hh,ll,,6,3
+JSR,"Jump to subroutine (unconditional)",,EXT,BD,,hh,ll,,6,3
+LDS,"Load stack pointer","SP := M:M+1",EXT,BE,,hh,ll,,5,3
+STS,"Store stack pointer","M := SPH, M+1 := SPL",EXT,BF,,hh,ll,,5,3
+SUBB,"Subtract byte from B","B := B - ii",IMM,C0,,ii,,,2,2
+CMPB,"Compare B to byte","B - ii",IMM,C1,,ii,,,2,2
+SBCB,"Subtract byte with carry from B","B := B - ii - C",IMM,C2,,ii,,,2,2
+ADDD,"Add 16 bit word to D","D := D + jj:kk",IMM,C3,,jj,kk,,4,3
+ANDB,"AND B with byte","B := B and ii",IMM,C4,,ii,,,2,2
+BITB,"Bit(s) test B with byte","B and ii",IMM,C5,,ii,,,2,2
+LDAB,"Load accumulator B from byte","B := ii",IMM,C6,,ii,,,2,2
+EORB,"Exclusive OR B with byte","B := B xor ii",IMM,C8,,ii,,,2,2
+ADCB,"Add byte to B with carry","B := B + ii + C",IMM,C9,,ii,,,2,2
+ORAB,"OR B with byte","B := B or ii",IMM,CA,,ii,,,2,2
+ADDB,"Add byte to B","B := B + ii",IMM,CB,,ii,,,2,2
+LDD,"Load double accumulator D","D := jj:kk",IMM,CC,,jj,kk,,3,3
+CPD,"Compare D to memory 16 bit","D - M:M+1","IND,Y",CD,A3,ff,,,7,3
+CPX,"Compare X to memory 16 bit","IX - M:M+1","IND,Y",CD,AC,ff,,,7,3
+LDX,"Load index register IX","IX := M:M+1","IND,Y",CD,EE,ff,,,6,3
+STX,"Store index register IX","M := IXH, M+1 := IXL","IND,Y",CD,EF,ff,,,6,3
+LDX,"Load index register IX","IX := jj:kk",IMM,CE,,jj,kk,,3,3
+STOP,"Stop internal clocks",,INH,CF,,,,,2,1
+SUBB,"Subtract memory from B","B := B - M",DIR,D0,,dd,,,3,2
+CMPB,"Compare B to memory","B - M",DIR,D1,,dd,,,3,2
+SBCB,"Subtract memory byte with carry from B","B := B - M - C",DIR,D2,,dd,,,3,2
+ADDD,"Add 16 bit memory to D","D := D + (M:M+1)",DIR,D3,,dd,,,5,2
+ANDB,"AND B with memory","B := B and M",DIR,D4,,dd,,,3,2
+BITB,"Bit(s) test B with memory","B and M",DIR,D5,,dd,,,3,2
+LDAB,"Load accumulator B from memory","B := M",DIR,D6,,dd,,,3,2
+STAB,"Store accumulator B to memory","M := B",DIR,D7,,dd,,,3,2
+EORB,"Exclusive OR B with memory","B := B xor M",DIR,D8,,dd,,,3,2
+ADCB,"Add memory to B with carry","B := B + M + C",DIR,D9,,dd,,,3,2
+ORAB,"OR B with memory","B := B or M",DIR,DA,,dd,,,3,2
+ADDB,"Add memory to B","B := B + M",DIR,DB,,dd,,,3,2
+LDD,"Load double accumulator D","D := M:M+1",DIR,DC,,dd,,,4,2
+STD,"Store double accumulator","M := A, M+1 := B",DIR,DD,,dd,,,4,2
+LDX,"Load index register IX","IX := M:M+1",DIR,DE,,dd,,,4,2
+STX,"Store index register IX","M := IXH, M+1 := IXL",DIR,DF,,dd,,,4,2
+SUBB,"Subtract memory from B","B := B - M","IND,X",E0,,ff,,,4,2
+CMPB,"Compare B to memory","B - M","IND,X",E1,,ff,,,4,2
+SBCB,"Subtract memory byte with carry from B","B := B - M - C","IND,X",E2,,ff,,,4,2
+ADDD,"Add 16 bit memory to D","D := D + (M:M+1)","IND,X",E3,,ff,,,6,2
+ANDB,"AND B with memory","B := B and M","IND,X",E4,,ff,,,4,2
+BITB,"Bit(s) test B with memory","B and M","IND,X",E5,,ff,,,4,2
+LDAB,"Load accumulator B from memory","B := M","IND,X",E6,,ff,,,4,2
+STAB,"Store accumulator B to memory","M := B","IND,X",E7,,ff,,,4,2
+EORB,"Exclusive OR B with memory","B := B xor M","IND,X",E8,,ff,,,4,2
+ADCB,"Add memory to B with carry","B := B + M + C","IND,X",E9,,ff,,,4,2
+ORAB,"OR B with memory","B := B or M","IND,X",EA,,ff,,,4,2
+ADDB,"Add memory to B","B := B + M","IND,X",EB,,ff,,,4,2
+LDD,"Load double accumulator D","D := M:M+1","IND,X",EC,,ff,,,5,2
+STD,"Store double accumulator","M := A, M+1 := B","IND,X",ED,,ff,,,5,2
+LDX,"Load index register IX","IX := M:M+1","IND,X",EE,,ff,,,5,2
+STX,"Store index register IX","M := IXH, M+1 := IXL","IND,X",EF,,ff,,,5,2
+SUBB,"Subtract memory from B","B := B - M",EXT,F0,,hh,ll,,4,3
+CMPB,"Compare B to memory","B - M",EXT,F1,,hh,ll,,4,3
+SBCB,"Subtract memory byte with carry from B","B := B - M - C",EXT,F2,,hh,ll,,4,3
+ADDD,"Add 16 bit memory to D","D := D + (M:M+1)",EXT,F3,,hh,ll,,6,3
+ANDB,"AND B with memory","B := B and M",EXT,F4,,hh,ll,,4,3
+BITB,"Bit(s) test B with memory","B and M",EXT,F5,,hh,ll,,4,3
+LDAB,"Load accumulator B from memory","B := M",EXT,F6,,hh,ll,,4,3
+STAB,"Store accumulator B to memory","M := B",EXT,F7,,hh,ll,,4,3
+EORB,"Exclusive OR B with memory","B := B xor M",EXT,F8,,hh,ll,,4,3
+ADCB,"Add memory to B with carry","B := B + M + C",EXT,F9,,hh,ll,,4,3
+ORAB,"OR B with memory","B := B or M",EXT,FA,,hh,ll,,4,3
+ADDB,"Add memory to B","B := B + M",EXT,FB,,hh,ll,,4,3
+LDD,"Load double accumulator D","D := M:M+1",EXT,FC,,hh,ll,,5,3
+STD,"Store double accumulator","M := A, M+1 := B",EXT,FD,,hh,ll,,5,3
+LDX,"Load index register IX","IX := M:M+1",EXT,FE,,hh,ll,,5,3
+STX,"Store index register IX","M := IXH, M+1 := IXL",EXT,FF,,hh,ll,,5,3

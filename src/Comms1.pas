@@ -55,7 +55,7 @@ uses Main, MiscUnit, CheckUnit, CmdUnit, LoadUnit, LookupUnit,
      MacroUnit, RunTraceUnit, ListUnit, RegRW, IndRW, TermUnit,
      BPUnit, FileUnit;
 
-{$R *.DFM}
+{$R *.lfm}
 
 function  ConnectCheck(const CList   : tStringList;
                        var   Comment : tCmdLineComment;
@@ -395,7 +395,6 @@ var
   i              : integer;
   EchoStr,ErrMsg : string;
   RxByte         : byte;
-  ASyncPtr       : PAsync;
 begin
   if TalkerAlreadySent then exit;
   TalkerAlreadySent := true;

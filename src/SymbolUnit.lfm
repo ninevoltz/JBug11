@@ -1,0 +1,139 @@
+object SymbolForm: TSymbolForm
+  Left = 735
+  Top = 101
+  Width = 160
+  Height = 431
+  HorzScrollBar.Visible = False
+  VertScrollBar.Smooth = True
+  VertScrollBar.Tracking = True
+  VertScrollBar.Visible = False
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSizeToolWin
+  Color = clBtnFace
+  Constraints.MaxWidth = 160
+  Constraints.MinHeight = 100
+  Constraints.MinWidth = 160
+  DefaultMonitor = dmMainForm
+  ParentFont = True
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Label1: TLabel
+    Left = 8
+    Top = 313
+    Width = 36
+    Height = 13
+    Anchors = [akLeft, akBottom]
+    Caption = 'Sort by:'
+  end
+  object ListBox1: TListBox
+    Left = 0
+    Top = 56
+    Width = 152
+    Height = 250
+    Hint = 'Double click to get value'
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Courier New'
+    Font.Style = []
+    ItemHeight = 14
+    MultiSelect = True
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 2
+    OnDblClick = GetValueClick
+  end
+  object BitBtn1: TBitBtn
+    Left = 8
+    Top = 374
+    Width = 65
+    Height = 25
+    Anchors = [akLeft, akBottom]
+    TabOrder = 6
+    OnClick = BitBtn1Click
+    Kind = bkClose
+  end
+  object HelpBtn: TBitBtn
+    Left = 86
+    Top = 374
+    Width = 59
+    Height = 25
+    Anchors = [akLeft, akBottom]
+    TabOrder = 7
+    OnClick = HelpBtnClick
+    Kind = bkHelp
+  end
+  object AddToWatchBtn: TButton
+    Left = 8
+    Top = 350
+    Width = 137
+    Height = 17
+    Anchors = [akLeft, akBottom]
+    Caption = 'Add to Watch'
+    TabOrder = 5
+    OnClick = AddToWatchBtnClick
+  end
+  object AddrRadBtn: TRadioButton
+    Left = 48
+    Top = 313
+    Width = 65
+    Height = 17
+    Anchors = [akLeft, akBottom]
+    Caption = 'Address'
+    Checked = True
+    TabOrder = 3
+    TabStop = True
+    OnClick = SortRadBtnClick
+  end
+  object NameRadBtn: TRadioButton
+    Left = 48
+    Top = 329
+    Width = 65
+    Height = 17
+    Anchors = [akLeft, akBottom]
+    Caption = 'Name'
+    TabOrder = 4
+    OnClick = SortRadBtnClick
+  end
+  object KOTChkBox: TCheckBox
+    Left = 8
+    Top = 2
+    Width = 89
+    Height = 17
+    Caption = 'Keep on Top'
+    TabOrder = 0
+    OnClick = KOTChkBoxClick
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 20
+    Width = 153
+    Height = 33
+    BevelOuter = bvNone
+    TabOrder = 1
+    object SymbolsBtn: TSpeedButton
+      Left = 8
+      Top = 6
+      Width = 65
+      Height = 22
+      GroupIndex = 1
+      Down = True
+      Caption = 'Symbols'
+      OnClick = SymbolsBtnClick
+    end
+    object RegistersBtn: TSpeedButton
+      Left = 88
+      Top = 6
+      Width = 57
+      Height = 22
+      GroupIndex = 1
+      Caption = 'Registers'
+      OnClick = RegistersBtnClick
+    end
+  end
+end

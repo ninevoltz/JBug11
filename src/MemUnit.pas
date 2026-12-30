@@ -52,7 +52,7 @@ implementation
 
 uses Main, MiscUnit, CFGUnit, Comms1, LookupUnit;
 
-{$R *.DFM}
+{$R *.lfm}
 
 procedure TMapForm.FormShow(Sender: TObject);
 begin

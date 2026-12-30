@@ -1,0 +1,167 @@
+object ImportForm: TImportForm
+  Left = 383
+  Top = 101
+  BorderStyle = bsDialog
+  Caption = 'Import Configurations from Version 4xx'
+  ClientHeight = 277
+  ClientWidth = 485
+  Color = clBtnFace
+  DefaultMonitor = dmMainForm
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnHide = FormHide
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Step1Label: TLabel
+    Left = 8
+    Top = 8
+    Width = 156
+    Height = 33
+    AutoSize = False
+    Caption = 'Step 1 - Select Ver 4xx configuration to import'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    WordWrap = True
+  end
+  object Bevel1: TBevel
+    Left = 192
+    Top = 8
+    Width = 3
+    Height = 257
+  end
+  object Step2Label: TLabel
+    Left = 208
+    Top = 8
+    Width = 156
+    Height = 33
+    AutoSize = False
+    Caption = 'Step 2 - Select MCU for this configuration'
+    Enabled = False
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    WordWrap = True
+  end
+  object Bevel2: TBevel
+    Left = 200
+    Top = 56
+    Width = 281
+    Height = 3
+  end
+  object Step3Label: TLabel
+    Left = 208
+    Top = 72
+    Width = 201
+    Height = 33
+    AutoSize = False
+    Caption = 'Step 3 - Save configuration as a Project File'
+    Enabled = False
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    WordWrap = True
+  end
+  object Bevel3: TBevel
+    Left = 200
+    Top = 200
+    Width = 281
+    Height = 3
+  end
+  object CloseBtn: TBitBtn
+    Left = 314
+    Top = 244
+    Width = 75
+    Height = 25
+    Anchors = [akRight, akBottom]
+    TabOrder = 1
+    Kind = bkClose
+  end
+  object HelpBtn: TBitBtn
+    Left = 402
+    Top = 244
+    Width = 75
+    Height = 25
+    Anchors = [akRight, akBottom]
+    TabOrder = 2
+    OnClick = HelpBtnClick
+    Kind = bkHelp
+  end
+  object ConfigListBox: TListBox
+    Left = 8
+    Top = 48
+    Width = 177
+    Height = 185
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    ItemHeight = 16
+    ParentFont = False
+    TabOrder = 0
+    OnClick = ConfigListBoxClick
+  end
+  object PreviewBtn: TButton
+    Left = 56
+    Top = 248
+    Width = 75
+    Height = 21
+    Caption = 'Preview...'
+    TabOrder = 3
+    OnClick = PreviewBtnClick
+  end
+  object MCUComboBox: TComboBox
+    Left = 368
+    Top = 21
+    Width = 73
+    Height = 21
+    Enabled = False
+    ItemHeight = 13
+    TabOrder = 4
+    OnChange = MCUComboBoxChange
+  end
+  object ProjFileEdit: TEdit
+    Left = 208
+    Top = 120
+    Width = 265
+    Height = 21
+    Enabled = False
+    TabOrder = 5
+  end
+  object SaveBtn: TButton
+    Left = 208
+    Top = 160
+    Width = 129
+    Height = 25
+    Caption = 'Save'
+    Enabled = False
+    TabOrder = 6
+    OnClick = SaveBtnClick
+  end
+  object SaveAsBtn: TButton
+    Left = 408
+    Top = 160
+    Width = 67
+    Height = 25
+    Caption = 'Save As...'
+    Enabled = False
+    TabOrder = 7
+    OnClick = SaveAsBtnClick
+  end
+end

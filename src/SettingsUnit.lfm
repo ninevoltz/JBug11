@@ -1,0 +1,1765 @@
+object SettingsForm: TSettingsForm
+  Left = 842
+  Top = 103
+  BorderStyle = bsDialog
+  Caption = 'Settings'
+  ClientHeight = 401
+  ClientWidth = 425
+  Color = clBtnFace
+  Constraints.MinHeight = 385
+  Constraints.MinWidth = 409
+  DefaultMonitor = dmMainForm
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Position = poDesktopCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Label16: TLabel
+    Left = 16
+    Top = 16
+    Width = 24
+    Height = 13
+    Caption = 'RAM'
+  end
+  object Label17: TLabel
+    Left = 24
+    Top = 24
+    Width = 24
+    Height = 13
+    Caption = 'RAM'
+  end
+  object Label18: TLabel
+    Left = 16
+    Top = 296
+    Width = 24
+    Height = 13
+    Caption = 'RAM'
+  end
+  object Label11: TLabel
+    Left = 32
+    Top = 16
+    Width = 38
+    Height = 13
+    Caption = 'Label11'
+  end
+  object PageControl1: TPageControl
+    Left = 0
+    Top = 8
+    Width = 425
+    Height = 356
+    ActivePage = GeneralTab
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    PopupMenu = PopupMenu1
+    TabOrder = 0
+    object GeneralTab: TTabSheet
+      Caption = 'General'
+      object Label7: TLabel
+        Left = 8
+        Top = 10
+        Width = 54
+        Height = 13
+        Caption = 'MCU Type:'
+      end
+      object Label25: TLabel
+        Left = 8
+        Top = 224
+        Width = 60
+        Height = 13
+        Caption = 'Register Info'
+      end
+      object Label26: TLabel
+        Left = 8
+        Top = 256
+        Width = 59
+        Height = 13
+        Caption = 'Opcode Info'
+      end
+      object Label9: TLabel
+        Left = 176
+        Top = 6
+        Width = 209
+        Height = 41
+        AutoSize = False
+        Caption = 'Selecting an MCU from the drop-down list will automatically update the Talkers, Overlays and Memory tabs in ''Settings'''
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -12
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        WordWrap = True
+      end
+      object Label28: TLabel
+        Left = 344
+        Top = 185
+        Width = 45
+        Height = 13
+        Caption = '(Careful !)'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -12
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+      end
+      object GroupBox3: TGroupBox
+        Left = 8
+        Top = 56
+        Width = 169
+        Height = 73
+        Caption = 'Command Defaults'
+        TabOrder = 1
+        object Label19: TLabel
+          Left = 8
+          Top = 20
+          Width = 57
+          Height = 13
+          Caption = 'Bytes to List'
+        end
+        object Label20: TLabel
+          Left = 8
+          Top = 42
+          Width = 98
+          Height = 13
+          Caption = 'Lines to Unassemble'
+        end
+        object BytesToListEdit: TEdit
+          Left = 120
+          Top = 18
+          Width = 33
+          Height = 21
+          TabOrder = 0
+          Text = '16'
+        end
+        object LinesToUnassembleEdit: TEdit
+          Left = 120
+          Top = 38
+          Width = 33
+          Height = 21
+          TabOrder = 1
+          Text = '5'
+        end
+      end
+      object AutoConnectChkBox: TCheckBox
+        Left = 192
+        Top = 60
+        Width = 145
+        Height = 17
+        Caption = 'Auto connect at start-up'
+        TabOrder = 2
+      end
+      object AutoResetChkBox: TCheckBox
+        Left = 192
+        Top = 84
+        Width = 145
+        Height = 17
+        Caption = 'Auto reset after connect'
+        TabOrder = 3
+      end
+      object RegInfoEdit: TEdit
+        Left = 72
+        Top = 220
+        Width = 289
+        Height = 21
+        TabOrder = 8
+      end
+      object RegOpenBtn: TButton
+        Left = 368
+        Top = 220
+        Width = 41
+        Height = 21
+        Caption = 'Open...'
+        TabOrder = 9
+        OnClick = OpenFileBtnClick
+      end
+      object OpcodeInfoEdit: TEdit
+        Left = 72
+        Top = 252
+        Width = 289
+        Height = 21
+        TabOrder = 10
+      end
+      object OpcodeOpenBtn: TButton
+        Left = 368
+        Top = 252
+        Width = 41
+        Height = 21
+        Caption = 'Open...'
+        TabOrder = 11
+        OnClick = OpenFileBtnClick
+      end
+      object WarnOnBprotChkBox: TCheckBox
+        Left = 192
+        Top = 112
+        Width = 177
+        Height = 17
+        Caption = 'Show warning on BPROT bits set'
+        TabOrder = 4
+      end
+      object WarnOnVprogChkBox: TCheckBox
+        Left = 192
+        Top = 136
+        Width = 177
+        Height = 17
+        Caption = 'Show warning on Vpp not set'
+        TabOrder = 5
+      end
+      object AssociateBtn: TButton
+        Left = 8
+        Top = 295
+        Width = 225
+        Height = 25
+        Anchors = [akLeft, akBottom]
+        Caption = 'Associate the extension ".jbp" with JBug11'
+        TabOrder = 12
+        OnClick = AssociateBtnClick
+      end
+      object NoBreakHandshakeChkBox: TCheckBox
+        Left = 192
+        Top = 160
+        Width = 193
+        Height = 17
+        Caption = 'Boot talker without break handshake'
+        TabOrder = 6
+      end
+      object MCUComboBox: TEComboBox
+        Left = 72
+        Top = 8
+        Width = 89
+        Height = 21
+        ItemHeight = 13
+        TabOrder = 0
+        OnDropUp = MCUComboBoxDropUp
+      end
+      object IgnoreEchoErrorsChkBox: TCheckBox
+        Left = 192
+        Top = 184
+        Width = 153
+        Height = 17
+        Caption = 'Ignore echo errors on write'
+        TabOrder = 7
+      end
+    end
+    object COMPortTab: TTabSheet
+      Caption = 'COM Port'
+      ImageIndex = 4
+      object Label23: TLabel
+        Left = 8
+        Top = 18
+        Width = 54
+        Height = 13
+        Caption = 'Port to use:'
+      end
+      object Label2: TLabel
+        Left = 240
+        Top = 279
+        Width = 169
+        Height = 41
+        Anchors = [akRight, akBottom]
+        AutoSize = False
+        Caption = 'Note: Changes on this tab will cause the COM port to disconnect (close) when ''Settings'' is closed'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -12
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        WordWrap = True
+      end
+      object Label8: TLabel
+        Left = 8
+        Top = 50
+        Width = 85
+        Height = 13
+        Caption = 'MCU Crystal Freq.'
+      end
+      object Label10: TLabel
+        Left = 166
+        Top = 50
+        Width = 22
+        Height = 13
+        Caption = 'MHz'
+      end
+      object Label13: TLabel
+        Left = 8
+        Top = 70
+        Width = 185
+        Height = 41
+        AutoSize = False
+        Caption = 'Selecting a crystal from the drop-down list will automatically update the baud rates on this tab'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -12
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        WordWrap = True
+      end
+      object PortToUseComboBox: TComboBox
+        Left = 96
+        Top = 16
+        Width = 65
+        Height = 21
+        ItemHeight = 13
+        TabOrder = 0
+      end
+      object GroupBox6: TGroupBox
+        Left = 8
+        Top = 120
+        Width = 185
+        Height = 113
+        Caption = 'Remote Reset'
+        TabOrder = 3
+        object RemoteResetChkBox: TCheckBox
+          Left = 8
+          Top = 24
+          Width = 105
+          Height = 17
+          Caption = 'PC controls reset'
+          TabOrder = 0
+          OnClick = UpdateControls2
+        end
+        object Panel5: TPanel
+          Left = 24
+          Top = 41
+          Width = 137
+          Height = 25
+          BevelOuter = bvNone
+          TabOrder = 1
+          object Using1Lbl: TLabel
+            Left = 2
+            Top = 4
+            Width = 30
+            Height = 13
+            Caption = 'Using:'
+          end
+          object ResetDTRRadBtn: TRadioButton
+            Left = 40
+            Top = 4
+            Width = 41
+            Height = 17
+            Caption = 'DTR'
+            Checked = True
+            TabOrder = 0
+            TabStop = True
+            OnClick = ResetDTRRadBtnClick
+          end
+          object ResetRTSRadBtn: TRadioButton
+            Left = 88
+            Top = 4
+            Width = 41
+            Height = 17
+            Caption = 'RTS'
+            TabOrder = 1
+            OnClick = ResetRTSRadBtnClick
+          end
+        end
+        object Panel6: TPanel
+          Left = 8
+          Top = 64
+          Width = 169
+          Height = 41
+          BevelOuter = bvNone
+          TabOrder = 2
+          object WithLbl: TLabel
+            Left = 0
+            Top = 5
+            Width = 25
+            Height = 13
+            Caption = 'With:'
+          end
+          object PosPulseLbl: TLabel
+            Left = 145
+            Top = 5
+            Width = 23
+            Height = 13
+            Caption = 'DTR'
+          end
+          object NegPulseLbl: TLabel
+            Left = 145
+            Top = 21
+            Width = 23
+            Height = 13
+            Caption = 'DTR'
+          end
+          object ResetPosRadBtn: TRadioButton
+            Left = 32
+            Top = 4
+            Width = 113
+            Height = 17
+            Caption = '+ve going pulse on'
+            Checked = True
+            TabOrder = 0
+            TabStop = True
+          end
+          object ResetNegRadBtn: TRadioButton
+            Left = 32
+            Top = 20
+            Width = 113
+            Height = 17
+            Caption = '--ve going pulse on'
+            TabOrder = 1
+          end
+        end
+        object Panel1: TPanel
+          Left = 24
+          Top = 160
+          Width = 129
+          Height = 33
+          BevelOuter = bvNone
+          TabOrder = 3
+        end
+      end
+      object GroupBox7: TGroupBox
+        Left = 216
+        Top = 120
+        Width = 185
+        Height = 129
+        Caption = 'Remote General-Purpose Switch'
+        TabOrder = 4
+        object RemoteSwitchChkBox: TCheckBox
+          Left = 8
+          Top = 24
+          Width = 161
+          Height = 17
+          Caption = 'PC controls switching'
+          TabOrder = 0
+          OnClick = UpdateControls2
+        end
+        object Panel7: TPanel
+          Left = 26
+          Top = 41
+          Width = 137
+          Height = 25
+          BevelOuter = bvNone
+          TabOrder = 1
+          object Using2Lbl: TLabel
+            Left = 0
+            Top = 4
+            Width = 30
+            Height = 13
+            Caption = 'Using:'
+          end
+          object ModeDTRRadBtn: TRadioButton
+            Left = 40
+            Top = 4
+            Width = 41
+            Height = 17
+            Caption = 'DTR'
+            TabOrder = 0
+            OnClick = ModeDTRRadBtnClick
+          end
+          object ModeRTSRadBtn: TRadioButton
+            Left = 88
+            Top = 4
+            Width = 41
+            Height = 17
+            Caption = 'RTS'
+            Checked = True
+            TabOrder = 1
+            TabStop = True
+            OnClick = ModeRTSRadBtnClick
+          end
+        end
+        object Panel8: TPanel
+          Left = 8
+          Top = 64
+          Width = 169
+          Height = 57
+          BevelOuter = bvNone
+          TabOrder = 2
+          object IsPositiveLbl: TLabel
+            Left = 75
+            Top = 23
+            Width = 46
+            Height = 13
+            Caption = 'is positive'
+          end
+          object AltModeLbl: TLabel
+            Left = 0
+            Top = 6
+            Width = 144
+            Height = 13
+            Caption = 'General-purpose switch is ''ON'''
+          end
+          object WhenLbl: TLabel
+            Left = 0
+            Top = 23
+            Width = 29
+            Height = 13
+            Caption = 'when:'
+          end
+          object IsNegativeLbl: TLabel
+            Left = 75
+            Top = 39
+            Width = 51
+            Height = 13
+            Caption = 'is negative'
+          end
+          object SelectedWhenPosRadBtn: TRadioButton
+            Left = 32
+            Top = 22
+            Width = 41
+            Height = 17
+            Caption = 'RTS'
+            Checked = True
+            TabOrder = 0
+            TabStop = True
+          end
+          object SelectedWhenNegRadBtn: TRadioButton
+            Left = 32
+            Top = 38
+            Width = 41
+            Height = 17
+            Caption = 'RTS'
+            TabOrder = 1
+          end
+        end
+      end
+      object GroupBox2: TGroupBox
+        Left = 216
+        Top = 8
+        Width = 185
+        Height = 89
+        Caption = 'Baud rates'
+        TabOrder = 2
+        object UpLbl: TLabel
+          Left = 8
+          Top = 24
+          Width = 65
+          Height = 13
+          Caption = 'Talker upload'
+        end
+        object CoLbl: TLabel
+          Left = 8
+          Top = 56
+          Width = 72
+          Height = 13
+          Caption = 'Communication'
+        end
+        object UploadBaudEdit: TEdit
+          Left = 88
+          Top = 22
+          Width = 45
+          Height = 21
+          MaxLength = 5
+          TabOrder = 0
+          Text = '1'
+          OnKeyPress = BaudEditKeyPress
+        end
+        object CommsBaudEdit: TEdit
+          Left = 88
+          Top = 54
+          Width = 45
+          Height = 21
+          MaxLength = 6
+          TabOrder = 2
+          Text = '1'
+          OnKeyPress = BaudEditKeyPress
+        end
+        object TkUpDn: TUpDown
+          Left = 132
+          Top = 20
+          Width = 16
+          Height = 24
+          Min = -10000
+          Max = 10000
+          TabOrder = 1
+          OnClick = BaudUpDnClick
+        end
+        object CoUpDn: TUpDown
+          Left = 132
+          Top = 52
+          Width = 16
+          Height = 24
+          Min = -10000
+          Max = 10000
+          TabOrder = 3
+          OnClick = BaudUpDnClick
+        end
+      end
+      object XtalComboBox: TEComboBox
+        Left = 96
+        Top = 48
+        Width = 65
+        Height = 21
+        ItemHeight = 13
+        TabOrder = 1
+        OnDropUp = XtalComboBoxDropUp
+      end
+    end
+    object MacrosTab: TTabSheet
+      Caption = 'Macros'
+      ImageIndex = 1
+      object Label1: TLabel
+        Left = 8
+        Top = 216
+        Width = 83
+        Height = 13
+        Caption = 'Macro Library File'
+      end
+      object Bevel1: TBevel
+        Left = 96
+        Top = 223
+        Width = 313
+        Height = 2
+        Anchors = [akLeft, akTop, akRight]
+      end
+      object GroupBox4: TGroupBox
+        Left = 232
+        Top = 240
+        Width = 169
+        Height = 61
+        Anchors = [akTop, akRight]
+        Caption = 'Abort Macro on '
+        TabOrder = 3
+        object FormatAbortChkBox: TCheckBox
+          Left = 8
+          Top = 18
+          Width = 145
+          Height = 17
+          Caption = 'Command line format error'
+          TabOrder = 0
+        end
+        object FailureAbortChkBox: TCheckBox
+          Left = 8
+          Top = 37
+          Width = 145
+          Height = 17
+          Caption = 'Command failure'
+          TabOrder = 1
+        end
+      end
+      object AssocMacroChkBox: TCheckBox
+        Left = 8
+        Top = 240
+        Width = 201
+        Height = 17
+        Caption = 'Associate current macro with Project'
+        TabOrder = 1
+      end
+      object NoAutoStartChkBox: TCheckBox
+        Left = 8
+        Top = 264
+        Width = 193
+        Height = 17
+        Caption = 'Disable Autostart macro (if any)'
+        TabOrder = 2
+      end
+      object BootScriptBox: TGroupBox
+        Left = 8
+        Top = 8
+        Width = 401
+        Height = 193
+        Caption = 'Boot Script'
+        TabOrder = 0
+        object Label29: TLabel
+          Left = 16
+          Top = 24
+          Width = 72
+          Height = 13
+          Caption = 'Run this Script:'
+        end
+        object RunConnectRadBtn: TRadioButton
+          Left = 176
+          Top = 24
+          Width = 97
+          Height = 17
+          Caption = 'After Connecting'
+          TabOrder = 1
+          OnClick = RunRadBtnClick
+        end
+        object RunBootRadBtn: TRadioButton
+          Left = 304
+          Top = 24
+          Width = 81
+          Height = 17
+          Caption = 'After Booting'
+          TabOrder = 2
+          OnClick = RunRadBtnClick
+        end
+        object RunNeverRadBtn: TRadioButton
+          Left = 104
+          Top = 24
+          Width = 57
+          Height = 17
+          Caption = 'Never'
+          Checked = True
+          TabOrder = 0
+          TabStop = True
+          OnClick = RunRadBtnClick
+        end
+        object BootScriptMemo: TMemo
+          Left = 8
+          Top = 48
+          Width = 385
+          Height = 137
+          Anchors = [akLeft, akTop, akRight, akBottom]
+          PopupMenu = PopupMenu1
+          ScrollBars = ssVertical
+          TabOrder = 3
+          WantTabs = True
+          WordWrap = False
+        end
+      end
+    end
+    object DebugTab: TTabSheet
+      Caption = 'Debug'
+      ImageIndex = 6
+      object CodeBreakSpaceChkBox: TCheckBox
+        Left = 16
+        Top = 16
+        Width = 193
+        Height = 17
+        Caption = 'UnAsm: add spaces at code breaks'
+        TabOrder = 0
+      end
+      object NoVectorSubsChkBox: TCheckBox
+        Left = 16
+        Top = 40
+        Width = 193
+        Height = 17
+        Caption = 'Disable vector substitution'
+        TabOrder = 1
+      end
+      object GroupBox1: TGroupBox
+        Left = 8
+        Top = 96
+        Width = 177
+        Height = 125
+        Caption = 'Run/Trace Display in O.W.'
+        TabOrder = 3
+        object ShowStartInstChkBox: TCheckBox
+          Left = 24
+          Top = 24
+          Width = 113
+          Height = 17
+          Caption = 'Instruction at start'
+          TabOrder = 0
+        end
+        object ShowStartRegsChkBox: TCheckBox
+          Left = 24
+          Top = 40
+          Width = 113
+          Height = 17
+          Caption = 'Registers at start'
+          TabOrder = 1
+        end
+        object ShowBreakInstChkBox: TCheckBox
+          Left = 24
+          Top = 80
+          Width = 113
+          Height = 17
+          Caption = 'Instruction at break'
+          TabOrder = 3
+        end
+        object ShowBreakRegsChkBox: TCheckBox
+          Left = 24
+          Top = 96
+          Width = 113
+          Height = 17
+          Caption = 'Registers at break'
+          TabOrder = 4
+        end
+        object ShowOnceOnlyChkBox: TCheckBox
+          Left = 8
+          Top = 60
+          Width = 153
+          Height = 17
+          Caption = 'Show starting info only once'
+          TabOrder = 2
+        end
+      end
+      object SymbolTableGroupBox: TGroupBox
+        Left = 8
+        Top = 236
+        Width = 401
+        Height = 81
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Symbol Table '
+        TabOrder = 4
+        object AsS19Lbl: TLabel
+          Left = 136
+          Top = 37
+          Width = 77
+          Height = 13
+          Caption = '( No file loaded )'
+        end
+        object NoSymbolRadBtn: TRadioButton
+          Left = 8
+          Top = 16
+          Width = 113
+          Height = 17
+          Caption = 'Do not use'
+          Checked = True
+          TabOrder = 0
+          TabStop = True
+        end
+        object AsS19RadBtn: TRadioButton
+          Left = 8
+          Top = 36
+          Width = 129
+          Height = 17
+          Caption = 'As last loaded S19 file:'
+          TabOrder = 1
+        end
+        object FromFileRadBtn: TRadioButton
+          Left = 8
+          Top = 56
+          Width = 65
+          Height = 17
+          Caption = 'From file:'
+          TabOrder = 2
+        end
+        object SymbolFileEdit: TEdit
+          Left = 80
+          Top = 54
+          Width = 257
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 3
+        end
+        object OpenSymbolBtn: TButton
+          Left = 344
+          Top = 54
+          Width = 49
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 4
+          OnClick = OpenFileBtnClick
+        end
+      end
+      object NotInStepOverChkBox: TCheckBox
+        Left = 16
+        Top = 64
+        Width = 289
+        Height = 17
+        Caption = 'Do not stop at breakpoints within ''stepped-over'' routines'
+        TabOrder = 2
+      end
+    end
+    object TalkersTab: TTabSheet
+      Caption = 'Talkers'
+      ImageIndex = 4
+      object UseRamTalkerRadBtn: TRadioButton
+        Left = 8
+        Top = 4
+        Width = 145
+        Height = 17
+        Caption = 'Use RAM-resident talker'
+        Checked = True
+        TabOrder = 0
+        TabStop = True
+        OnClick = UpdateControls3
+      end
+      object UseExternalTalkerRadBtn: TRadioButton
+        Left = 8
+        Top = 196
+        Width = 257
+        Height = 17
+        Caption = 'Use talker in other memory (ROM, external, etc.)'
+        TabOrder = 4
+        OnClick = UpdateControls3
+      end
+      object UseEepromTalkerRadBtn: TRadioButton
+        Left = 8
+        Top = 128
+        Width = 169
+        Height = 17
+        Caption = 'Use EEPROM-resident talker'
+        TabOrder = 2
+        OnClick = UpdateControls3
+      end
+      object RamPanel: TPanel
+        Left = 24
+        Top = 20
+        Width = 385
+        Height = 93
+        Anchors = [akLeft, akTop, akRight]
+        TabOrder = 1
+        object RamTalkerLbl: TLabel
+          Left = 8
+          Top = 14
+          Width = 30
+          Height = 13
+          Caption = 'Talker'
+        end
+        object RamMapLbl: TLabel
+          Left = 8
+          Top = 62
+          Width = 40
+          Height = 13
+          Caption = 'Map File'
+        end
+        object RamTalkerEdit: TEdit
+          Left = 56
+          Top = 10
+          Width = 273
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 0
+        end
+        object RamTalkerBtn: TButton
+          Left = 336
+          Top = 10
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 1
+          OnClick = OpenFileBtnClick
+        end
+        object RamMapEdit: TEdit
+          Left = 56
+          Top = 58
+          Width = 273
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 3
+        end
+        object RamMapBtn: TButton
+          Left = 336
+          Top = 58
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 4
+          OnClick = OpenFileBtnClick
+        end
+        object WaitForEchoChkBox: TCheckBox
+          Left = 56
+          Top = 36
+          Width = 257
+          Height = 17
+          Caption = 'Wait for echo on write (see Help before checking)'
+          TabOrder = 2
+        end
+      end
+      object EepromPanel: TPanel
+        Left = 24
+        Top = 144
+        Width = 385
+        Height = 41
+        Anchors = [akLeft, akTop, akRight]
+        TabOrder = 3
+        object EepromMapLbl: TLabel
+          Left = 8
+          Top = 14
+          Width = 40
+          Height = 13
+          Caption = 'Map File'
+        end
+        object EepromMapEdit: TEdit
+          Left = 56
+          Top = 10
+          Width = 273
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 0
+        end
+        object EepromMapBtn: TButton
+          Left = 336
+          Top = 10
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 1
+          OnClick = OpenFileBtnClick
+        end
+      end
+      object ExternalPanel: TPanel
+        Left = 24
+        Top = 212
+        Width = 385
+        Height = 93
+        Anchors = [akLeft, akTop, akRight]
+        TabOrder = 5
+        object ExternalMapLbl: TLabel
+          Left = 8
+          Top = 14
+          Width = 40
+          Height = 13
+          Caption = 'Map File'
+        end
+        object RequiresLbl: TLabel
+          Left = 8
+          Top = 34
+          Width = 45
+          Height = 13
+          Caption = 'Requires:'
+        end
+        object ExternalMapEdit: TEdit
+          Left = 56
+          Top = 10
+          Width = 273
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 0
+        end
+        object ExternalMapBtn: TButton
+          Left = 336
+          Top = 10
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 1
+          OnClick = OpenFileBtnClick
+        end
+        object ExtUsesRamBootRadBtn: TRadioButton
+          Left = 64
+          Top = 34
+          Width = 113
+          Height = 17
+          Caption = 'RAM boot talker'
+          Checked = True
+          TabOrder = 2
+          TabStop = True
+          OnClick = UpdateControls3
+        end
+        object ExtUsesEepromBootRadBtn: TRadioButton
+          Left = 64
+          Top = 50
+          Width = 169
+          Height = 17
+          Caption = 'EEPROM-resident boot talker'
+          TabOrder = 3
+          OnClick = UpdateControls3
+        end
+        object ExtUsesNoBootRadBtn: TRadioButton
+          Left = 64
+          Top = 66
+          Width = 209
+          Height = 17
+          Caption = 'No booting - always present after reset'
+          TabOrder = 4
+          OnClick = UpdateControls3
+        end
+      end
+    end
+    object OverlaysTab: TTabSheet
+      Caption = 'Overlays'
+      ImageIndex = 7
+      object Panel2: TPanel
+        Left = 8
+        Top = 24
+        Width = 401
+        Height = 169
+        Anchors = [akLeft, akTop, akRight]
+        TabOrder = 0
+        object EepromOverlayLbl: TLabel
+          Left = 16
+          Top = 28
+          Width = 86
+          Height = 13
+          Caption = 'On-chip EEPROM'
+        end
+        object EpromOverlayLbl: TLabel
+          Left = 16
+          Top = 60
+          Width = 79
+          Height = 13
+          Caption = 'On-chip EPROM'
+        end
+        object ByteWriteLbl: TLabel
+          Left = 16
+          Top = 100
+          Width = 76
+          Height = 13
+          Caption = 'Ext. Byte-written'
+        end
+        object PageWriteLbl: TLabel
+          Left = 16
+          Top = 132
+          Width = 80
+          Height = 13
+          Caption = 'Ext. Page-written'
+        end
+        object Label6: TLabel
+          Left = 8
+          Top = 8
+          Width = 65
+          Height = 13
+          Caption = 'Memory Area:'
+        end
+        object Label30: TLabel
+          Left = 16
+          Top = 76
+          Width = 56
+          Height = 13
+          Caption = '(OTP ROM)'
+        end
+        object EepromOverlayEdit: TEdit
+          Left = 112
+          Top = 24
+          Width = 233
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 0
+        end
+        object EepromOverlayBtn: TButton
+          Left = 352
+          Top = 24
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 1
+          OnClick = OpenFileBtnClick
+        end
+        object EpromOverlayEdit: TEdit
+          Left = 112
+          Top = 56
+          Width = 233
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 2
+        end
+        object EpromOverlayBtn: TButton
+          Left = 352
+          Top = 56
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 3
+          OnClick = OpenFileBtnClick
+        end
+        object ByteWriteEdit: TEdit
+          Left = 112
+          Top = 96
+          Width = 233
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 4
+        end
+        object ByteWriteBtn: TButton
+          Left = 352
+          Top = 96
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 5
+          OnClick = OpenFileBtnClick
+        end
+        object PageWriteEdit: TEdit
+          Left = 112
+          Top = 128
+          Width = 233
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 6
+        end
+        object PageWriteBtn: TButton
+          Left = 352
+          Top = 128
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 7
+          OnClick = OpenFileBtnClick
+        end
+      end
+    end
+    object MemoryTab: TTabSheet
+      Caption = 'Memory'
+      ImageIndex = 6
+      object Label12: TLabel
+        Left = 16
+        Top = 8
+        Width = 64
+        Height = 13
+        Caption = 'On-chip RAM'
+      end
+      object Label15: TLabel
+        Left = 16
+        Top = 64
+        Width = 77
+        Height = 13
+        Caption = 'Contol Registers'
+      end
+      object Label21: TLabel
+        Left = 16
+        Top = 120
+        Width = 54
+        Height = 13
+        Caption = 'Mask ROM'
+      end
+      object Label22: TLabel
+        Left = 16
+        Top = 176
+        Width = 46
+        Height = 13
+        Caption = 'EEPROM'
+      end
+      object Label24: TLabel
+        Left = 16
+        Top = 232
+        Width = 100
+        Height = 13
+        Caption = 'EPROM / OTP ROM'
+      end
+      object Label27: TLabel
+        Left = 224
+        Top = 152
+        Width = 100
+        Height = 13
+        Anchors = [akTop, akRight]
+        Caption = 'External Page-written'
+      end
+      object DpsLbl: TLabel
+        Left = 224
+        Top = 220
+        Width = 71
+        Height = 13
+        Anchors = [akTop, akRight]
+        Caption = 'Data page size'
+      end
+      object Label14: TLabel
+        Left = 280
+        Top = 271
+        Width = 137
+        Height = 57
+        Anchors = [akRight, akBottom]
+        AutoSize = False
+        Caption = 'Note: See ''Help'' regarding the MCU priority addressing order where addresses overlap.'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -12
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+        WordWrap = True
+      end
+      object Label4: TLabel
+        Left = 224
+        Top = 8
+        Width = 65
+        Height = 13
+        Anchors = [akTop, akRight]
+        Caption = 'External RAM'
+      end
+      object Label3: TLabel
+        Left = 224
+        Top = 78
+        Width = 96
+        Height = 13
+        Anchors = [akTop, akRight]
+        Caption = 'External Byte-written'
+      end
+      object MaskRomVisibleChkBox: TCheckBox
+        Left = 144
+        Top = 138
+        Width = 49
+        Height = 17
+        Caption = 'Visible'
+        TabOrder = 3
+      end
+      object ClearAllMemBtn: TButton
+        Left = 168
+        Top = 295
+        Width = 81
+        Height = 25
+        Anchors = [akLeft, akBottom]
+        Caption = 'Clear All'
+        TabOrder = 16
+        OnClick = ClearAllMemBtnClick
+      end
+      object EepromVisibleChkBox: TCheckBox
+        Left = 144
+        Top = 194
+        Width = 49
+        Height = 17
+        Caption = 'Visible'
+        TabOrder = 5
+      end
+      object EpromVisibleChkBox: TCheckBox
+        Left = 144
+        Top = 258
+        Width = 49
+        Height = 17
+        Caption = 'Visible'
+        TabOrder = 7
+      end
+      object PageWriteVisibleChkBox: TCheckBox
+        Left = 352
+        Top = 180
+        Width = 49
+        Height = 17
+        Anchors = [akTop, akRight]
+        Caption = 'Visible'
+        TabOrder = 13
+      end
+      object PageWriteMemo: TMemo
+        Left = 224
+        Top = 168
+        Width = 121
+        Height = 41
+        Anchors = [akTop, akRight]
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ParentFont = False
+        ScrollBars = ssVertical
+        TabOrder = 12
+        OnKeyPress = MemEditKeyPress
+      end
+      object DataPageSizeComboBox: TComboBox
+        Left = 308
+        Top = 216
+        Width = 57
+        Height = 25
+        Anchors = [akTop, akRight]
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ItemHeight = 17
+        ParentFont = False
+        TabOrder = 14
+        Items.Strings = ('16' '32' '64' '128' '256')
+      end
+      object RamEdit: TEdit
+        Left = 16
+        Top = 24
+        Width = 121
+        Height = 25
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        OnKeyPress = MemEditKeyPress
+      end
+      object CtrlRegsEdit: TEdit
+        Left = 16
+        Top = 80
+        Width = 121
+        Height = 25
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 1
+        OnKeyPress = MemEditKeyPress
+      end
+      object MaskRomEdit: TEdit
+        Left = 16
+        Top = 136
+        Width = 121
+        Height = 25
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 2
+        OnKeyPress = MemEditKeyPress
+      end
+      object EepromEdit: TEdit
+        Left = 16
+        Top = 192
+        Width = 121
+        Height = 25
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 4
+        OnKeyPress = MemEditKeyPress
+      end
+      object ExtRamMemo: TMemo
+        Left = 224
+        Top = 24
+        Width = 121
+        Height = 41
+        Anchors = [akTop, akRight]
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ParentFont = False
+        ScrollBars = ssVertical
+        TabOrder = 8
+        OnKeyPress = MemEditKeyPress
+      end
+      object ExtRamVisibleChkBox: TCheckBox
+        Left = 352
+        Top = 36
+        Width = 49
+        Height = 17
+        Anchors = [akTop, akRight]
+        Caption = 'Visible'
+        TabOrder = 9
+      end
+      object EpromMemo: TMemo
+        Left = 16
+        Top = 248
+        Width = 121
+        Height = 41
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ParentFont = False
+        ScrollBars = ssVertical
+        TabOrder = 6
+        OnKeyPress = MemEditKeyPress
+      end
+      object ByteWriteMemo: TMemo
+        Left = 224
+        Top = 94
+        Width = 121
+        Height = 41
+        Anchors = [akTop, akRight]
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Courier New'
+        Font.Style = []
+        ParentFont = False
+        ScrollBars = ssVertical
+        TabOrder = 10
+        OnKeyPress = MemEditKeyPress
+      end
+      object ByteWriteVisibleChkBox: TCheckBox
+        Left = 352
+        Top = 106
+        Width = 49
+        Height = 17
+        Anchors = [akTop, akRight]
+        Caption = 'Visible'
+        TabOrder = 11
+      end
+      object WriteWholePageChkBox: TCheckBox
+        Left = 224
+        Top = 244
+        Width = 153
+        Height = 17
+        Caption = 'Writes are whole page only'
+        TabOrder = 15
+      end
+    end
+    object NotesTab: TTabSheet
+      Caption = 'Notes'
+      ImageIndex = 3
+      object Label5: TLabel
+        Left = 8
+        Top = 8
+        Width = 64
+        Height = 13
+        Caption = 'Project Notes'
+      end
+      object NotesMemo: TMemo
+        Left = 8
+        Top = 24
+        Width = 401
+        Height = 297
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -15
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
+        PopupMenu = PopupMenu2
+        ScrollBars = ssVertical
+        TabOrder = 0
+      end
+    end
+    object IndirectTab: TTabSheet
+      Caption = 'Ind Mem'
+      ImageIndex = 8
+      object GroupBox5: TGroupBox
+        Left = 8
+        Top = 104
+        Width = 401
+        Height = 81
+        Caption = 'Memory Allocation'
+        TabOrder = 1
+        object Label33: TLabel
+          Left = 232
+          Top = 36
+          Width = 71
+          Height = 13
+          Anchors = [akTop, akRight]
+          Caption = 'Data page size'
+        end
+        object IndMemoryMemo: TMemo
+          Left = 16
+          Top = 24
+          Width = 121
+          Height = 41
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -15
+          Font.Name = 'Courier New'
+          Font.Style = []
+          ParentFont = False
+          ScrollBars = ssVertical
+          TabOrder = 0
+          OnKeyPress = MemEditKeyPress
+        end
+        object IMVisibleChkBox: TCheckBox
+          Left = 144
+          Top = 36
+          Width = 49
+          Height = 17
+          Caption = 'Visible'
+          TabOrder = 1
+        end
+        object IMPageSizeComboBox: TComboBox
+          Left = 308
+          Top = 32
+          Width = 57
+          Height = 25
+          Anchors = [akTop, akRight]
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -15
+          Font.Name = 'Courier New'
+          Font.Style = []
+          ItemHeight = 17
+          ParentFont = False
+          TabOrder = 2
+          Items.Strings = ('8' '16' '32' '64' '128' '256')
+        end
+      end
+      object GroupBox8: TGroupBox
+        Left = 8
+        Top = 208
+        Width = 401
+        Height = 89
+        Anchors = [akLeft, akTop, akRight]
+        Caption = 'Overlays'
+        TabOrder = 2
+        object SPISerialLbl: TLabel
+          Left = 8
+          Top = 28
+          Width = 74
+          Height = 13
+          Caption = 'Memory access'
+        end
+        object Label31: TLabel
+          Left = 8
+          Top = 56
+          Width = 76
+          Height = 13
+          Caption = 'Register access'
+        end
+        object IndMemOvlyEdit: TEdit
+          Left = 88
+          Top = 24
+          Width = 257
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 0
+        end
+        object IndMemOvlyBtn: TButton
+          Left = 352
+          Top = 24
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 1
+          OnClick = OpenFileBtnClick
+        end
+        object IndRegsOvlyEdit: TEdit
+          Left = 88
+          Top = 52
+          Width = 257
+          Height = 21
+          Anchors = [akLeft, akTop, akRight]
+          TabOrder = 2
+        end
+        object IndRegsOvlyBtn: TButton
+          Left = 352
+          Top = 52
+          Width = 41
+          Height = 21
+          Anchors = [akTop, akRight]
+          Caption = 'Open...'
+          TabOrder = 3
+          OnClick = OpenFileBtnClick
+        end
+      end
+      object GroupBox9: TGroupBox
+        Left = 8
+        Top = 16
+        Width = 401
+        Height = 65
+        Caption = 'Register Information File'
+        TabOrder = 0
+        object IndRegsEdit: TEdit
+          Left = 16
+          Top = 26
+          Width = 329
+          Height = 21
+          TabOrder = 0
+        end
+        object IndRegsBtn: TButton
+          Left = 352
+          Top = 26
+          Width = 41
+          Height = 21
+          Caption = 'Open...'
+          TabOrder = 1
+          OnClick = OpenFileBtnClick
+        end
+      end
+    end
+  end
+  object OKBtn: TBitBtn
+    Left = 148
+    Top = 371
+    Width = 76
+    Height = 26
+    Anchors = [akRight, akBottom]
+    Caption = 'OK'
+    Default = True
+    ModalResult = 1
+    TabOrder = 1
+    OnClick = OKBtnClick
+    Glyph.Data = {de010000424dde01000000000000760000002800000024000000120000000100040000000000680100000000000000000000100000001000000000000000000080000080000000808000800000008000800080800000c0c0c000808080000000ff0000ff000000ffff00ff000000ff00ff00ffff0000ffffff003333333333333333333333333333333333330000333333333333333333333333f3333333333300003333344333333333333333388f3333333333000033334224333333333333338338f3333333330000333422224333333333333833338f3333333300003342222224333333333383333338f3333333000034222a22224333333338f338f3338f33333300003222a3a2224333333338f3838f338f33333300003a2a333a222433333338f83338f338f33333000033a33333a222433333338333338f338f33330000333333333a222433333333333338f338f33300003333333333a222433333333333338f338f33000033333333333a222433333333333338f338f30000333333333333a222433333333333338f338f00003333333333333a224333333333333338f38f000033333333333333a223333333333333338f830000333333333333333a3333333333333333383300003333333333333333333333333333333333330000}
+    NumGlyphs = 2
+  end
+  object CancelBtn: TBitBtn
+    Left = 244
+    Top = 371
+    Width = 76
+    Height = 26
+    Anchors = [akRight, akBottom]
+    TabOrder = 2
+    Kind = bkCancel
+  end
+  object HelpBtn: TBitBtn
+    Left = 340
+    Top = 371
+    Width = 76
+    Height = 26
+    Anchors = [akRight, akBottom]
+    Caption = 'Help'
+    TabOrder = 3
+    OnClick = HelpBtnClick
+    Kind = bkHelp
+  end
+  object PopupMenu1: TPopupMenu
+    OnPopup = PopupMenu1Popup
+    Left = 4
+    Top = 456
+    object WordWrap1: TMenuItem
+      Caption = '&Word Wrap'
+      OnClick = WordWrap1Click
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object Copy1: TMenuItem
+      Action = EditCopy1
+    end
+    object Cut1: TMenuItem
+      Action = EditCut1
+    end
+    object Paste1: TMenuItem
+      Action = EditPaste1
+    end
+  end
+  object ActionList1: TActionList
+    Left = 80
+    Top = 456
+    object EditCut1: TEditCut
+      Category = 'Edit'
+      Caption = 'Cu&t'
+      Hint = 'Cut'
+      ImageIndex = 0
+      ShortCut = 16472
+      OnExecute = EditCut1Execute
+    end
+    object EditCopy1: TEditCopy
+      Category = 'Edit'
+      Caption = '&Copy'
+      Hint = 'Copy'
+      ImageIndex = 1
+      ShortCut = 16451
+      OnExecute = EditCopy1Execute
+    end
+    object EditPaste1: TEditPaste
+      Category = 'Edit'
+      Caption = '&Paste'
+      Hint = 'Paste'
+      ImageIndex = 2
+      ShortCut = 16470
+      OnExecute = EditPaste1Execute
+    end
+    object EditCut2: TEditCut
+      Category = 'Edit'
+      Caption = 'Cu&t'
+      Hint = 'Cut'
+      ImageIndex = 0
+      ShortCut = 16472
+      OnExecute = EditCut2Execute
+    end
+    object EditCopy2: TEditCopy
+      Category = 'Edit'
+      Caption = '&Copy'
+      Hint = 'Copy'
+      ImageIndex = 1
+      ShortCut = 16451
+      OnExecute = EditCopy2Execute
+    end
+    object EditPaste2: TEditPaste
+      Category = 'Edit'
+      Caption = '&Paste'
+      Hint = 'Paste'
+      ImageIndex = 2
+      ShortCut = 16470
+      OnExecute = EditPaste2Execute
+    end
+  end
+  object PopupMenu2: TPopupMenu
+    OnPopup = PopupMenu2Popup
+    Left = 40
+    Top = 456
+    object WordWrap2: TMenuItem
+      Caption = '&Word Wrap'
+      OnClick = WordWrap2Click
+    end
+    object N2: TMenuItem
+      Caption = '-'
+    end
+    object Copy2: TMenuItem
+      Action = EditCopy2
+    end
+    object Cut2: TMenuItem
+      Action = EditCut2
+    end
+    object Paste2: TMenuItem
+      Action = EditPaste2
+    end
+  end
+end

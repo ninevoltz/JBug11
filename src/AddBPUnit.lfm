@@ -1,0 +1,191 @@
+object AddBPForm: TAddBPForm
+  Left = 407
+  Top = 102
+  BorderStyle = bsDialog
+  Caption = 'Add Breakpoint'
+  ClientHeight = 185
+  ClientWidth = 432
+  Color = clBtnFace
+  DefaultMonitor = dmMainForm
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object GroupBox1: TGroupBox
+    Left = 8
+    Top = 8
+    Width = 201
+    Height = 73
+    Caption = 'Transient Breakpoint'
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 8
+      Top = 24
+      Width = 38
+      Height = 13
+      Caption = 'Address'
+    end
+    object TrEdit: TEdit
+      Left = 56
+      Top = 22
+      Width = 49
+      Height = 24
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'Courier New'
+      Font.Style = []
+      MaxLength = 4
+      ParentFont = False
+      TabOrder = 0
+      OnEnter = EditBoxEnter
+      OnKeyPress = EditBoxKeyPress
+    end
+    object TrAddBtn: TButton
+      Left = 120
+      Top = 24
+      Width = 73
+      Height = 17
+      Caption = 'Add'
+      TabOrder = 1
+      OnClick = AddBtnClick
+    end
+    object TrAddCloseBtn: TButton
+      Left = 120
+      Top = 48
+      Width = 73
+      Height = 17
+      Caption = 'Add && Close'
+      TabOrder = 2
+      OnClick = AddBtnClick
+    end
+  end
+  object GroupBox2: TGroupBox
+    Left = 8
+    Top = 104
+    Width = 201
+    Height = 73
+    Caption = 'Fixed Breakpoint'
+    TabOrder = 1
+    object Label4: TLabel
+      Left = 8
+      Top = 24
+      Width = 38
+      Height = 13
+      Caption = 'Address'
+    end
+    object FxEdit: TEdit
+      Left = 56
+      Top = 22
+      Width = 49
+      Height = 24
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'Courier New'
+      Font.Style = []
+      MaxLength = 4
+      ParentFont = False
+      TabOrder = 0
+      OnEnter = EditBoxEnter
+      OnKeyPress = EditBoxKeyPress
+    end
+    object FxAddBtn: TButton
+      Left = 120
+      Top = 24
+      Width = 73
+      Height = 17
+      Caption = 'Add'
+      TabOrder = 1
+    end
+    object FxAddCloseBtn: TButton
+      Left = 120
+      Top = 48
+      Width = 73
+      Height = 17
+      Caption = 'Add && Close'
+      TabOrder = 2
+      OnClick = AddBtnClick
+    end
+  end
+  object GroupBox3: TGroupBox
+    Left = 224
+    Top = 8
+    Width = 201
+    Height = 89
+    Caption = 'Pass Breakpoint'
+    TabOrder = 2
+    object Label2: TLabel
+      Left = 8
+      Top = 24
+      Width = 38
+      Height = 13
+      Caption = 'Address'
+    end
+    object Label3: TLabel
+      Left = 8
+      Top = 56
+      Width = 63
+      Height = 13
+      Caption = 'Trigger Value'
+    end
+    object PsEdit: TEdit
+      Left = 56
+      Top = 22
+      Width = 49
+      Height = 24
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'Courier New'
+      Font.Style = []
+      MaxLength = 4
+      ParentFont = False
+      TabOrder = 0
+      OnEnter = EditBoxEnter
+      OnKeyPress = EditBoxKeyPress
+    end
+    object PsAddBtn: TButton
+      Left = 120
+      Top = 24
+      Width = 73
+      Height = 17
+      Caption = 'Add'
+      TabOrder = 2
+    end
+    object PsAddCloseBtn: TButton
+      Left = 120
+      Top = 48
+      Width = 73
+      Height = 17
+      Caption = 'Add && Close'
+      TabOrder = 3
+      OnClick = AddBtnClick
+    end
+    object TriggerEdit: TEdit
+      Left = 80
+      Top = 54
+      Width = 25
+      Height = 21
+      TabOrder = 1
+      Text = '1'
+    end
+  end
+  object CloseBtn: TBitBtn
+    Left = 349
+    Top = 151
+    Width = 75
+    Height = 25
+    Anchors = [akRight, akBottom]
+    Caption = '&Close'
+    Default = True
+    TabOrder = 3
+    OnClick = CloseBtnClick
+    Glyph.Data = {de010000424dde01000000000000760000002800000024000000120000000100040000000000680100000000000000000000100000001000000000000000000080000080000000808000800000008000800080800000c0c0c000808080000000ff0000ff000000ffff00ff000000ff00ff00ffff0000ffffff00388888888877f7f787f8888888888333333f00004444400888fff444448888888888f333ff8f000033334d5007fff4333388888888883338888f0000333345d50ffff4333333338f888f3338f33f000033334d5d0ffff43333333388788f3338f33f0000333345d50fefe4333333338f878f3338f33f000033334d5d0ffff43333333388788f3338f33f0000333345d50fefe4333333338f878f3338f33f000033334d5d0ffff43333333388788f3338f33f0000333345d50fefe4333333338f878f3338f33f000033334d5d0efef43333333388788f3338f33f0000333345d50fefe4333333338f878f3338f33f000033334d5d0efef43333333388788f3338f33f000033334444444444333333338f8f8ffff8f33f000033333333333333333333338888888888333f00003333330000003333333333333ffffff3333f00003333330aaaa0333333333333888888f3333f00003333330000003333333333338ffff8f3333f0000}
+    NumGlyphs = 2
+  end
+end
